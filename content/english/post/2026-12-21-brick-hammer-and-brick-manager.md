@@ -20,7 +20,7 @@ Preflight and management for NextUI Brick handhelds.
 Commands:
   doctor     Report which route to the Brick is live and what device is on it.
   inventory  Inventory the card: systems, BIOS, saves and playtime, into the cache.
-  ls-checks  List every health check `report` can run, in the order it runs them.
+  ls-checks  List every health check ``report`` can run, in the order it runs them.
   report     Write the severity-ranked health report for a card, plus its JSON twin.
   backup     Back up the card's saves and .userdata/ into the replication destination.
   restore    Restore a snapshot onto the card -- the one command here that writes to it.

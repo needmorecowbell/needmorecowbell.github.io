@@ -17,17 +17,18 @@ Commands:
   stt          Transcribe an audio file
   tts          Synthesize speech from text
   voices       List the speech and transcription models available on OpenRouter
-  models       Fetch the local model files the local backends run on
+  models       Fetch the local model files the local backends run on, and list what is already on this machine
   clean        Clean up a transcript with a language model
   record       Record from the microphone, then transcribe the recording
   config       Inspect or initialize the configuration
   doctor       Check the local environment and the OpenRouter credentials
   ptt          Run the push-to-talk daemon, or talk to the one that is running
   keys         Read the kernel's key events directly, from an input device
-  overlay      Show the live transcription of a recording as it is spoken
-  clone        Save, list, inspect, and remove the voice profiles
+  overlay      Show the live transcription of a recording as it is spoken, and install the GNOME Shell surface that draws it over the screen
+  clone        Save, list, inspect, and remove the voice profiles `vc tts --profile` speaks in
   inject       Inject text into the focused window
-  completions  Print a shell completion script on stdout, generated from this command tree
+  completions  Print a shell completion script on stdout, generated from this command tree so it matches the flags `clap` actually parses
+  help         Print this message or the help of the given subcommand(s)
 ```
 
 The diagnostic is the part I use most, because every one of these is a piece that can be missing:
