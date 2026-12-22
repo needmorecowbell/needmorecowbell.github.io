@@ -9,7 +9,7 @@ I have a handheld, a variant of the TrimUI Brick I call the Brick Hammer. It run
 
 Here it is running a NES game, which is most of what I ask of it:
 
-{{< video path="brick-hammer-and-brick-manager/brick-hammer.mp4" poster="brick-hammer-and-brick-manager/brick-hammer.thumb.jpg" >}}
+{{< video path="brick-hammer-and-brick-manager/brick-hammer.mp4" poster="brick-hammer-and-brick-manager/brick-hammer.thumb.jpg" muted="true" >}}
 
 ## Three routes, and three exit codes
 
