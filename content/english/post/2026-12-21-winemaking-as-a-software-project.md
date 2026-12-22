@@ -5,7 +5,7 @@ tags: ["winemaking", "git", "documentation", "fermentation", "DIY"]
 description: "Keeping a harvest in a git repository, with a decisions log, an append-only journal, per-batch files and a run-sheet for the malolactic inoculation."
 ---
 
-This fall I made wine from ten gallons of red must and five of white juice, and I kept the record of it in a git repository. That is a habit from work, and by the second week it felt normal.
+This fall I made wine from ten gallons of red must and five and a quarter gallons of white juice, and I kept the record of it in a git repository. That is a habit from work, and by the second week it felt normal.
 
 The fruit arrived on November 9, partially frozen. Two five gallon pails of Cabernet Sauvignon Clone 169 from the McGah Family Heritage Vineyard in Rutherford, and a pail of Viognier juice from Walla Walla pressed in 2023. Step one was a full thaw.
 
@@ -18,7 +18,7 @@ The reds pitched Uvaferm BDX on November 11 at a measured 23.5 Brix. The shipped
 Every reading went into the batch file. November 13: 21.5 and 22.5 Brix, the end of lag, so feed one went in at 4 grams of DAP and 2.5 grams of Fermaid O per pail. November 15: 15 and 16 Brix, so feed two, 4 grams of DAP and 2 grams of Fermaid K because the Fermaid O was gone. By November 22 pail A had bottomed out on the hydrometer and pail B sat at 3 Brix.
 
 
-![Destemmed fruit, before it goes in the carboy]({{< s3cdn "winemaking-as-a-software-project/grapes.jpg" >}})
+![Destemmed fruit, before it goes in the fermenter]({{< s3cdn "winemaking-as-a-software-project/grapes.jpg" >}})
 
 ## The decisions file
 
@@ -40,7 +40,7 @@ On November 15 the white read 16 Brix, two days after reading 13. Brix cannot ri
 
 
 
-The reds got pressed on November 27, day 16 on skins, as one blended lot. Seven gallons came out, into a full six gallon carboy and a full one gallon jug. No sulfite, no sorbate. Both pails had bottomed out on the hydrometer the day before, the gate I set before bagging them.
+The reds got pressed on November 27, day 16 on skins, as one blended lot. Seven gallons came out, into a full six gallon carboy and a full one gallon jug. No sulfite, no sorbate. Both pails had bottomed out on the hydrometer, the gate I set before bagging them.
 
 The most software shaped file is `sessions/rack-mlf-inoculation.md`, a run-sheet for one session. It reads like something I would write before a deploy: six pre-flight checks with a failure action for each, a numbered sequence, and the abort conditions. Is the wine above 61 degrees, because the culture stalls if it is cold. Is the terminal gravity confirmed, because a stuck ferment never goes into a malolactic fermentation.
 
@@ -48,7 +48,7 @@ On November 29 I racked the lot off its gross lees and inoculated in the same si
 
 The malic test that follows is the gate on the sulfite. Sulfiting an unfinished malolactic fermentation stalls it and locks in the malic acid the fermentation was run to remove, so nothing gets sulfited until the test says the malic is gone. The window is mid December to early January, and the options run from paper chromatography at about a dollar a run to a few dollars at a lab.
 
-The white was racked on November 24 onto three or four Campden tablets, and both wines go into bottles sometime in 2027.
+The white was racked on November 24 onto three or four Campden tablets. It bottles sometime in 2027; the reds wait until late 2027 or 2028.
 
 
 
