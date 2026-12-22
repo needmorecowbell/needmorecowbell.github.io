@@ -39,20 +39,24 @@ PASS  config file       ~/.config/voice_controls/config.toml
 PASS  config perms      ~/.config/voice_controls/config.toml is 0600
 PASS  api key           found in the config file
 PASS  api key accepted  OpenRouter accepted the key
-PASS  stt binary        ~/.local/bin/whisper-cli
-PASS  stt model         base.en 141.1 MiB
-PASS  tts binary        ~/.local/bin/piper
-PASS  tts voice         en_US-lessac-medium 60.3 MiB
+PASS  stt binary        ~/.local/bin/whisper-cli (stt.backend is cloud)
+PASS  stt model         base.en 141.1 MiB at ~/.local/share/voice_controls/models/stt/base.en/ggml-base.en.bin
+PASS  tts binary        ~/.local/bin/piper (tts.backend is cloud)
+PASS  tts voice         en_US-lessac-medium 60.3 MiB at ~/.local/share/voice_controls/models/tts/en_US-lessac-medium/en_US-lessac-medium.onnx
 PASS  ffmpeg            /usr/bin/ffmpeg, /usr/bin/ffprobe
 PASS  recorder          /usr/bin/pw-record
+PASS  fabric            ~/.local/bin/fabric 1.4.364
 PASS  ydotool           /usr/bin/ydotool
 PASS  ydotoold          /usr/bin/ydotoold answering at /run/user/1000/.ydotool_socket
 PASS  uinput            /dev/uinput is writable by this user
 PASS  input group       this user is in `input` (gid 994)
-PASS  hold device       the internal keyboard reports KEY_RIGHTCTRL
-PASS  keybinding        no keybinding is registered; hold-to-talk reads its own key
+PASS  hold device       /dev/input/by-path/platform-i8042-serio-0-event-kbd (AT Translated Set 2 keyboard) reports KEY_RIGHTCTRL
+PASS  keybinding        no keybinding is registered; hold-to-talk reads its own key, so this is not a missing piece -- `vc ptt install-keybinding` adds the toggle back if a press is wanted as well
 PASS  ptt daemon        idle
-PASS  overlay           the shell extension is enabled; speaking shows the live text
+PASS  overlay           the shell extension voice-controls@voice-controls is enabled; speaking shows the live text
+PASS  cache dir         ~/.cache/voice_controls (0700)
+PASS  data dir          ~/.local/share/voice_controls (0700)
+PASS  state dir         ~/.local/state/voice_controls (0700)
 22 checks: all passed
 ```
 
