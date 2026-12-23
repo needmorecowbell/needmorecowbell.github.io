@@ -2,7 +2,7 @@
 title: "Winemaking as a Software Project"
 date: "2026-12-21"
 tags: ["winemaking", "git", "documentation", "fermentation", "DIY"]
-description: "A Cabernet Sauvignon from this year's harvest and a 2023 Viognier juice, the malolactic fermentation on the reds, a plan to force-carbonate the white, and the git record that holds it all."
+description: "A Cabernet Sauvignon from this year's harvest and a 2023 Viognier juice, from the thaw through fermentation, the press and malolactic, to where the two carboys sit now."
 ---
 
 I picked up three pails this fall, two of red must and one of white juice. I've been keeping the record of them in a git repository, which is what I do at work. The record has earned its place and I'll get to it below. The wine is the part I keep thinking about.
@@ -10,6 +10,8 @@ I picked up three pails this fall, two of red must and one of white juice. I've 
 ## The fruit and the juice
 
 The red is Cabernet Sauvignon, Clone 169 from the McGah Family Heritage Vineyard in Rutherford, and it's from this year's harvest. The white is a Viognier from Walla Walla, pressed back in 2023 and shipped frozen. All three arrived on November 9 still partly frozen, so the first job on each was to thaw it out all the way.
+
+![Destemmed fruit, before it goes in the fermenter]({{< s3cdn "winemaking-as-a-software-project/grapes.jpg" >}})
 
 They're two different jobs to work with, mostly because of what's in the pail.
 
@@ -19,19 +21,31 @@ The 2023 juice came pressed and already settled, with no skins and no cap to pun
 
 The freeze is the same on both. A pail stratifies as it thaws, with the sugar and the acid pooling toward the bottom, so a sample pulled early reads wrong, and it can leave pockets of ice that are nearly pure water. I melt it all back in and mix it well before I trust a number.
 
-## The reds
+## Pitching and day one
 
-I got both pails into seven gallon fermenters and pitched Uvaferm BDX on November 11. The must measured 23.5 Brix. The panel that came with the fruit had said 27.4, and I'd watered each pail back with 2.1 liters of RO water to bring it toward 25. I overshot, which cost me a little alcohol and put the start lower than I wanted.
+The Viognier went into a six gallon carboy and got TR-313 on November 10, at 25 Brix against the panel's 23.1.
+
+The reds went into seven gallon fermenters the next day. Both pails got Uvaferm BDX on November 11. The must measured 23.5 Brix. The panel that came with the fruit had said 27.4, and I'd watered each pail back with 2.1 liters of RO water to bring it toward 25. I overshot, which cost me a little alcohol and put the start lower than I wanted.
 
 A day after the pitch, the cap was up and the must was working. This is day one, with me talking through where things stand:
 
 {{< video path="winemaking-as-a-software-project/bouillage.mp4" poster="winemaking-as-a-software-project/bouillage.thumb.jpg" >}}
 
-I wrote every reading down. On November 13 they were at 21.5 and 22.5 Brix and the lag was over, so feed one went in, 4 grams of DAP and 2.5 grams of Fermaid O in each pail. On November 15 they were at 15 and 16, so feed two, 4 grams of DAP and 2 grams of Fermaid K, because the Fermaid O was gone. By November 22 pail A had dropped off the bottom of the hydrometer and pail B was still at 3 Brix.
+## The ferment
 
-![Destemmed fruit, before it goes in the fermenter]({{< s3cdn "winemaking-as-a-software-project/grapes.jpg" >}})
+I wrote every reading down. On November 13 the reds were at 21.5 and 22.5 Brix and the lag was over, so feed one went in, 4 grams of DAP and 2.5 grams of Fermaid O in each pail. On November 15 they were at 15 and 16, so feed two, 4 grams of DAP and 2 grams of Fermaid K, because the Fermaid O was gone. By November 22 pail A had dropped off the bottom of the hydrometer and pail B was still at 3 Brix.
 
 One pail trailed the other the whole way, and it was the warmer one, which took temperature off the list and left cap contact or the pitch as the likely reason. The gap held around three Brix, under the four I'd set as my line to step in, so I let it run.
+
+The white ran cool and sealed, no cap and nothing to punch down, with one Fermaid O addition. One of its readings was off, and catching it was worth the trouble. On November 15 the carboy read 16 Brix, two days after it had read 13, and Brix doesn't go up during a ferment. I marked the number suspect, degassed the sample and read it again, and got 8. I left the bad reading in the log, so the file still shows how I caught it.
+
+## Racking the white
+
+I racked the Viognier off the lees on November 24 onto three or four Campden tablets. It's dry, sulfited, topped up and sitting in glass.
+
+The reds were still on their skins at that point, and would be for three more days.
+
+## Press day
 
 I pressed both pails together on November 27, day 16 on the skins. Seven gallons came out, a full six gallon carboy and a full one gallon jug, with no sulfite and no sorbate. Both had gone dry, which was the gate I'd set before I bagged them.
 
@@ -39,25 +53,21 @@ The skins went into a basket press:
 
 {{< video path="winemaking-as-a-software-project/press.mp4" poster="winemaking-as-a-software-project/press.thumb.jpg" >}}
 
-Two days later, on November 29, I racked it off the gross lees and inoculated for malolactic fermentation in the same sitting. The dose goes by the volume of wine rather than the volume of must, so the whole 2.5 gram sachet went in, rehydrated once in about 250 milliliters with 5.3 grams of Acti-ML, then split by volume, about 215 milliliters into the carboy and 35 into the jug. The jug also got 750 milliliters of last year's red as top-up, which is about a fifth of it, so that jug is a slightly different wine from the carboy.
+## Malolactic
+
+Two days later, on November 29, I racked the reds off the gross lees and inoculated for malolactic fermentation in the same sitting. The dose goes by the volume of wine rather than the volume of must, so the whole 2.5 gram sachet went in, rehydrated once in about 250 milliliters with 5.3 grams of Acti-ML, then split by volume, about 215 milliliters into the carboy and 35 into the jug. The jug also got 750 milliliters of last year's red as top-up, which is about a fifth of it, so that jug is a slightly different wine from the carboy.
 
 The malic test that decides when I can sulfite is due between mid December and early January. I won't sulfite before then, because sulfiting a malolactic fermentation that hasn't finished stalls it and locks in the malic acid I ran it to get rid of.
 
-The reds stay in glass through 2027 and I'll bottle late that year or in 2028. Last year's batch went into bottles under these:
-
-![Two bottles of last year's wine, a Cabernet Sauvignon and a Pinot Noir, under the Froggy Night label]({{< s3cdn "winemaking-as-a-software-project/froggy-night-label.jpg" >}})
-
-## The white
-
-The Viognier went into a six gallon carboy and got TR-313 the day before the reds, at 25 Brix against the panel's 23.1. It ran cool and sealed, no cap and nothing to punch down, with one Fermaid O addition.
-
-One reading was off and worth the trouble. On November 15 the carboy read 16 Brix, two days after it had read 13, and Brix doesn't go up during a ferment. I marked the number suspect, degassed the sample and read it again, and got 8. I left the bad reading in the log, so the file still shows how I caught it.
-
-I racked it off the lees on November 24 onto three or four Campden tablets. It's dry, sulfited, topped up and sitting in glass, and it'll go into bottles sometime in 2027.
+## Where they are now
 
 The reds are still working through malolactic and the white is dropping clear. Both of them as they sit now:
 
 ![The two carboys side by side, the reds dark and still in malolactic fermentation, the white dropping clear]({{< s3cdn "winemaking-as-a-software-project/both-wines.jpg" >}})
+
+The white goes into bottles sometime in 2027. The reds stay in glass through 2027 and I'll bottle late that year or in 2028. Last year's batch went into bottles under these:
+
+![Two bottles of last year's wine, a Cabernet Sauvignon and a Pinot Noir, under the Froggy Night label]({{< s3cdn "winemaking-as-a-software-project/froggy-night-label.jpg" >}})
 
 ## Carbonating the white
 
