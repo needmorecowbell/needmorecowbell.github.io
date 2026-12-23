@@ -93,7 +93,7 @@ The log is append only, newest at the bottom, and I don't edit an old entry. If 
 
 The file that looks most like work is the run-sheet for the rack and the inoculation. It reads like something I'd write before a deploy: six checks to pass before I start, each with what to do if it fails, a numbered sequence, and the conditions that mean I stop. Is the wine above 61 degrees, because the culture stalls if it's cold. Is the terminal gravity confirmed, because a stuck ferment doesn't go into a malolactic fermentation.
 
-Next to the decisions file is the open questions file, which has two lists: things I haven't decided, and things I never wrote down. The second list is longer. The carbonation plan is in the first one, along with the malic test I haven't bought and the free SO2 test the white wants.
+Next to it is the open questions file, where the loose ends live. The calls I haven't made go in one list and the numbers I never wrote down go in the other, and the missing numbers are winning. The carbonation plan is one of the undecided ones, next to the malic test I haven't bought and the free SO2 test the white wants.
 
 The archive folder has the three files from before I reorganized everything on November 28, the old journal, the batch plan and the timeline. They're marked superseded and I don't touch them, so the original wording stays where I can get to it.
 
