@@ -9,7 +9,9 @@ description: "A Python tool that logs into the picture frames' cloud, pulls down
 
 What I don't like is that those photos live in Aura's cloud. The frame shows a copy; the account is the archive. If the service goes away, the pictures go with it. Somebody sent me a photo of my kid and I don't have the file.
 
-The frames are more open than they look, which is worth knowing before you buy one. Aura's API lists every frame an account has access to, and it serves a frame's whole album to anyone on that frame, however few of the photos they sent. Add a friend to your frame and they can download your entire album. I would not design it that way, and it is what makes this tool possible, since the frames my family shared with me are all it needs.
+The frames are more open than they look, which is worth knowing before you buy one. Aura's API lists every frame an account has access to, and it serves a frame's whole album to anyone on that frame, however few of the photos they sent. Add a friend to your frame and they can download your entire album. I would not design it that way, and it is what makes this tool possible.
+
+The frame with my name on it was bought for that and nothing else, to hold a seat on the family's frames. The pictures I care about hang on other people's walls.
 
 So I wrote `aura_bulk_dl` to pull the whole account down onto hardware the family owns. Once the photos are here, the service is a convenience rather than the archive: `main.py` at the root, modules in `src/`, a nightly systemd job that runs it unattended.
 
