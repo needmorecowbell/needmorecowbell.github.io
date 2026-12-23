@@ -57,7 +57,7 @@ The other one I only avoided because I read about it first. If you set a battery
 
 ## First flight
 
-It flew in the backyard, hovered, and landed in one piece. That took about two weeks of reading release notes and config dumps to get to.
+It flew in the backyard, hovered, and landed in one piece. Getting there was mostly watching other people do it on YouTube, and pairing with an AI assistant to choose the parts and work through the problems.
 
 One thing to know before you buy goggles: they record video but no audio, and the on-screen display is not burned into the recording. Each clip lands with an OSD sidecar file beside it, so the goggles' view of the flight is saved with the video. The flight controller keeps its own blackbox on flash, which has far more in it, but the sidecars are the ones that travel with the clips.
 
