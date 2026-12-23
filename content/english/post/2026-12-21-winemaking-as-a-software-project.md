@@ -1,5 +1,5 @@
 ---
-title: "Winemaking as a Software Project"
+title: "Winemaking: Two Wines from Three Pails"
 date: "2026-12-21"
 tags: ["winemaking", "git", "documentation", "fermentation", "DIY"]
 description: "A Cabernet Sauvignon from this year's harvest and a 2023 Viognier juice, from the thaw through fermentation, the press and malolactic, to where the two carboys sit now."
