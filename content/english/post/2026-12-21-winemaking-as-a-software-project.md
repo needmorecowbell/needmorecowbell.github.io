@@ -23,7 +23,7 @@ The freeze is the same on both. A pail stratifies as it thaws, with the sugar an
 
 I got both pails into seven gallon fermenters and pitched Uvaferm BDX on November 11. The must measured 23.5 Brix. The panel that came with the fruit had said 27.4, and I'd watered each pail back with 2.1 liters of RO water to bring it toward 25. I overshot, which cost me a little alcohol and put the start lower than I wanted.
 
-A day after the pitch, the cap was up and the must was working. This is day one:
+A day after the pitch, the cap was up and the must was working. This is day one, with me talking through where things stand:
 
 {{< video path="winemaking-as-a-software-project/bouillage.mp4" poster="winemaking-as-a-software-project/bouillage.thumb.jpg" >}}
 
@@ -39,7 +39,9 @@ Two days later, on November 29, I racked it off the gross lees and inoculated fo
 
 The malic test that decides when I can sulfite is due between mid December and early January. I won't sulfite before then, because sulfiting a malolactic fermentation that hasn't finished stalls it and locks in the malic acid I ran it to get rid of.
 
-The reds stay in glass through 2027 and I'll bottle late that year or in 2028.
+The reds stay in glass through 2027 and I'll bottle late that year or in 2028. Last year's batch went into bottles under these:
+
+![Two bottles of last year's wine, a Cabernet Sauvignon and a Pinot Noir, under the Froggy Night label]({{< s3cdn "winemaking-as-a-software-project/froggy-night-label.jpg" >}})
 
 ## The white
 
@@ -48,6 +50,10 @@ The Viognier went into a six gallon carboy and got TR-313 the day before the red
 One reading was off and worth the trouble. On November 15 the carboy read 16 Brix, two days after it had read 13, and Brix doesn't go up during a ferment. I marked the number suspect, degassed the sample and read it again, and got 8. I left the bad reading in the log, so the file still shows how I caught it.
 
 I racked it off the lees on November 24 onto three or four Campden tablets. It's dry, sulfited, topped up and sitting in glass, and it'll go into bottles sometime in 2027.
+
+The reds are still working through malolactic and the white is dropping clear. Both of them as they sit now:
+
+![The two carboys side by side, the reds dark and still in malolactic fermentation, the white dropping clear]({{< s3cdn "winemaking-as-a-software-project/both-wines.jpg" >}})
 
 ## Carbonating the white
 
