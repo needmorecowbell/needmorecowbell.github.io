@@ -5,9 +5,17 @@ tags: ["fpv", "drone", "betaflight", "elrs", "walksnail", "electronics", "DIY"]
 description: "Getting into FPV from zero: a Flywoo FireFly 18, the radio and video links, the Betaflight battery settings, one crash, and two evenings spent blaming the wrong part."
 ---
 
-I've been wanting to get into FPV for a while. This fall I finally bought a quad and spent about a month getting it in the air. Most of that month went into firmware and configuration, which I hadn't expected.
+I've been wanting to get into FPV for a while. This fall I finally bought a quad and spent about a month getting it in the air. Most of that month went into firmware and configuration, which I hadn't expected. Here's what I ended up with, and what went wrong along the way.
 
-Here's what I ended up with and what went wrong.
+## What it takes
+
+If you're thinking about getting into FPV, the sim is the first hurdle, then the setup, then the bench, because you will crash. All of that stands between you and the flying, and it's the part worth weighing before you start. It's an unforgiving hobby, and it asks you to learn a lot of technical things you probably didn't picture if all you wanted was the feeling of flying.
+
+## Flying it
+
+Most of my flying has been in parks and around town. The most recent session was downtown and ran from the afternoon into the evening:
+
+{{< gallery path="drone" id="fpv-flights" images="park_path.mp4, city_skyline.mp4, city_riverfront.mp4, city_lights.mp4" />}}
 
 ## The gear
 
@@ -57,7 +65,7 @@ The other one I only avoided because I read about it first. If you set a battery
 
 ## First flight
 
-It flew in the backyard, hovered, and landed in one piece. Getting there was mostly watching other people do it on YouTube, and pairing with an AI assistant to choose the parts and work through the problems.
+It flew in the backyard, hovered, and landed in one piece. Getting there was mostly watching other people do it on YouTube, and pairing with Maestro, my AI assistant, to choose the parts and work through the problems.
 
 One thing to know before you buy goggles: they record video but no audio, and the on-screen display is not burned into the recording. Each clip lands with an OSD sidecar file beside it, so the goggles' view of the flight is saved with the video. The flight controller keeps its own blackbox on flash, which has far more in it, but the sidecars are the ones that travel with the clips.
 
@@ -96,11 +104,3 @@ I bought a Caddx GM3 V2 gimbal and an Avatar HD Pro VTX to build into a pod: cam
 The crawler gets a dock on its roll bar. A drone could carry one, or a submersible, or a branch up a tree. Stationary or in motion, the same camera looks from somewhere I couldn't otherwise get to, and that's the appeal.
 
 The other thing I've been building is a sync tool for the goggles' SD card. It copies clips into an archive and hashes each one on the way in and again after it lands. When the card's filesystem reports a date that can't be right, it reads the date out of the mp4 header instead. The archive feeds my phone's photo library, so a new flight turns up there, and I still go through the clips and delete the ones I don't want before it fills up.
-
-## Flying it
-
-I've been flying it since, mostly in parks and around town. The most recent session was downtown and ran from the afternoon into the evening:
-
-{{< gallery path="drone" id="fpv-flights" images="park_path.mp4, city_skyline.mp4, city_riverfront.mp4, city_lights.mp4" />}}
-
-If you're thinking about getting into FPV, the sim is the first hurdle, then the setup, then the bench, because you will crash. All of that stands between you and the flying, and it's the part worth weighing before you start. It's an unforgiving hobby, and it asks you to learn a lot of technical things you probably didn't picture if all you wanted was the feeling of flying.
