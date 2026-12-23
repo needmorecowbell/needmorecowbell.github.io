@@ -59,7 +59,7 @@ The other one I only avoided because I read about it first. If you set a battery
 
 It flew in the backyard, hovered, and landed in one piece. That took about two weeks of reading release notes and config dumps to get to.
 
-One thing to know before you buy goggles: they record video but no audio, and the on-screen display is not burned into the recording. Each clip lands with an OSD sidecar file beside it. That turned out to matter, since those sidecars are the only telemetry record I have.
+One thing to know before you buy goggles: they record video but no audio, and the on-screen display is not burned into the recording. Each clip lands with an OSD sidecar file beside it, so the goggles' view of the flight is saved with the video. The flight controller keeps its own blackbox on flash, which has far more in it, but the sidecars are the ones that travel with the clips.
 
 ## The crash
 
