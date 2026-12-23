@@ -750,6 +750,17 @@ header .nav__list .nav__links a.current::after {
   max-width: 70ch;
 }
 
+/* Constrain videos the way the theme constrains images, so they stay inside
+   the reading column instead of rendering at their intrinsic width. The
+   height cap keeps portrait phone video from running off the screen. */
+.post .post-content video {
+  display: block;
+  max-width: 100%;
+  max-height: 70vh;
+  height: auto;
+  margin: 0 auto;
+}
+
 .post .post-content p,
 .post .post-content li {
   font-size: 1.5rem;
