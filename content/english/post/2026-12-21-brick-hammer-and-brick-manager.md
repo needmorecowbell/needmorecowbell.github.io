@@ -1,13 +1,13 @@
 ---
-title: "Brick Hammer: Managing the Card a Handheld Boots From"
+title: "Brick Hammer: Managing the Card and Driving the Handheld"
 date: "2026-12-21"
 tags: ["handheld", "nextui", "cli", "python", "emulation", "homelab"]
-description: "A management CLI for a NextUI handheld, and the design choices that make it useful: three exit codes, one JSON contract, evidence-based identity detection, and one engine for every write."
+description: "A management and automation CLI for a NextUI handheld: three exit codes, one JSON contract, one engine for every write, and a device-side input server that reads the screen and presses the buttons."
 ---
 
-I have a handheld, a variant of the TrimUI Brick I call the Brick Hammer. It runs NextUI, which boots from a microSD card, and the ROMs, the BIOS files, the saves and the paks all live on that card, which makes the card the thing worth looking after. I wrote a command line tool called brick-manager to do it: inventory what is on the card, copy ROM sets onto it from the library on the network, back up and restore the saves, tidy the library, and check the state of the whole thing before it writes.
+I have a handheld, the TrimUI Brick Hammer, a metal-shell variant of the TrimUI Brick. It runs NextUI, which boots from a microSD card, and the ROMs, the BIOS files, the saves and the paks all live on that card. I wrote a command line tool called brick-manager to look after it, and it has grown into two jobs: manage the card, and drive a handheld that is already running.
 
-Every one of those jobs starts the same way. It has to find the card, and the first command, `doctor`, answers which route to it is live right now and what device is on the other end.
+The management half inventories what is on the card, copies ROM sets onto it from the library on the network, backs up and restores the saves, tidies the library, and checks the state of the whole thing before it writes. Every one of those jobs starts the same way: it has to find the card, and the first command, `doctor`, answers which route to it is live right now and what device is on the other end.
 
 Here it is running a NES game, which is most of what I ask of it:
 
@@ -98,11 +98,13 @@ Every write goes through one place because I do not trust a rule that lives in t
 
 On a normal day I run `doctor` first and let the exit code decide whether the rest of the plan proceeds. A 2 means a route is not up or a config key is wrong, and the report names the source. A 1 means stop and read the remedy lines. The work was deciding which facts deserved a stable name, and putting the destructiveness behind a type with four methods and a journal.
 
-## What comes next
+## The input server
 
-The help above lists one command this post has not needed yet. `device` reads the screen of a live Brick, mimics its button presses, and launches the titles and paks the launcher would. That is enough to play a game by remote control and watch what happens, which is the other half of the project.
+The other half of the tool drives a handheld that is already on. The commands that attach a pad, press, and take it away again cannot react to anything, because the kernel listing a pad is not an app having opened it, and a pad that appears after a program started may be ignored. So the persistent piece is a device-side agent, `tools/device_server.c`: it creates one virtual pad carrying the real pad's bus, vendor, product and capabilities under its own name, keeps it for the session, takes the wake-lock, and serves a line protocol on a loopback port. The host reaches it through an SSH channel, so nothing is exposed on the network and no password is invented for a device that has none.
 
-The next post is about the brain that sits on top of it: reading the frames, choosing the press, and learning from the score. Everything here is what it stands on, since you cannot teach a machine to play a game until you can drive the machine and see the result.
+What the agent offers is small. Ask for a frame and it answers with the screen, cropped to the game's region. Press a button and it holds it for as long as you ask. `device play` runs the whole story unattended: start the pad before the title, launch the title the way the launcher would, refuse to press unless the emulator owns the screen, take a still no-input control, press, capture what changed, then release everything, stop the title, write the framebuffer back byte for byte, and check that the input list and the settings file are exactly what they were.
+
+The ceiling is measured rather than hoped for. The link carries about 11 frames a second at a GBA's 240x160, which is enough for a turn-based or puzzle game in real time and not enough for a platformer. `device bot` runs the same session as a loop, and that loop is the next post: the brain that reads those frames, picks the press, and learns from the score.
 
 ## What else lives in the tree
 
