@@ -1,5 +1,5 @@
 ---
-title: "Moochnet: Building My Own Cable System"
+title: "Cable TV Simulator"
 date: "2026-12-21"
 tags: ["homelab", "selfhosted", "crt", "mpv", "linux"]
 description: "Putting my own library on real channels with schedules and commercial breaks, and the box that ended up driving a CRT."
@@ -33,6 +33,32 @@ There are eighty-eight of them. Some are decades, one each from 1920 through the
 Then it gets strange. Channels 121 through 130 are generative art: a triangle field, Conway's Game of Life, a drifting Mandelbrot, Sierpinski weaves, a plasma swirl, a wireframe fabric, a phyllotaxis bloom, a chaos attractor, a test card, and the radar. 131 and 132 are arcade attract modes and retro games.
 
 ![The guide channel, which is itself just a web page]({{< s3cdn "moochnet-cable-system/guide.jpg" >}})
+
+## Generative art
+
+Ten of the channels draw their own picture. They are the ones I leave running when nothing I asked for is on, and there is nothing to schedule and nothing to store for any of them.
+
+Seven of the ten are an mpv filter graph and nothing else. The channel's media URL is an `av://lavfi:` graph, mpv evaluates it, and no other process runs and no file is ever encoded. The program is the graph:
+
+- Triangle Field is `cellauto` at rule 90, scrolling
+- Conway Garden is `life` at B3/S23, seeded six percent full
+- Mandelbrot Drift is `mandelbrot` at 256 iterations, zooming from 1.4 to 0.5
+- Sierpinski Weave is `sierpinski` as a carpet
+- Plasma Swirl is `gradients` as a spiral, black to white
+- Test Card is `testsrc2`
+- Phyllotaxis Bloom is a single `geq` expression drawing a golden angle spiral
+
+The other three are `box://render/` programs, because a filter graph is the wrong tool for them. The box renders those itself with a small renderer that writes raw 8-bit grey frames into a private mpv. Wireframe Fabric is a terrain mesh, Chaos Attractor is a Lorenz attractor with a density trail, and Radar is a scope.
+
+Radar is the one that is not synthetic. The URL carries the range, the ring count, the sweep time and two switches. One draws live ADS-B returns, so the blips are real aircraft, and the other draws satellite elements from a two line element set. It is a scope showing what is overhead right now.
+
+{{< gallery path="moochnet-cable-system/art" thumbnailSize="200" images="art-121-triangle-field.mp4, art-122-conway-garden.mp4, art-123-mandelbrot-drift.mp4, art-124-sierpinski-weave.mp4, art-125-plasma-swirl.mp4, art-126-test-card.mp4, art-127-wireframe-fabric.mp4, art-128-phyllotaxis-bloom.mp4, art-129-chaos-attractor.mp4, art-130-radar.mp4" />}}
+
+Two of them are worth more than twenty seconds. Mandelbrot Drift's zoom runs from 1.4 to 0.5 over sixty seconds, so the clip above is a third of one pass, and the Lorenz attractor's two lobes morph on cycles of about seventy and ninety seconds.
+
+{{< video path="moochnet-cable-system/art/art-123-mandelbrot-drift-60s.mp4" >}}
+
+{{< video path="moochnet-cable-system/art/art-129-chaos-attractor-60s.mp4" >}}
 
 ## Channels that are web pages
 
