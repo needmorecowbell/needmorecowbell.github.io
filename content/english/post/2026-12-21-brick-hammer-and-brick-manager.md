@@ -1,11 +1,13 @@
 ---
-title: "Brick Hammer: Preflighting the Card a Handheld Boots From"
+title: "Brick Hammer: Managing the Card a Handheld Boots From"
 date: "2026-12-21"
 tags: ["handheld", "nextui", "cli", "python", "emulation", "homelab"]
 description: "A management CLI for a NextUI handheld, and the design choices that make it useful: three exit codes, one JSON contract, evidence-based identity detection, and one engine for every write."
 ---
 
-I have a handheld, a variant of the TrimUI Brick I call the Brick Hammer. It runs NextUI, which boots from a microSD card. The ROMs, the BIOS files, the saves and the paks all live on that card. I wrote a command line tool called brick-manager to look after it. Its first command, `doctor`, answers one question. Which route to the card is live right now, and what device is on the other end.
+I have a handheld, a variant of the TrimUI Brick I call the Brick Hammer. It runs NextUI, which boots from a microSD card, and the ROMs, the BIOS files, the saves and the paks all live on that card, which makes the card the thing worth looking after. I wrote a command line tool called brick-manager to do it: inventory what is on the card, copy ROM sets onto it from the library on the network, back up and restore the saves, tidy the library, and check the state of the whole thing before it writes.
+
+Every one of those jobs starts the same way. It has to find the card, and the first command, `doctor`, answers which route to it is live right now and what device is on the other end.
 
 Here it is running a NES game, which is most of what I ask of it:
 
@@ -44,9 +46,9 @@ The Brick is a Linux handheld, not a camera, so a USB-C cable does not give me a
 
 On a run against my own card, the card route came back `ok` with the identity detected, but no SSH or FTP host was configured, so both routes were `unknown` and the command exited 2. The card was fine, and the tool still told its caller that not every route was live.
 
-## Why a preflight tool needs a machine-readable contract
+## Why a tool you script needs a machine-readable contract
 
-A preflight command exists to be called by something else, usually a script or an agent deciding what to do next. If its only output is a table for a person, that caller ends up parsing prose, and every wording change becomes a breaking change nobody noticed.
+A command that gets called by something else has to be readable by something else. When the caller is a script or an agent deciding what to do next and the only output is a table for a person, the caller ends up parsing prose, and every wording change becomes a breaking change nobody noticed.
 
 `doctor --json` prints the very same report object as the table. One JSON document, a `schema_version` field, sorted keys. The table renderer and the JSON serializer both read one report object, and the JSON is a straight serialization of it rather than a structure re-derived from the table, so the two views cannot drift. The schema version is bumped whenever a field changes meaning, so a consumer can refuse to misread old data. The rich library is never imported at module scope, so the table degrades to aligned text when it is absent.
 
