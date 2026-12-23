@@ -35,6 +35,10 @@ One pail trailed the other the whole way, and it was the warmer one, which took 
 
 I pressed both pails together on November 27, day 16 on the skins. Seven gallons came out, a full six gallon carboy and a full one gallon jug, with no sulfite and no sorbate. Both had gone dry, which was the gate I'd set before I bagged them.
 
+The skins went into a basket press:
+
+{{< video path="winemaking-as-a-software-project/press.mp4" poster="winemaking-as-a-software-project/press.thumb.jpg" >}}
+
 Two days later, on November 29, I racked it off the gross lees and inoculated for malolactic fermentation in the same sitting. The dose goes by the volume of wine rather than the volume of must, so the whole 2.5 gram sachet went in, rehydrated once in about 250 milliliters with 5.3 grams of Acti-ML, then split by volume, about 215 milliliters into the carboy and 35 into the jug. The jug also got 750 milliliters of last year's red as top-up, which is about a fifth of it, so that jug is a slightly different wine from the carboy.
 
 The malic test that decides when I can sulfite is due between mid December and early January. I won't sulfite before then, because sulfiting a malolactic fermentation that hasn't finished stalls it and locks in the malic acid I ran it to get rid of.
