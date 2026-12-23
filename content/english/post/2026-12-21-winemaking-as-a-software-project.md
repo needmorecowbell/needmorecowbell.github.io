@@ -9,7 +9,9 @@ I picked up three pails this fall, two of red must and one of white juice. I've 
 
 ## The fruit and the juice
 
-The red is Cabernet Sauvignon, Clone 169 from the McGah Family Heritage Vineyard in Rutherford, and it's from this year's harvest. The white is a Viognier from Walla Walla, pressed back in 2023 and shipped frozen. All three arrived on November 9 still partly frozen, so the first job on each was to thaw it out all the way.
+The red is Cabernet Sauvignon, Clone 169 from the [McGah Family Heritage Vineyard](https://scarlettwines.com/story/vineyards), on Rutherford's eastern bench near the Silverado Trail, and it's from this year's harvest. The white is a Viognier from [Walla Walla Valley](https://wallawallawine.com/), pressed back in 2023 and shipped frozen. All three arrived on November 9 still partly frozen, so the first job on each was to thaw it out all the way.
+
+Both came to me through [Wine Grapes Direct](https://winegrapesdirect.com/shop), which is the middleman. The vines are the McGah family's, farmed by Garvey Vineyard Management: the Cabernet was planted in 2019, and the Viognier comes from a Walla Walla Valley block planted in 2011.
 
 ![Destemmed fruit, before it goes in the fermenter]({{< s3cdn "winemaking-as-a-software-project/grapes.jpg" >}})
 
