@@ -5,60 +5,11 @@ tags: ["linux", "gnome", "wayland", "rust", "speech", "cli"]
 description: "A command line tool that turns speech into text in whatever field has focus, and the desktop constraints that shaped every part of it."
 ---
 
-I wrote a tool called `vc`. You press a key, speak, and the words land in whatever text field has focus. Most of the work went into the desktop rather than the speech.
+I wanted to talk to the machine and have the words land in the field I was already in, and nothing I found would do that on GNOME Wayland.
+
+So I wrote a tool called `vc`: you press a key, speak, and the text appears in whatever field has focus. Most of the work went into the desktop rather than the speech.
 
 ## Typing into a Wayland window
-
-```console
-$ vc --help
-Speech-to-text and text-to-speech over OpenRouter
-
-Commands:
-  stt          Transcribe an audio file
-  tts          Synthesize speech from text
-  voices       List the speech and transcription models available on OpenRouter
-  models       Fetch the local model files the local backends run on, and list what is already on this machine
-  clean        Clean up a transcript with a language model
-  record       Record from the microphone, then transcribe the recording
-  config       Inspect or initialize the configuration
-  doctor       Check the local environment and the OpenRouter credentials
-  ptt          Run the push-to-talk daemon, or talk to the one that is running
-  keys         Read the kernel's key events directly, from an input device
-  overlay      Show the live transcription of a recording as it is spoken, and install the GNOME Shell surface that draws it over the screen
-  clone        Save, list, inspect, and remove the voice profiles `vc tts --profile` speaks in
-  inject       Inject text into the focused window
-  completions  Print a shell completion script on stdout, generated from this command tree so it matches the flags `clap` actually parses
-  help         Print this message or the help of the given subcommand(s)
-```
-
-The diagnostic is the part I use most, because every one of these is a piece that can be missing:
-
-```console
-$ vc doctor
-PASS  config file       ~/.config/voice_controls/config.toml
-PASS  config perms      ~/.config/voice_controls/config.toml is 0600
-PASS  api key           found in the config file
-PASS  api key accepted  OpenRouter accepted the key
-PASS  stt binary        ~/.local/bin/whisper-cli (stt.backend is cloud)
-PASS  stt model         base.en 141.1 MiB at ~/.local/share/voice_controls/models/stt/base.en/ggml-base.en.bin
-PASS  tts binary        ~/.local/bin/piper (tts.backend is cloud)
-PASS  tts voice         en_US-lessac-medium 60.3 MiB at ~/.local/share/voice_controls/models/tts/en_US-lessac-medium/en_US-lessac-medium.onnx
-PASS  ffmpeg            /usr/bin/ffmpeg, /usr/bin/ffprobe
-PASS  recorder          /usr/bin/pw-record
-PASS  fabric            ~/.local/bin/fabric 1.4.364
-PASS  ydotool           /usr/bin/ydotool
-PASS  ydotoold          /usr/bin/ydotoold answering at /run/user/1000/.ydotool_socket
-PASS  uinput            /dev/uinput is writable by this user
-PASS  input group       this user is in `input` (gid 994)
-PASS  hold device       /dev/input/by-path/platform-i8042-serio-0-event-kbd (AT Translated Set 2 keyboard) reports KEY_RIGHTCTRL
-PASS  keybinding        no keybinding is registered; hold-to-talk reads its own key, so this is not a missing piece -- `vc ptt install-keybinding` adds the toggle back if a press is wanted as well
-PASS  ptt daemon        idle
-PASS  overlay           the shell extension voice-controls@voice-controls is enabled; speaking shows the live text
-PASS  cache dir         ~/.cache/voice_controls (0700)
-PASS  data dir          ~/.local/share/voice_controls (0700)
-PASS  state dir         ~/.local/state/voice_controls (0700)
-22 checks: all passed
-```
 
 On X11 you synthesize input with `xdotool`. On Wayland the equivalent is `wtype`. Neither works here. `xdotool` needs X11, and I run GNOME on Wayland. `wtype` talks to the compositor's virtual keyboard protocol, which is a wlroots thing. GNOME Shell is not wlroots and does not implement it.
 
@@ -97,6 +48,69 @@ TTS is the same binary pointed the other way. `vc tts "..."` posts the text to t
 The container is where the two engines disagree. The endpoint takes `mp3` or `pcm` and nothing else, and which of the two a model offers is the provider's choice. `piper` writes a WAV and only a WAV, so any other container is that WAV rewritten by `ffmpeg`. The command line's `--format` is the contract either way.
 
 Having both directions in one program means they compose. `vc stt recording.wav | vc clean | vc tts -` transcribes a file, tidies it, and reads it back, and each stage is a pipe.
+
+## The command surface
+
+Everything above is one binary with a subcommand for each piece of it. `vc --help` is the map:
+
+```console
+$ vc --help
+Speech-to-text and text-to-speech over OpenRouter
+
+Usage: vc [OPTIONS] <COMMAND>
+
+Commands:
+  stt          Transcribe an audio file
+  tts          Synthesize speech from text
+  voices       List the speech and transcription models available on OpenRouter
+  models       Fetch the local model files the local backends run on, and list what is already on this machine
+  clean        Clean up a transcript with a language model
+  record       Record from the microphone, then transcribe the recording
+  config       Inspect or initialize the configuration
+  doctor       Check the local environment and the OpenRouter credentials
+  ptt          Run the push-to-talk daemon, or talk to the one that is running
+  keys         Read the kernel's key events directly, from an input device
+  overlay      Show the live transcription of a recording as it is spoken, and install the GNOME Shell surface that draws it over the screen
+  clone        Save, list, inspect, and remove the voice profiles `vc tts --profile` speaks in
+  inject       Inject text into the focused window
+  completions  Print a shell completion script on stdout, generated from this command tree so it matches the flags `clap` actually parses
+  help         Print this message or the help of the given subcommand(s)
+
+Options:
+      --json     Emit the machine-readable result as JSON on stdout
+      --verbose  Print diagnostics on stderr
+  -h, --help     Print help
+  -V, --version  Print version
+```
+
+The diagnostic is the part I use most, because every one of these is a piece that can be missing:
+
+```console
+$ vc doctor
+PASS  config file       ~/.config/voice_controls/config.toml
+PASS  config perms      ~/.config/voice_controls/config.toml is 0600
+PASS  api key           found in the config file
+PASS  api key accepted  OpenRouter accepted the key
+PASS  stt binary        ~/.local/bin/whisper-cli (stt.backend is cloud)
+PASS  stt model         base.en 141.1 MiB at ~/.local/share/voice_controls/models/stt/base.en/ggml-base.en.bin
+PASS  tts binary        ~/.local/bin/piper (tts.backend is cloud)
+PASS  tts voice         en_US-lessac-medium 60.3 MiB at ~/.local/share/voice_controls/models/tts/en_US-lessac-medium/en_US-lessac-medium.onnx
+PASS  ffmpeg            /usr/bin/ffmpeg, /usr/bin/ffprobe
+PASS  recorder          /usr/bin/pw-record
+PASS  fabric            ~/.local/bin/fabric 1.4.364
+PASS  ydotool           /usr/bin/ydotool
+PASS  ydotoold          /usr/bin/ydotoold answering at /run/user/1000/.ydotool_socket
+PASS  uinput            /dev/uinput is writable by this user
+PASS  input group       this user is in `input` (gid 994)
+PASS  hold device       /dev/input/by-path/platform-i8042-serio-0-event-kbd (AT Translated Set 2 keyboard) reports KEY_RIGHTCTRL
+PASS  keybinding        no keybinding is registered; hold-to-talk reads its own key, so this is not a missing piece -- `vc ptt install-keybinding` adds the toggle back if a press is wanted as well
+PASS  ptt daemon        idle
+PASS  overlay           the shell extension voice-controls@voice-controls is enabled; speaking shows the live text
+PASS  cache dir         ~/.cache/voice_controls (0700)
+PASS  data dir          ~/.local/share/voice_controls (0700)
+PASS  state dir         ~/.local/state/voice_controls (0700)
+22 checks: all passed
+```
 
 ## What the constraints cost
 
