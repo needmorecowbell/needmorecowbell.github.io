@@ -13,6 +13,8 @@ Here's what I ended up with and what went wrong.
 
 I went with a 1S quad. It's the smallest and cheapest class, and it's the least likely to hurt anyone. Props are 1.8 inch, the whole thing runs on one cell, and a bad crash usually costs you a prop.
 
+![The quad on the bench, mud and all]({{< s3cdn "drone/quad.jpg" >}})
+
 | Part | What I got |
 |---|---|
 | Frame | Flywoo FireFly 18 (1.8" props, 1S) |
@@ -104,5 +106,13 @@ I've been flying it since, mostly in parks and around town:
 {{< video path="drone/city_river.mp4" poster="drone/city_river.thumb.jpg" >}}
 
 {{< video path="drone/city_night.mp4" poster="drone/city_night.thumb.jpg" >}}
+
+The most recent session was downtown and ran from the afternoon into the evening:
+
+{{< video path="drone/city_skyline.mp4" poster="drone/city_skyline.thumb.jpg" >}}
+
+{{< video path="drone/city_riverfront.mp4" poster="drone/city_riverfront.thumb.jpg" >}}
+
+{{< video path="drone/city_lights.mp4" poster="drone/city_lights.thumb.jpg" >}}
 
 If you're thinking about getting into FPV, the setup is where the time goes. Check the firmware version rules before you flash anything, check the regulatory domain on both radios, and when something breaks, suspect the cheap parts first. I spent two evenings on a flight controller that was never broken.
