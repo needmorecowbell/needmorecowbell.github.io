@@ -23,6 +23,10 @@ The freeze is the same on both. A pail stratifies as it thaws, with the sugar an
 
 I got both pails into seven gallon fermenters and pitched Uvaferm BDX on November 11. The must measured 23.5 Brix. The panel that came with the fruit had said 27.4, and I'd watered each pail back with 2.1 liters of RO water to bring it toward 25. I overshot, which cost me a little alcohol and put the start lower than I wanted.
 
+A day after the pitch, the cap was up and the must was working. This is day one:
+
+{{< video path="winemaking-as-a-software-project/bouillage.mp4" poster="winemaking-as-a-software-project/bouillage.thumb.jpg" >}}
+
 I wrote every reading down. On November 13 they were at 21.5 and 22.5 Brix and the lag was over, so feed one went in, 4 grams of DAP and 2.5 grams of Fermaid O in each pail. On November 15 they were at 15 and 16, so feed two, 4 grams of DAP and 2 grams of Fermaid K, because the Fermaid O was gone. By November 22 pail A had dropped off the bottom of the hydrometer and pail B was still at 3 Brix.
 
 ![Destemmed fruit, before it goes in the fermenter]({{< s3cdn "winemaking-as-a-software-project/grapes.jpg" >}})
