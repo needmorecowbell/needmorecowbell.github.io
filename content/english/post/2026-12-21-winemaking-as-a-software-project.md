@@ -1,67 +1,116 @@
 ---
-title: "Winemaking as a Software Project"
+title: "Winemaking, With a Git Repository"
 date: "2026-12-21"
 tags: ["winemaking", "git", "documentation", "fermentation", "DIY"]
-description: "Keeping a harvest in a git repository, with a decisions log, an append-only journal, per-batch files and a run-sheet for the malolactic inoculation."
+description: "A Cabernet Sauvignon from this year's harvest and a 2023 Viognier juice, from the thaw through fermentation, the press and malolactic, to where the two carboys sit now."
 ---
 
-This fall I made wine from ten gallons of red must and five of white juice, and I kept the record of it in a git repository. That is a habit from work, and by the second week it felt normal.
+I picked up three pails this fall, two of red must and one of white juice. I've been keeping the record of them in a git repository, which is what I do at work. The record has earned its place and I'll get to it below. The wine is the part I keep thinking about.
 
-The fruit arrived on November 9, partially frozen. Two five gallon pails of Cabernet Sauvignon Clone 169 from the McGah Family Heritage Vineyard in Rutherford, and a pail of Viognier juice from Walla Walla pressed in 2023. Step one was a full thaw.
+## The fruit and the juice
 
-## The three batches
+The red is Cabernet Sauvignon, Clone 169 from the [McGah Family Heritage Vineyard](https://scarlettwines.com/story/vineyards), on Rutherford's eastern bench near the Silverado Trail, and it's from this year's harvest. The white is a Viognier from [Walla Walla Valley](https://wallawallawine.com/), pressed back in 2023 and shipped frozen. All three arrived on November 9 still partly frozen, so the first job on each was to thaw it out all the way.
 
-Each batch is a file. `batches/A-B-cabernet-169.md` covers both red pails: the same fruit, yeast and program, fermented separately in two seven gallon fermenters because that is what the pails fit. `batches/C-viognier.md` covers the white.
+Both came to me through [Wine Grapes Direct](https://winegrapesdirect.com/shop), which is the middleman. The vines are the McGah family's, farmed by Garvey Vineyard Management: the Cabernet was planted in 2019, and the Viognier comes from a Walla Walla Valley block planted in 2011.
 
-The reds pitched Uvaferm BDX on November 11 at a measured 23.5 Brix. The shipped panel said 27.4. I had water backed each pail with 2.1 liters of RO water to chase 25 Brix and overshot, which cost a little alcohol. The white pitched TR-313 the day before at 25 Brix.
+![Destemmed fruit, before it goes in the fermenter]({{< s3cdn "winemaking-as-a-software-project/grapes.jpg" >}})
 
-Every reading went into the batch file. November 13: 21.5 and 22.5 Brix, the end of lag, so feed one went in at 4 grams of DAP and 2.5 grams of Fermaid O per pail. November 15: 15 and 16 Brix, so feed two, 4 grams of DAP and 2 grams of Fermaid K because the Fermaid O was gone. By November 22 pail A had bottomed out on the hydrometer and pail B sat at 3 Brix.
+They're two different jobs to work with, mostly because of what's in the pail.
 
+The red came as must, skins and all. That leaves the maceration to me. I punch the cap down twice a day, watch how it's extracting, and decide when to press, and the color and the structure come out of that. It also means the must sits open to the air the whole time it's on the skins.
 
-![Destemmed fruit, before it goes in the carboy]({{< s3cdn "winemaking-as-a-software-project/grapes.jpg" >}})
+The 2023 juice came pressed and already settled, with no skins and no cap to punch down, so it fermented sealed in the carboy and stayed protected the whole way. What I gave up was the press, and the press is where the extraction gets decided, so that call was made three years ago before I ever saw the pail. What I got was the 2023 vintage and its numbers: 23.1 Brix, a pH of 3.47 and a TA of 5.0.
 
-## The decisions file
+## Frozen for weeks, frozen for years
 
-`decisions.md` is a table whose third column is Why, and that column is the point of it. It holds the calls I would otherwise relitigate in January: no oak, no sorbate ever, malolactic fermentation on the reds only, and a water back to 25 Brix.
+The freeze is the same on both. A pail stratifies as it thaws, with the sugar and the acid pooling toward the bottom, so a sample pulled early reads wrong, and it can leave pockets of ice that are nearly pure water. I melt it all back in and mix it well before I trust a number.
 
-No sorbate is a good example. Potassium sorbate stops yeast and does nothing to bacteria, so it cannot stop a malolactic fermentation, and if one is running when sorbate is around some strains turn it into geranium taint. That is one row, and it means I never have to reconstruct the argument.
+The two pails spent very different amounts of time in a freezer, though, and that is the other half of what I was buying.
 
-Next to it is `open-questions.md`, which keeps two lists: choices not made yet, and data I never recorded. The second list is longer.
+The red was harvested and destemmed on October 5, frozen for shipping, and in my hands on November 9. Five weeks, and the numbers are this year's: 27.4 Brix on the panel and a pH of 3.92.
 
-## Append only
+The white was pressed in September 2023 and stayed frozen until this fall, so it spent three years in a freezer. It came in on sale, the way old stock does. What I got was a settled juice with a 2023 panel, 23.1 Brix and a pH of 3.47, and no way to know how the storage treated it until it's in the glass. Freezing holds a juice where it is, and it doesn't put back what the years take out.
 
+## Pitching and day one
 
+The Viognier went into a six gallon carboy and got TR-313 on November 10, at 25 Brix against the panel's 23.1.
 
-`log.md` is the history, newest at the bottom, and an old entry is never edited. A correction is a new entry that names what it corrects.
+The reds went into seven gallon fermenters the next day. Both pails got Uvaferm BDX on November 11. The must measured 23.5 Brix. The panel that came with the fruit had said 27.4, and I'd watered each pail back with 2.1 liters of RO water to bring it toward 25. I overshot, which cost me a little alcohol and put the start lower than I wanted.
 
-On November 15 the white read 16 Brix, two days after reading 13. Brix cannot rise during a fermentation, so one of those numbers was wrong. I logged it as suspect, degassed the sample and read it again. The clean number was 8. The old entry stayed as written, so the file still shows how the mistake got caught.
+A day after the pitch, the cap was up and the must was working. This is day one, with me talking through where things stand:
 
-## The press and the run-sheet
+{{< video path="winemaking-as-a-software-project/bouillage.mp4" poster="winemaking-as-a-software-project/bouillage.thumb.jpg" >}}
 
+## The ferment
 
+I wrote every reading down. On November 13 the reds were at 21.5 and 22.5 Brix and the lag was over, so feed one went in, 4 grams of DAP and 2.5 grams of Fermaid O in each pail. On November 15 they were at 15 and 16, so feed two, 4 grams of DAP and 2 grams of Fermaid K, because the Fermaid O was gone. By November 22 pail A had dropped off the bottom of the hydrometer and pail B was still at 3 Brix.
 
-The reds got pressed on November 27, day 16 on skins, as one blended lot. Seven gallons came out, into a full six gallon carboy and a full one gallon jug. No sulfite, no sorbate. Both pails had bottomed out on the hydrometer the day before, the gate I set before bagging them.
+One pail trailed the other the whole way, and it was the warmer one, which took temperature off the list and left cap contact or the pitch as the likely reason. The gap held around three Brix, under the four I'd set as my line to step in, so I let it run.
 
-The most software shaped file is `sessions/rack-mlf-inoculation.md`, a run-sheet for one session. It reads like something I would write before a deploy: six pre-flight checks with a failure action for each, a numbered sequence, and the abort conditions. Is the wine above 61 degrees, because the culture stalls if it is cold. Is the terminal gravity confirmed, because a stuck ferment never goes into a malolactic fermentation.
+The room sat at 66 °F, which is the middle of the reds' range and the warm end of the white's. A red ferment makes its own heat, 5 to 10 degrees above ambient at peak, which is what carries the reds into the 70s without heating the room, and why the plan is to start them cool and let the exotherm do the work. There is a ceiling: past about 85 at peak the yeast is stressed and the aromatics go. The white gets none of that boost and doesn't want it, so it wants the coolest spot in the room, low to the floor and out of the sun.
 
-On November 29 I racked the lot off its gross lees and inoculated in the same sitting. The culture dose follows the volume of wine rather than the volume of must, so the whole 2.5 gram sachet went in, rehydrated once in about 250 milliliters with 5.3 grams of Acti-ML, then split by volume: roughly 215 milliliters into the carboy and 35 into the jug. The jug also took 750 milliliters of last year's red as top-up, which the run-sheet told me to record, because it makes that vessel about 20 percent a different wine from the carboy.
+The white ran cool and sealed, no cap and nothing to punch down, with one Fermaid O addition. One of its readings was off, and catching it was worth the trouble. On November 15 the carboy read 16 Brix, two days after it had read 13, and Brix doesn't go up during a ferment. I marked the number suspect, degassed the sample and read it again, and got 8. I left the bad reading in the log, so the file still shows how I caught it.
 
-The malic test that follows is the gate on the sulfite. Sulfiting an unfinished malolactic fermentation stalls it and locks in the malic acid the fermentation was run to remove, so nothing gets sulfited until the test says the malic is gone. The window is mid December to early January, and the options run from paper chromatography at about a dollar a run to a few dollars at a lab.
+## Racking the white
 
-The white was racked on November 24 onto three or four Campden tablets, and both wines go into bottles sometime in 2027.
+I racked the Viognier off the lees on November 24 onto three or four Campden tablets. It's dry, sulfited, topped up and sitting in glass.
 
+The reds were still on their skins at that point, and would be for three more days.
 
+## Press day
 
-## The archive folder
+I pressed both pails together on November 27, day 16 on the skins. Seven gallons came out, a full six gallon carboy and a full one gallon jug, with no sulfite and no sorbate. Both had gone dry, which was the gate I'd set before I bagged them.
 
-`archive/` holds the three files from before I restructured everything on November 28: the old journal, the batch plan, and the timeline. They are marked superseded and not to be edited. I split the record into one file per kind of content, and I wanted the original wording to stay reachable. It is the same instinct as keeping an old migration script.
+The skins went into a basket press:
 
-## Why the tooling fits
+{{< video path="winemaking-as-a-software-project/press.mp4" poster="winemaking-as-a-software-project/press.thumb.jpg" >}}
 
+## Malolactic
 
+Two days later, on November 29, I racked the reds off the gross lees and inoculated for malolactic fermentation in the same sitting. The dose goes by the volume of wine rather than the volume of must, so the whole 2.5 gram sachet went in, rehydrated once in about 250 milliliters with 5.3 grams of Acti-ML, then split by volume, about 215 milliliters into the carboy and 35 into the jug. The jug also got 750 milliliters of last year's red as top-up, which is about a fifth of it, so that jug is a slightly different wine from the carboy.
 
-None of it was built for wine. Git was built for source code and markdown was built for documentation, but the same tools turned out to be the best thing I have for anything with state and decisions in it. Almost every project I own looks like a software project if you squint: a current state, a history, a reason behind each choice, and unknowns.
+The malic test that decides when I can sulfite is due between mid December and early January. I won't sulfite before then, because sulfiting a malolactic fermentation that hasn't finished stalls it and locks in the malic acid I ran it to get rid of.
 
-The parts that transferred are the boring ones. Diffs let me see what changed and when, and each change gets its own commit instead of a quiet rewrite. One rule decides which file owns what: status in one place, the forward plan in another, history in the log, the reasoning in the decisions table. That rule is the piece I would keep if I dropped everything else, because it is why an answer lives in one place instead of four notes.
+## Where they are now
 
-The record will not take a reading for me. The template can demand the wine temperature, the gravity, the yield and the taste, and I can skip all four. The exact pre-press gravity is the third time the record has asked for it, and the only proof in the file that the reds finished dry. I do not have it. The record makes a missing field loud, and it cannot fill one in.
+The reds are still working through malolactic and the white is dropping clear. Both of them as they sit now:
+
+![The two carboys side by side, the reds dark and still in malolactic fermentation, the white dropping clear]({{< s3cdn "winemaking-as-a-software-project/both-wines.jpg" >}})
+
+The white goes into bottles sometime in 2027. The reds stay in glass through 2027 and I'll bottle late that year or in 2028. Last year's batch went into bottles under these:
+
+![Two bottles of last year's wine, a Cabernet Sauvignon and a Pinot Noir, under the Froggy Night label]({{< s3cdn "winemaking-as-a-software-project/froggy-night-label.jpg" >}})
+
+## Carbonating the white
+
+I want some of this Viognier sparkling. The traditional way is to bottle it with a little sugar and yeast, let it ferment a second time in the bottle, then riddle, disgorge and dose it, and that's a lot of handling and a lot of chances to lose the batch. I'd rather force carbonate it.
+
+The idea is to wait until it's clear and stable, then rack some of it into a keg, chill it in the fridge for a day, hit it with CO2 from the tank and bottle it off the tap. No second ferment, no sugar, no dosage, and nothing to kick off again in the bottle, which matters when the whole point is that the wine stays dry.
+
+What I still have to sort out is everything after the keg. A normal wine bottle and a plain cork won't hold the gas, so I'd need pressure rated bottles and crown caps, or a champagne cork and a cage. A tap isn't a bottler either, since a plain pour knocks the CO2 out and foams, so the clean way is a counter pressure filler with everything cold and capped right away.
+
+Two other things are on my mind. Carbonation won't fix a hazy wine, so it has to be clear first, which means settling and racking and maybe fining. And the CO2 adds a little carbonic acid, so it'll taste a touch crisper and drier than the still wine, while serving it cold makes any tartrate crystals and any fault easier to see. That last part has me thinking about cold stabilizing the batch before I carbonate any of it.
+
+A five gallon keg is about the whole batch, so I'd only carbonate part of it, and I'd have to bottle the rest the same day. Otherwise the leftover sits in a half full carboy and I'm back to worrying about the headspace.
+
+None of this is settled and I haven't bought any of the gear. For now it's just something I want to try.
+
+## The record
+
+I've kept all of this in a git repository, and it's earned its keep in a few ways.
+
+The file I'd keep if I could keep only one is the decisions one. It holds the calls I'd otherwise be arguing with myself about in January, each with the reason written next to it: no sorbate ever, malolactic only on the reds, and a water back to 25 Brix. The sorbate one is the good example. Potassium sorbate stops yeast and does nothing to bacteria, so it can't stop a malolactic fermentation, and if one is running when the sorbate shows up some strains turn it into geranium taint. One row, and I never have to work that argument out again.
+
+The log is append only, newest at the bottom, and I don't edit an old entry. If I get something wrong I add a new entry that says so. That's what kept the bad white reading honest.
+
+The file that looks most like work is the run-sheet for the rack and the inoculation. It reads like something I'd write before a deploy: six checks to pass before I start, each with what to do if it fails, a numbered sequence, and the conditions that mean I stop. Is the wine above 61 degrees, because the culture stalls if it's cold. Is the terminal gravity confirmed, because a stuck ferment doesn't go into a malolactic fermentation.
+
+Next to it is the open questions file, where the loose ends live. The calls I haven't made go in one list and the numbers I never wrote down go in the other, and the missing numbers are winning. The carbonation plan is one of the undecided ones, next to the malic test I haven't bought and the free SO2 test the white wants.
+
+## Why it fits
+
+None of it was built for wine. Git was built for source code and markdown was built for documentation, and they've turned out to be the best thing I have for anything with a state, a history, reasons and unknowns in it. A wine has all four, which makes it the same shape as most of the projects I own.
+
+The parts that carried over are the boring ones. Diffs show me what changed and when, and every change gets its own commit instead of a quiet rewrite. And one rule decides which file owns what: status in one place, the forward plan in another, history in the log and the reasoning in the decisions table. That rule is the piece I'd keep if I dropped everything else, because it's why an answer lives in one place instead of four notes.
+
+The record can't take a reading for me. The template can ask for the wine temperature, the gravity, the yield and the taste, and I can skip all four. The record makes a missing field loud, and it can't fill one in.
