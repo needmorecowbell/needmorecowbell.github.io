@@ -1,5 +1,5 @@
 ---
-title: "Winemaking: Two Wines from Three Pails"
+title: "Winemaking, With a Git Repository"
 date: "2026-12-21"
 tags: ["winemaking", "git", "documentation", "fermentation", "DIY"]
 description: "A Cabernet Sauvignon from this year's harvest and a 2023 Viognier juice, from the thaw through fermentation, the press and malolactic, to where the two carboys sit now."
@@ -46,6 +46,8 @@ A day after the pitch, the cap was up and the must was working. This is day one,
 I wrote every reading down. On November 13 the reds were at 21.5 and 22.5 Brix and the lag was over, so feed one went in, 4 grams of DAP and 2.5 grams of Fermaid O in each pail. On November 15 they were at 15 and 16, so feed two, 4 grams of DAP and 2 grams of Fermaid K, because the Fermaid O was gone. By November 22 pail A had dropped off the bottom of the hydrometer and pail B was still at 3 Brix.
 
 One pail trailed the other the whole way, and it was the warmer one, which took temperature off the list and left cap contact or the pitch as the likely reason. The gap held around three Brix, under the four I'd set as my line to step in, so I let it run.
+
+The room sat at 66 °F, which is the middle of the reds' range and the warm end of the white's. A red ferment makes its own heat, 5 to 10 degrees above ambient at peak, which is what carries the reds into the 70s without heating the room, and why the plan is to start them cool and let the exotherm do the work. There is a ceiling: past about 85 at peak the yeast is stressed and the aromatics go. The white gets none of that boost and doesn't want it, so it wants the coolest spot in the room, low to the floor and out of the sun.
 
 The white ran cool and sealed, no cap and nothing to punch down, with one Fermaid O addition. One of its readings was off, and catching it was worth the trouble. On November 15 the carboy read 16 Brix, two days after it had read 13, and Brix doesn't go up during a ferment. I marked the number suspect, degassed the sample and read it again, and got 8. I left the bad reading in the log, so the file still shows how I caught it.
 
