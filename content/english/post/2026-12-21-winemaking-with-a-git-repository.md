@@ -13,7 +13,6 @@ The red is Cabernet Sauvignon, Clone 169 from the [McGah Family Heritage Vineyar
 
 Both came to me through [Wine Grapes Direct](https://winegrapesdirect.com/shop), which is the middleman. The vines are the McGah family's, farmed by Garvey Vineyard Management: the Cabernet was planted in 2019, and the Viognier comes from a Walla Walla Valley block planted in 2011.
 
-![Destemmed fruit, before it goes in the fermenter]({{< s3cdn "winemaking-as-a-software-project/grapes.jpg" >}})
 ![Destemmed fruit, before it goes in the fermenter]({{< s3cdn "winemaking-with-a-git-repository/grapes.jpg" >}})
 
 They're two different jobs to work with, mostly because of what's in the pail.
@@ -40,7 +39,6 @@ The reds went into seven gallon fermenters the next day. Both pails got Uvaferm 
 
 A day after the pitch, the cap was up and the must was working. This is day one, with me talking through where things stand:
 
-{{< video path="winemaking-as-a-software-project/bouillage.mp4" poster="winemaking-as-a-software-project/bouillage.thumb.jpg" >}}
 {{< video path="winemaking-with-a-git-repository/bouillage.mp4" poster="winemaking-with-a-git-repository/bouillage.thumb.jpg" >}}
 
 ## The ferment
@@ -65,7 +63,6 @@ I pressed both pails together on November 27, day 16 on the skins. Seven gallons
 
 The skins went into a basket press:
 
-{{< video path="winemaking-as-a-software-project/press.mp4" poster="winemaking-as-a-software-project/press.thumb.jpg" >}}
 {{< video path="winemaking-with-a-git-repository/press.mp4" poster="winemaking-with-a-git-repository/press.thumb.jpg" >}}
 
 ## Malolactic
@@ -78,12 +75,10 @@ The malic test that decides when I can sulfite is due between mid December and e
 
 The reds are still working through malolactic and the white is dropping clear. Both of them as they sit now:
 
-![The two carboys side by side, the reds dark and still in malolactic fermentation, the white dropping clear]({{< s3cdn "winemaking-as-a-software-project/both-wines.jpg" >}})
 ![The two carboys side by side, the reds dark and still in malolactic fermentation, the white dropping clear]({{< s3cdn "winemaking-with-a-git-repository/both-wines.jpg" >}})
 
 The white goes into bottles sometime in 2027. The reds stay in glass through 2027 and I'll bottle late that year or in 2028. Last year's batch went into bottles under these:
 
-![Two bottles of last year's wine, a Cabernet Sauvignon and a Pinot Noir, under the Froggy Night label]({{< s3cdn "winemaking-as-a-software-project/froggy-night-label.jpg" >}})
 ![Two bottles of last year's wine, a Cabernet Sauvignon and a Pinot Noir, under the Froggy Night label]({{< s3cdn "winemaking-with-a-git-repository/froggy-night-label.jpg" >}})
 
 ## Carbonating the white
