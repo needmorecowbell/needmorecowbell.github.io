@@ -99,20 +99,8 @@ The other thing I've been building is a sync tool for the goggles' SD card. It c
 
 ## Flying it
 
-I've been flying it since, mostly in parks and around town:
+I've been flying it since, mostly in parks and around town. The most recent session was downtown and ran from the afternoon into the evening:
 
-{{< video path="drone/park_path.mp4" poster="drone/park_path.thumb.jpg" >}}
-
-{{< video path="drone/city_river.mp4" poster="drone/city_river.thumb.jpg" >}}
-
-{{< video path="drone/city_night.mp4" poster="drone/city_night.thumb.jpg" >}}
-
-The most recent session was downtown and ran from the afternoon into the evening:
-
-{{< video path="drone/city_skyline.mp4" poster="drone/city_skyline.thumb.jpg" >}}
-
-{{< video path="drone/city_riverfront.mp4" poster="drone/city_riverfront.thumb.jpg" >}}
-
-{{< video path="drone/city_lights.mp4" poster="drone/city_lights.thumb.jpg" >}}
+{{< gallery path="drone" id="fpv-flights" images="park_path.mp4, city_skyline.mp4, city_riverfront.mp4, city_lights.mp4" />}}
 
 If you're thinking about getting into FPV, the setup is where the time goes. Check the firmware version rules before you flash anything, check the regulatory domain on both radios, and when something breaks, suspect the cheap parts first. I spent two evenings on a flight controller that was never broken.
