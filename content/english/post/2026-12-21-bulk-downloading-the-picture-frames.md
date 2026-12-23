@@ -5,9 +5,11 @@ tags: ["homelab", "python", "automation", "backup", "photography", "systemd"]
 description: "A Python tool that logs into the picture frames' cloud, pulls down every photo the family has sent, and files it into an archive on a nightly schedule."
 ---
 
-I don't keep the social profiles my family shares photos on, so the frames are how their pictures reach me. Five frames show up when I list them, one with my name on it and the rest belonging to family, and anyone in the group can send a photo to any of them from a phone and watch it land in a kitchen the same evening.
+[Aura](https://auraframes.com) makes a wifi picture frame, a screen that plays whatever photos you send it from a phone app, and my family has five. They are how their pictures reach me, since I don't keep the social profiles the rest of the family shares on. The frames show up when I list them, one with my name on it and the rest belonging to family, and anyone in the group can send a photo to any of them from a phone and watch it land in a kitchen the same evening.
 
 What I don't like is that those photos live in Aura's cloud. The frame shows a copy; the account is the archive. If the service goes away, the pictures go with it. Somebody sent me a photo of my kid and I don't have the file.
+
+The frames are more open than they look, which is worth knowing before you buy one. Aura's API lists every frame an account has access to, and it serves a frame's whole album to anyone on that frame, however few of the photos they sent. Add a friend to your frame and they can download your entire album. I would not design it that way, and it is what makes this tool possible, since the frames my family shared with me are all it needs.
 
 So I wrote `aura_bulk_dl` to pull the whole account down onto hardware the family owns. Once the photos are here, the service is a convenience rather than the archive: `main.py` at the root, modules in `src/`, a nightly systemd job that runs it unattended.
 
@@ -32,7 +34,7 @@ Credentials sit in a `.env` file as username and password, which `src/config.py`
 
 `src/client.py` holds the `AuraClient`. It posts those credentials to the Aura API's login endpoint, keeps a session so the cookies come along, and sets the returned token as a `Bearer` header on later requests. The User-Agent claims to be the Aura Android app. Requests time out after 20 seconds, and transient failures get three retries with backoff from one second to ten.
 
-Then it enumerates. `get_frames()` returns everything the account can see, owned and shared. `get_assets()` pulls 100 photos per request with an offset, and `get_all_assets()` loops the pages until they run out. `--list-frames` prints the set as a table.
+Then it enumerates. `get_frames()` returns everything the account can see, owned and shared, so the frames my family shared come along for free. `get_assets()` pulls 100 photos per request with an offset, and `get_all_assets()` loops the pages until they run out. `--list-frames` prints the set as a table.
 
 ## Not downloading twice
 
