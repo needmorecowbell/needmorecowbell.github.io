@@ -52,7 +52,7 @@ The other three are `box://render/` programs, because a filter graph is the wron
 
 Radar is the one that is not synthetic. The URL carries the range, the ring count, the sweep time and two switches. One draws live ADS-B returns, so the blips are real aircraft, and the other draws satellite elements from a two line element set. It is a scope showing what is overhead right now.
 
-{{< gallery path="moochnet-cable-system/art" thumbnailSize="200" images="art-121-triangle-field.mp4, art-122-conway-garden.mp4, art-123-mandelbrot-drift.mp4, art-124-sierpinski-weave.mp4, art-125-plasma-swirl.mp4, art-126-test-card.mp4, art-127-wireframe-fabric.mp4, art-128-phyllotaxis-bloom.mp4, art-129-chaos-attractor.mp4, art-130-radar.mp4" />}}
+{{< gallery path="moochnet-cable-system/art" thumbnailSize="200" images="art-121-triangle-field.mp4, art-122-conway-garden.mp4, art-123-mandelbrot-drift.mp4, art-124-sierpinski-weave.mp4, art-125-plasma-swirl.mp4, art-126-test-card.mp4, art-127-wireframe-fabric.mp4, art-128-phyllotaxis-bloom.mp4, art-129-chaos-attractor.mp4, art-130-radar-scope.mp4" />}}
 
 Two of them are worth more than twenty seconds. Mandelbrot Drift's zoom runs from 1.4 to 0.5 over sixty seconds, so the clip above is a third of one pass, and the Lorenz attractor's two lobes morph on cycles of about seventy and ninety seconds.
 
@@ -133,6 +133,14 @@ What diverged is everything about serving more than one screen: bearer tokens an
 The box currently drives a CRT, and that one change pushed more work into the software than anything else here. A tube has no cursor, no readable small text at couch distance and no concept of a window, and most of the interface exists because of those three facts.
 
 That turned into a project of its own, so it got its own post: [What a CRT demands](/post/2026-12-21-what-a-crt-demands/).
+
+<!-- TUBE SHOTS PLACEHOLDER. When the camera shots exist, swap the block below for a
+     gallery shortcode over the moochnet-cable-system/tube folder (for example images
+     tube-01.jpg, tube-02.jpg and tube-03.mp4, each with a matching .thumb.jpg file).
+     Camera shots of the set itself are the one thing the box cannot capture. -->
+<p style="border: 2px dashed #b8b8b8; border-radius: 8px; padding: 3rem 1.5rem; margin: 2rem 0; text-align: center; color: #8c8c8c;">
+  Tube shots go here. Camera photos of the set and a short clip of the picture, overscan and all. Not captured yet.
+</p>
 
 ## What I want to build next
 
