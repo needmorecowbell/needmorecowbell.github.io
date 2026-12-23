@@ -3045,11 +3045,21 @@ html[data-theme='dark'] .post .post-content pre:hover {
   -webkit-overflow-scrolling: touch;
 }
 
+/* The text column is narrow next to a wide screen, and the article area around
+   it is not. Let the figure use that room instead of clipping the diagram, and
+   keep it clear of the fixed sidebar on the left. */
+@media (min-width: 1000px) {
+  .post .post-content .mermaid {
+    width: min(calc(100% + 30rem), calc(100vw - 34rem));
+  }
+}
+
 .mermaid svg {
   display: block;
   margin: 0 auto;
   background: transparent !important;
-  max-width: none !important;
+  width: 100% !important;
+  max-width: 100% !important;
   height: auto;
 }
 
