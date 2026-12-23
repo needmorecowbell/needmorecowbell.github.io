@@ -113,4 +113,4 @@ None of it was built for wine. Git was built for source code and markdown was bu
 
 The parts that carried over are the boring ones. Diffs show me what changed and when, and every change gets its own commit instead of a quiet rewrite. And one rule decides which file owns what: status in one place, the forward plan in another, history in the log and the reasoning in the decisions table. That rule is the piece I'd keep if I dropped everything else, because it's why an answer lives in one place instead of four notes.
 
-The record can't take a reading for me. The template can ask for the wine temperature, the gravity, the yield and the taste, and I can skip all four. The exact gravity before the press is the third time it's been asked for, and it's the only proof in the file that the reds finished dry. I don't have it. The record makes a missing field loud, and it can't fill one in.
+The record can't take a reading for me. The template can ask for the wine temperature, the gravity, the yield and the taste, and I can skip all four. The record makes a missing field loud, and it can't fill one in.
