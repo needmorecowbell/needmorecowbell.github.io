@@ -5,9 +5,13 @@ tags: ["linux", "gnome", "wayland", "rust", "speech", "cli"]
 description: "A command line tool that turns speech into text in whatever field has focus, and the desktop constraints that shaped every part of it."
 ---
 
-I wanted to talk to the machine and have the words land in the field I was already in, and nothing I found would do that on GNOME Wayland.
+Tools like this already exist, and [Vibe Typer](https://vibetyper.com/) is the one I remember. The press-a-key-and-talk part is a solved problem, so what I wanted was a version written in a codebase I owned end to end. That is `vc`.
 
-So I wrote a tool called `vc`: you press a key, speak, and the text appears in whatever field has focus. Most of the work went into the desktop rather than the speech.
+The first goal was a flexible command line, and the second was a window over the same state. It transcribes and speaks, in the cloud or on this machine, and `vc ui` draws the daemon's state in a window for when a terminal is not what I want.
+
+There are better tools than mine, and I will not pretend otherwise. What mine is for is trying models: it runs against OpenRouter, so swapping in a transcription or speech model is a config line rather than a project, and the same two jobs run locally when I would rather the audio stayed here. Running locally mattered to me as much as the choice of models did.
+
+You press a key, speak, and the text lands in whatever field has focus. Most of the work went into the desktop rather than the speech.
 
 ## Typing into a Wayland window
 
