@@ -53,6 +53,12 @@ The container is where the two engines disagree. The endpoint takes `mp3` or `pc
 
 Having both directions in one program means they compose. `vc stt recording.wav | vc clean | vc tts -` transcribes a file, tidies it, and reads it back, and each stage is a pipe.
 
+## The window
+
+The command line is the first-class way in, and it is not the only one. `vc ui` opens a GTK4 window over the state the rest of the program already keeps: it reads the same files, talks to the same Unix socket, and its buttons send the same requests `vc ptt` sends. The window is a view over that state rather than a second copy of it, so a recording started from the window and one started from the hotkey behave the same way.
+
+It is behind an optional `ui` feature rather than compiled in by default. `vc` is launched on every key press, so a plain build never links a rendering toolkit and the cold start a press pays for does not move. `scripts/install.sh --with-ui` builds and installs `vc-ui` next to the binary.
+
 ## The command surface
 
 Everything above is one binary with a subcommand for each piece of it. `vc --help` is the map:

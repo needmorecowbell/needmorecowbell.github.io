@@ -97,6 +97,12 @@ Every write goes through one place because I do not trust a rule that lives in t
 
 On a normal day I run `doctor` first and let the exit code decide whether the rest of the plan proceeds. A 2 means a route is not up or a config key is wrong, and the report names the source. A 1 means stop and read the remedy lines. The work was deciding which facts deserved a stable name, and putting the destructiveness behind a type with four methods and a journal.
 
+## What comes next
+
+The help above lists one command this post has not needed yet. `device` reads the screen of a live Brick, mimics its button presses, and launches the titles and paks the launcher would. That is enough to play a game by remote control and watch what happens, which is the other half of the project.
+
+The next post is about the brain that sits on top of it: reading the frames, choosing the press, and learning from the score. Everything here is what it stands on, since you cannot teach a machine to play a game until you can drive the machine and see the result.
+
 ## What else lives in the tree
 
 The tools/ folder holds the helpers that live beside the package and are not part of it. One of them waits for the training ladder to stop before it hands the work back, and its docstring is precise about the shape of that job: it waits beside the ladder rather than inside it. The last line gives the reason the two ends of the bridge are named and not discovered. A bridge that picks its own far end is a mystery the first time it does something unexpected at three in the morning.
