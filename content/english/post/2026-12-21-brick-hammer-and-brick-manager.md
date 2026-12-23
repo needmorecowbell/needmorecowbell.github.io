@@ -38,6 +38,23 @@ Commands:
 
 The Brick is a Linux handheld, not a camera, so a USB-C cable does not give me a mass-storage mount. There are three ways to reach the card, and `doctor` probes them in order: the mounted card when I pull it and put it in a reader, SSH over the NativeSSH pak, and FTP over the FTP Server pak. The card route is always probed; the other two only when a host is configured, and no probe may hang or raise.
 
+{{< mermaid >}}
+flowchart TD
+  A[doctor probes the routes in order] --> B{card mounted?}
+  B -->|yes| C[mounted card]
+  B -->|no| D{SSH host configured?}
+  D -->|yes| E[SSH]
+  D -->|no| F{FTP host configured?}
+  F -->|yes| G[FTP]
+  F -->|no| H[no usable route]
+  C --> I[identity scan]
+  E --> I
+  G --> I
+  I -->|every configured route ok| J[exit 0]
+  I -->|a route unknown, or a warn raised| K[exit 2]
+  H --> L[exit 1]
+{{< /mermaid >}}
+
 | Code | Meaning |
 | ---: | --- |
 | 0 | Every configured route `ok`, identity detected. |
@@ -82,7 +99,21 @@ Writes get the same treatment one step further on. There is exactly one writer t
 
 ## Every write goes through one engine
 
-The architecture doc says it in one sentence: every mutating command builds a plan and hands it to one engine, and nothing else writes. The guarantees run in order, and the order is the safety property:
+The architecture doc says it in one sentence: every mutating command builds a plan and hands it to one engine, and nothing else writes.
+
+{{< mermaid >}}
+flowchart TD
+  A[any mutating command] --> P[build a plan]
+  P --> S{does it fit free space?}
+  S -->|no| R[refused before anything is written]
+  S -->|yes| J[journal a copy of each file about to be replaced or removed]
+  J --> T[land through a sibling temp name, then rename]
+  T --> V[re-hash what landed and compare it with the plan]
+  V -->|mismatch| B[blocker]
+  V -->|match| D[complete, and re-running skips what is already done]
+{{< /mermaid >}}
+
+The guarantees run in order, and the order is the safety property:
 
 1. the projected write is checked against free space, and a plan that does not fit is refused before anything is written;
 2. a copy of every file about to be replaced or removed goes into the journal before the destination is touched;
@@ -101,6 +132,15 @@ On a normal day I run `doctor` first and let the exit code decide whether the re
 ## The input server
 
 The other half of the tool drives a handheld that is already on. The commands that attach a pad, press, and take it away again cannot react to anything, because the kernel listing a pad is not an app having opened it, and a pad that appears after a program started may be ignored. So the persistent piece is a device-side agent, `tools/device_server.c`: it creates one virtual pad carrying the real pad's bus, vendor, product and capabilities under its own name, keeps it for the session, takes the wake-lock, and serves a line protocol on a loopback port. The host reaches it through an SSH channel, so nothing is exposed on the network and no password is invented for a device that has none.
+
+{{< mermaid >}}
+flowchart LR
+  H[brick-manager device, on the host] -->|SSH channel| A[device_server.c, on the Brick]
+  A -->|creates and holds| P[virtual pad]
+  P -->|button presses| E[the running emulator]
+  E -->|screen frames| A
+  A -->|frames| H
+{{< /mermaid >}}
 
 What the agent offers is small. Ask for a frame and it answers with the screen, cropped to the game's region. Press a button and it holds it for as long as you ask. `device play` runs the whole story unattended: start the pad before the title, launch the title the way the launcher would, refuse to press unless the emulator owns the screen, take a still no-input control, press, capture what changed, then release everything, stop the title, write the framebuffer back byte for byte, and check that the input list and the settings file are exactly what they were.
 
