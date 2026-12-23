@@ -34,7 +34,6 @@ Commands:
   device     Watch and drive a live Brick: capture its screen, inject input, decide from both.
 ```
 
-
 The Brick is a Linux handheld, not a camera, so a USB-C cable does not give me a mass-storage mount. There are three ways to reach the card, and `doctor` probes them in order: the mounted card when I pull it and put it in a reader, SSH over the NativeSSH pak, and FTP over the FTP Server pak. The card route is always probed; the other two only when a host is configured, and no probe may hang or raise.
 
 | Code | Meaning |
