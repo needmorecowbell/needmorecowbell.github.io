@@ -1,5 +1,5 @@
 ---
-title: "Learning FPV: Building and Flying a 1S Quad"
+title: "Learning FPV: Building and Flying a Tiny Whoop"
 date: "2026-12-20"
 tags: ["fpv", "drone", "betaflight", "elrs", "walksnail", "electronics", "DIY"]
 description: "Getting into FPV from zero: a Flywoo FireFly 18, the radio and video links, the Betaflight battery settings, one crash, and two evenings spent blaming the wrong part."
