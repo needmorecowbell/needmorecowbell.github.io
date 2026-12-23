@@ -60,7 +60,6 @@ PASS  state dir         ~/.local/state/voice_controls (0700)
 22 checks: all passed
 ```
 
-
 On X11 you synthesize input with `xdotool`. On Wayland the equivalent is `wtype`. Neither works here. `xdotool` needs X11, and I run GNOME on Wayland. `wtype` talks to the compositor's virtual keyboard protocol, which is a wlroots thing. GNOME Shell is not wlroots and does not implement it.
 
 That leaves `ydotool`. Instead of asking the compositor to type, it opens a virtual keyboard through the kernel's `/dev/uinput` device and emits real input events. The compositor sees a keyboard and the events go wherever focus already is, so it never needs the compositor's cooperation.
@@ -87,7 +86,7 @@ The daemon records 16 kHz mono WAV, the format every speech provider accepts, so
 
 The cloud backend posts the audio to OpenRouter's transcription endpoint as base64 JSON. That endpoint also accepts multipart uploads, but that path caps at 25 MB and ignores the vocabulary hint, so JSON is what this sends. The default model is `openai/whisper-large-v3-turbo`.
 
-The local backend runs whisper.cpp's `whisper-cli` over a GGML model on this machine. No key, no request, no network. `vc models fetch stt` downloads the model once and checks it against a pinned digest, and the default is `base.en` at about 141 MiB. A recording longer than the endpoint will take is split at silences and stitched back together, and both backends share that code.
+The local backend runs `whisper.cpp`'s `whisper-cli` over a GGML model on this machine. No key, no request, no network. `vc models fetch stt` downloads the model once and checks it against a pinned digest, and the default is `base.en` at about 141 MiB. A recording longer than the endpoint will take is split at silences and stitched back together, and both backends share that code.
 
 The trade is latency against CPU. On the machine I tested, `base.en` transcribed a five and a half second sentence in about 1.2 seconds, roughly a fifth of real time, behind loading that 141 MiB model.
 
@@ -95,7 +94,7 @@ The trade is latency against CPU. On the machine I tested, `base.en` transcribed
 
 TTS is the same binary pointed the other way. `vc tts "..."` posts the text to the speech endpoint and streams the audio back as it arrives, or with `tts.backend = "local"` it runs `piper` over a fetched voice file. The default cloud model is `mistralai/voxtral-mini-tts-2603`, and the default local voice is `en_US-lessac-medium`.
 
-The container is where the two engines disagree. The endpoint takes `mp3` or `pcm` and nothing else, and which of the two a model offers is the provider's choice. Piper writes a WAV and only a WAV, so any other container is that WAV rewritten by `ffmpeg`. The command line's `--format` is the contract either way.
+The container is where the two engines disagree. The endpoint takes `mp3` or `pcm` and nothing else, and which of the two a model offers is the provider's choice. `piper` writes a WAV and only a WAV, so any other container is that WAV rewritten by `ffmpeg`. The command line's `--format` is the contract either way.
 
 Having both directions in one program means they compose. `vc stt recording.wav | vc clean | vc tts -` transcribes a file, tidies it, and reads it back, and each stage is a pipe.
 
