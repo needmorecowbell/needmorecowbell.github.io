@@ -221,7 +221,13 @@
   {{- if .HasShortcode "mermaid" }}
   <script src="https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/mermaid.min.js"></script>
   <script>
-    mermaid.initialize({ startOnLoad: true, theme: 'neutral' });
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'base',
+      fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif",
+      themeVariables: { background: 'transparent' },
+      flowchart: { curve: 'basis', useMaxWidth: false, nodeSpacing: 45, rankSpacing: 45, padding: 14 }
+    });
   </script>
   {{- end }}
   {{ if not .Site.Params.disableThemeSwitcher }}

@@ -3028,3 +3028,105 @@ html[data-theme='dark'] .post .post-content pre:hover {
     min-height: 44px;
   }
 }
+
+/* =============================================================================
+   Mermaid Diagrams
+
+   Mermaid writes its own palette into the SVG, so these rules sit on top with
+   !important and read the site's CSS variables. That makes the diagrams follow
+   the light/dark switch with no re-render.
+   ============================================================================= */
+
+.post .post-content .mermaid {
+  margin: 2.5rem 0;
+  padding-bottom: 0.5rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mermaid svg {
+  display: block;
+  margin: 0 auto;
+  background: transparent !important;
+  max-width: none !important;
+  height: auto;
+}
+
+/* Text, in both HTML labels and SVG text */
+.mermaid .nodeLabel,
+.mermaid .label,
+.mermaid .edgeLabel,
+.mermaid .cluster-label,
+.mermaid span.nodeLabel,
+.mermaid text,
+.mermaid tspan,
+.mermaid foreignObject div,
+.mermaid foreignObject span,
+.mermaid foreignObject p {
+  color: var(--body-color) !important;
+  fill: var(--body-color) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 14px !important;
+  line-height: 1.35 !important;
+}
+
+/* Nodes */
+.mermaid .node rect,
+.mermaid .node circle,
+.mermaid .node ellipse,
+.mermaid .node polygon,
+.mermaid .node path {
+  fill: var(--secondary-bg-color) !important;
+  stroke: var(--border-color) !important;
+  stroke-width: 1.5px !important;
+}
+
+.mermaid .node rect {
+  rx: 6px;
+  ry: 6px;
+}
+
+/* Group panels */
+.mermaid .cluster rect {
+  fill: transparent !important;
+  stroke: var(--border-color) !important;
+  stroke-dasharray: 3px 3px;
+}
+
+.mermaid .cluster .nodeLabel,
+.mermaid .cluster span {
+  color: var(--nav-text-color) !important;
+  fill: var(--nav-text-color) !important;
+}
+
+/* Edges and arrowheads */
+.mermaid .flowchart-link,
+.mermaid .edgePath path,
+.mermaid .edge-thickness-normal,
+.mermaid .edge-thickness-thick {
+  stroke: var(--nav-text-color) !important;
+  stroke-width: 1.5px !important;
+}
+
+.mermaid marker,
+.mermaid marker path,
+.mermaid .marker,
+.mermaid .arrowheadPath {
+  fill: var(--nav-text-color) !important;
+  stroke: var(--nav-text-color) !important;
+}
+
+/* Edge labels sit on the page background */
+.mermaid .edgeLabel,
+.mermaid .edgeLabel rect,
+.mermaid .edgeLabel foreignObject > div {
+  background: var(--bg-color) !important;
+  fill: var(--bg-color) !important;
+}
+
+.mermaid .edgeLabel span,
+.mermaid .edgeLabel p {
+  color: var(--nav-text-color) !important;
+  fill: var(--nav-text-color) !important;
+}

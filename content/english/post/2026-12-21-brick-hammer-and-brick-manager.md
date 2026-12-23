@@ -40,18 +40,18 @@ The Brick is a Linux handheld, not a camera, so a USB-C cable does not give me a
 
 {{< mermaid >}}
 flowchart TD
-  A[doctor probes the routes in order] --> B{card mounted?}
+  A[doctor] --> B{card mounted?}
   B -->|yes| C[mounted card]
-  B -->|no| D{SSH host configured?}
+  B -->|no| D{SSH host set?}
   D -->|yes| E[SSH]
-  D -->|no| F{FTP host configured?}
+  D -->|no| F{FTP host set?}
   F -->|yes| G[FTP]
   F -->|no| H[no usable route]
   C --> I[identity scan]
   E --> I
   G --> I
-  I -->|every configured route ok| J[exit 0]
-  I -->|a route unknown, or a warn raised| K[exit 2]
+  I -->|all configured ok| J[exit 0]
+  I -->|warn or unknown| K[exit 2]
   H --> L[exit 1]
 {{< /mermaid >}}
 
@@ -106,11 +106,11 @@ flowchart TD
   A[any mutating command] --> P[build a plan]
   P --> S{does it fit free space?}
   S -->|no| R[refused before anything is written]
-  S -->|yes| J[journal a copy of each file about to be replaced or removed]
+  S -->|yes| J[journal a copy of every file it will replace or remove]
   J --> T[land through a sibling temp name, then rename]
-  T --> V[re-hash what landed and compare it with the plan]
+  T --> V[re-hash what landed, compare with the plan]
   V -->|mismatch| B[blocker]
-  V -->|match| D[complete, and re-running skips what is already done]
+  V -->|match| D[complete; re-running skips what is done]
 {{< /mermaid >}}
 
 The guarantees run in order, and the order is the safety property:
@@ -135,10 +135,10 @@ The other half of the tool drives a handheld that is already on. The commands th
 
 {{< mermaid >}}
 flowchart LR
-  H[brick-manager device, on the host] -->|SSH channel| A[device_server.c, on the Brick]
+  H[host: brick-manager device] -->|SSH channel| A[Brick: device_server.c]
   A -->|creates and holds| P[virtual pad]
-  P -->|button presses| E[the running emulator]
-  E -->|screen frames| A
+  P -->|presses| E[the running emulator]
+  E -->|frames| A
   A -->|frames| H
 {{< /mermaid >}}
 
