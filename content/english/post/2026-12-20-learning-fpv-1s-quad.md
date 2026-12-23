@@ -31,7 +31,7 @@ ELRS is the radio protocol everyone uses now. It works well, but there are a cou
 
 The first is version matching. My receiver shipped with a 3.2.x snapshot and my radio was on 4.1.0, and the two won't talk until the major versions agree. Flashing the receiver fixed it, but the upload has to be the `.bin.gz` file. Send the plain `.bin` and the device runs its target-name check, decides the file doesn't match, and throws a "Targets Mismatch" error at you.
 
-The second is binding. There's no bind button and no bind procedure. You type the same passphrase into both ends and each one derives a UID from it. The confusing part is that the receiver's web interface always shows the passphrase field empty, because ELRS never stores the plaintext. The UID is the only way to tell whether it took.
+The second is binding. There's no bind button, but there is a bind procedure: you power cycle the receiver a few times in a row and it drops into bind mode. I skipped that and used the passphrase instead. You set the same phrase on both ends, through the web interface on the radio and on the receiver, and each one derives a UID from it. The confusing part is that the receiver's web interface always shows the passphrase field empty, because ELRS never stores the plaintext. The UID is the only way to tell whether it took.
 
 The other thing to check is the regulatory domain. It's compiled into the firmware when you flash it, and it caps your transmit power. Mine came with the EU build, which limits the radio to 100 mW. The FCC build allows 250 mW. Same hardware either way, and it works out to about 4 dB of link budget.
 
@@ -67,9 +67,9 @@ A week in I crashed it. The radio wouldn't link afterward and there was no video
 
 I spent two evenings on the wrong answer. The symptoms looked like a dead output channel on the ESC. Two different motors each ran fine on one output and stuttered on another, which seemed conclusive. I read all four ESCs and they reported identical firmware and settings, so I figured the power stage had died.
 
-It was a broken motor. During an earlier repair I had swapped a healthy motor, which made the fault look like it was moving between outputs. A dead motor behaves like a dead ESC output in almost every way, including stuttering when you unscrew it and let it spin free, because a dragging bearing doesn't care about load.
+It was a broken motor, and I killed it myself. During an earlier repair I drove a screw that was too long into it, and swapping motors around afterward only made the fault look like it was moving between outputs. A motor damaged that way stutters regardless of load, so it looks like a dead ESC output in almost every way, including when you unscrew the motor and let it spin free.
 
-What I'd do differently is swap the same motor between outputs instead of putting a different motor on the suspect one, and check the motor itself before suspecting the board. Spin it, listen to it, compare the windings. I never needed to take the board apart.
+What I'd do differently is swap the same motor between outputs instead of putting a different motor on the suspect one, check the motor itself before suspecting the board, and check the length of a screw before it goes anywhere near a motor. Spin the motor by hand, listen to it, compare the windings. I never needed to take the board apart.
 
 Back in the air the same day:
 
@@ -89,13 +89,13 @@ On a quad like this the video link runs out before the radio does. A 2.4 GHz LoR
 
 ## Other things on the bench
 
-The goggles have head tracking built in, and it's the feature I keep coming back to. Walksnail sends the head orientation down the video link to the VTX, which passes it to a gimbal over a UART. The camera looks where I look, and it doesn't cost a single radio channel.
+The goggles have head tracking built in. Walksnail sends the head orientation down the video link to the VTX, which passes it to a gimbal over a UART. The camera looks where I look, and it doesn't cost a single radio channel.
 
 I bought a Caddx GM3 V2 gimbal and an Avatar HD Pro VTX to build into a pod: camera, gimbal and VTX as one assembly on a printed base. The pod doesn't get bolted down permanently. It gets a dock, which is a dovetail, two thumbscrews and one XT30 for power, so moving it takes two screws and a plug.
 
 The crawler gets a dock on its roll bar. A drone could carry one, or a submersible, or a branch up a tree. Stationary or in motion, the same camera looks from somewhere I couldn't otherwise get to, and that's the appeal.
 
-The other thing I've been building is a sync tool for the goggles' SD card. It copies clips into an archive and hashes each one on the way in and again after it lands. Dates come from inside the mp4 header when the card's filesystem reports something implausible, since exFAT stamps 1969 on files it can't date. The archive feeds my phone's photo library, so a new flight shows up there without an upload step.
+The other thing I've been building is a sync tool for the goggles' SD card. It copies clips into an archive and hashes each one on the way in and again after it lands. When the card's filesystem reports a date that can't be right, it reads the date out of the mp4 header instead. The archive feeds my phone's photo library, so a new flight turns up there, and I still go through the clips and delete the ones I don't want before it fills up.
 
 ## Flying it
 
@@ -103,4 +103,4 @@ I've been flying it since, mostly in parks and around town. The most recent sess
 
 {{< gallery path="drone" id="fpv-flights" images="park_path.mp4, city_skyline.mp4, city_riverfront.mp4, city_lights.mp4" />}}
 
-If you're thinking about getting into FPV, the setup is where the time goes. Check the firmware version rules before you flash anything, check the regulatory domain on both radios, and when something breaks, suspect the cheap parts first. I spent two evenings on a flight controller that was never broken.
+If you're thinking about getting into FPV, the sim is the first hurdle, then the setup, then the bench, because you will crash. All of that stands between you and the flying, and it's the part worth weighing before you start. It's an unforgiving hobby, and it asks you to learn a lot of technical things you probably didn't picture if all you wanted was the feeling of flying.
