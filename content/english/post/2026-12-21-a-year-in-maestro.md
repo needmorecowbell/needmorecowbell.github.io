@@ -43,7 +43,7 @@ Counting only the repos in my dev folder that didn't exist a year ago, there are
 - [Voice control](/post/2026-12-21-voice-control-linux/) for my desktop, so I can talk to the machine instead of typing.
 - A handheld called the [Brick Hammer](/post/2026-12-21-brick-hammer-and-brick-manager/), and the agent that preflights the card it boots from.
 - My homelab, [moved off docker compose and onto terraform](/post/2026-12-21-homelab-compose-to-terraform/).
-- Wine. Actual wine, with [batch logs, decisions and session notes](/post/2026-12-21-winemaking-as-a-software-project/), run like a software project because that's the only way I know how to run anything anymore.
+- Wine. Actual wine, with [batch logs, decisions and session notes](/post/2026-12-21-winemaking-with-a-git-repository/), run like a software project because that's the only way I know how to run anything anymore.
 
 That last one is the interesting one. I didn't have a plan for winemaking that involved version control and a decisions log. It just turned out that the tools I'd built up for code were the best tools I had for everything else.
 
