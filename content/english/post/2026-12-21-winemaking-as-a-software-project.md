@@ -87,15 +87,13 @@ None of this is settled and I haven't bought any of the gear. For now it's just 
 
 I've kept all of this in a git repository, and it's earned its keep in a few ways.
 
-The file I'd keep if I could keep only one is the decisions one. It's a table, and the third column is Why, which is the part that matters. It holds the calls I'd otherwise be arguing with myself about in January: no sorbate ever, malolactic only on the reds, and a water back to 25 Brix. The sorbate one is the good example. Potassium sorbate stops yeast and does nothing to bacteria, so it can't stop a malolactic fermentation, and if one is running when the sorbate shows up some strains turn it into geranium taint. One row, and I never have to work that argument out again.
+The file I'd keep if I could keep only one is the decisions one. It holds the calls I'd otherwise be arguing with myself about in January, each with the reason written next to it: no sorbate ever, malolactic only on the reds, and a water back to 25 Brix. The sorbate one is the good example. Potassium sorbate stops yeast and does nothing to bacteria, so it can't stop a malolactic fermentation, and if one is running when the sorbate shows up some strains turn it into geranium taint. One row, and I never have to work that argument out again.
 
 The log is append only, newest at the bottom, and I don't edit an old entry. If I get something wrong I add a new entry that says so. That's what kept the bad white reading honest.
 
 The file that looks most like work is the run-sheet for the rack and the inoculation. It reads like something I'd write before a deploy: six checks to pass before I start, each with what to do if it fails, a numbered sequence, and the conditions that mean I stop. Is the wine above 61 degrees, because the culture stalls if it's cold. Is the terminal gravity confirmed, because a stuck ferment doesn't go into a malolactic fermentation.
 
 Next to it is the open questions file, where the loose ends live. The calls I haven't made go in one list and the numbers I never wrote down go in the other, and the missing numbers are winning. The carbonation plan is one of the undecided ones, next to the malic test I haven't bought and the free SO2 test the white wants.
-
-The archive folder has the three files from before I reorganized everything on November 28, the old journal, the batch plan and the timeline. They're marked superseded and I don't touch them, so the original wording stays where I can get to it.
 
 ## Why it fits
 
