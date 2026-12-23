@@ -21,7 +21,15 @@ The red came as must, skins and all. That leaves the maceration to me. I punch t
 
 The 2023 juice came pressed and already settled, with no skins and no cap to punch down, so it fermented sealed in the carboy and stayed protected the whole way. What I gave up was the press, and the press is where the extraction gets decided, so that call was made three years ago before I ever saw the pail. What I got was the 2023 vintage and its numbers: 23.1 Brix, a pH of 3.47 and a TA of 5.0.
 
+## Frozen for weeks, frozen for years
+
 The freeze is the same on both. A pail stratifies as it thaws, with the sugar and the acid pooling toward the bottom, so a sample pulled early reads wrong, and it can leave pockets of ice that are nearly pure water. I melt it all back in and mix it well before I trust a number.
+
+The two pails spent very different amounts of time in a freezer, though, and that is the other half of what I was buying.
+
+The red was harvested and destemmed on October 5, frozen for shipping, and in my hands on November 9. Five weeks, and the numbers are this year's: 27.4 Brix on the panel and a pH of 3.92.
+
+The white was pressed in September 2023 and stayed frozen until this fall, so it spent three years in a freezer. It came in on sale, the way old stock does. What I got was a settled juice with a 2023 panel, 23.1 Brix and a pH of 3.47, and no way to know how the storage treated it until it's in the glass. Freezing holds a juice where it is, and it doesn't put back what the years take out.
 
 ## Pitching and day one
 
