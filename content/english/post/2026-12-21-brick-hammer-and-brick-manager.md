@@ -15,27 +15,6 @@ Here it is running a NES game, which is most of what I ask of it:
 
 ## Three routes, and three exit codes
 
-```console
-$ brick-manager --help
-Preflight and management for NextUI Brick handhelds.
-
-Commands:
-  doctor     Report which route to the Brick is live and what device is on it.
-  inventory  Inventory the card: systems, BIOS, saves and playtime, into the cache.
-  ls-checks  List every health check ``report`` can run, in the order it runs them.
-  report     Write the severity-ranked health report for a card, plus its JSON twin.
-  backup     Back up the card's saves and .userdata/ into the replication destination.
-  restore    Restore a snapshot onto the card -- the one command here that writes to it.
-  backups    List the snapshots this tool wrote to the configured destination.
-  verify     Re-read a snapshot's tree and report the drift it finds, without touching a card.
-  organize   Tidy the card's library: names, system folders and desktop junk.
-  curate     Curate the card: strays, junk, empty system folders and folder tags.
-  sync       Copy ROM sets from the NAS library onto the card, one way, through the table.
-  mapping    Show the NAS -> NextUI mapping and check it against the live NAS.
-  pak        Write, check, install and observe paks for the Brick's NextUI.
-  device     Watch and drive a live Brick: capture its screen, inject input, decide from both.
-```
-
 There are three ways to reach the card, and `doctor` probes them in order: the mounted card when I pull it and put it in a reader, SSH over the NativeSSH pak, and FTP over the FTP Server pak. The card route is always probed; the other two only when a host is configured, and no probe may hang or raise.
 
 The mounted card is the one the tool is built around: it reads an order of magnitude faster than the network, and no radio fault can cut it off, so the other two routes exist for when the card stays in the device.
@@ -147,6 +126,31 @@ flowchart LR
 What the agent offers is small. Ask for a frame and it answers with the screen, cropped to the game's region. Press a button and it holds it for as long as you ask. `device play` runs the whole story unattended: start the pad before the title, launch the title the way the launcher would, refuse to press unless the emulator owns the screen, take a still no-input control, press, capture what changed, then release everything, stop the title, write the framebuffer back byte for byte, and check that the input list and the settings file are exactly what they were.
 
 The ceiling is measured rather than hoped for. The link carries about 11 frames a second at a GBA's 240x160, which is enough for a turn-based or puzzle game in real time and not enough for a platformer. `device bot` runs the same session as a loop, and that loop is the next post: the brain that reads those frames, picks the press, and learns from the score.
+
+## The command surface
+
+The whole tool is one binary with a subcommand per job, and `brick-manager --help` is the map:
+
+```console
+$ brick-manager --help
+Preflight and management for NextUI Brick handhelds.
+
+Commands:
+  doctor     Report which route to the Brick is live and what device is on it.
+  inventory  Inventory the card: systems, BIOS, saves and playtime, into the cache.
+  ls-checks  List every health check ``report`` can run, in the order it runs them.
+  report     Write the severity-ranked health report for a card, plus its JSON twin.
+  backup     Back up the card's saves and .userdata/ into the replication destination.
+  restore    Restore a snapshot onto the card -- the one command here that writes to it.
+  backups    List the snapshots this tool wrote to the configured destination.
+  verify     Re-read a snapshot's tree and report the drift it finds, without touching a card.
+  organize   Tidy the card's library: names, system folders and desktop junk.
+  curate     Curate the card: strays, junk, empty system folders and folder tags.
+  sync       Copy ROM sets from the NAS library onto the card, one way, through the table.
+  mapping    Show the NAS -> NextUI mapping and check it against the live NAS.
+  pak        Write, check, install and observe paks for the Brick's NextUI.
+  device     Watch and drive a live Brick: capture its screen, inject input, decide from both.
+```
 
 ## What else lives in the tree
 

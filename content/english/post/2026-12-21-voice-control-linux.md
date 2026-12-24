@@ -23,6 +23,20 @@ The awkward part is that `ydotool` is split into a client and a daemon. `vc` run
 
 One more thing about `ydotool` will bite you eventually. `ydotool type` maps bytes to keycodes through a 128-entry ASCII table indexed by a signed char, so a UTF-8 byte above `0x7f` reads past the end and emits a wild keycode. Text with an accent, a curly quote, or a dash takes a different route: onto the Wayland clipboard with `wl-copy`, then a synthesized Ctrl+V. With no clipboard tool either, it is typed with those characters left out and reported on stderr. Install `wl-clipboard` if you dictate anything that is not plain ASCII.
 
+{{< mermaid >}}
+flowchart TD
+  K[a key] --> D[vc ptt daemon]
+  D --> W[record 16 kHz mono WAV]
+  W --> B{stt.backend}
+  B -->|cloud| C[OpenRouter transcription endpoint]
+  B -->|local| L[whisper.cpp on this machine]
+  C --> T[the transcript]
+  L --> T
+  T --> A{plain ASCII?}
+  A -->|yes| Y[ydotool types into the focused field]
+  A -->|no| Z[wl-copy, then a synthesized Ctrl+V]
+{{< /mermaid >}}
+
 ## Why the hotkey toggles, and why hold-to-talk does not
 
 The next obvious thing is a keybinding. GNOME runs a custom command on a key press, so bind the command and you are done.
