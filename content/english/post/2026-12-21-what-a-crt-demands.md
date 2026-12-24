@@ -1,1 +1,0 @@
-There is one resolution, one colour space, one viewing distance and one input that will not be reconfigured behind your back. So nothing is sized in relative units, everything is drawn at fixed pixel sizes for the worst case the tube can show, and it looks identical forever. There is no window resize to handle, because there is no window.
