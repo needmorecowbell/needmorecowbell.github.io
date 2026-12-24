@@ -24,6 +24,12 @@ Scheduled programming is laid out in blocks aligned to the half hour, and a side
 
 A box never holds a schedule. It asks what is on and gets a title, a media URL, a start offset in seconds, and a hint for when to ask again. The offset comes from walking the current block plan by elapsed time, so switching a set on at 8:41 puts you 41 minutes into the movie.
 
+## What the breaks are for
+
+The breaks look like the least interesting part of a channel, and they are the part that makes the schedule work at all. A block is a fixed 120 seconds: a station bumper, a commercial or two, and another bumper. A show's own runtime is whatever the file happens to be, and the block is what rounds it off to a boundary, so the next show starts when the guide says it does instead of whenever the last one ended.
+
+The other job the breaks do is spread the filler library out. Filler is picked the same way as everything else, fewest plays first with a random tie break, so the pool cycles rather than repeating the same three ads. There are 251 commercials at about 40 seconds each, and at roughly eleven an hour a viewer needs close to a full day of continuous watching before one comes back around. The bumpers are the thin part: 51 files at about 32 seconds, played sixteen times an hour, so they cycle in about three hours. That is the number that tells me what to go find more of, and it is not the commercials.
+
 ## The channels
 
 The channels are the part with personality. The machinery underneath is the part I keep taking apart and putting back together.
@@ -33,6 +39,18 @@ There are eighty-eight of them. Some are decades, one each from 1920 through the
 Then it gets strange. Channels 121 through 130 are generative art: a triangle field, Conway's Game of Life, a drifting Mandelbrot, Sierpinski weaves, a plasma swirl, a wireframe fabric, a phyllotaxis bloom, a chaos attractor, a test card, and the radar. 131 and 132 are arcade attract modes and retro games.
 
 ![The guide channel, which is itself just a web page]({{< s3cdn "moochnet-cable-system/guide.jpg" >}})
+
+## Filling the library
+
+A channel is a manifest. Each one keeps a list of the shows and movies it declares, and the catalog is a tree of symlinks built from that list, so nothing is ever copied and the same film can sit in six channels while the disk holds one copy.
+
+The aim is that nothing in the library goes unplayed. That is harder to measure than it sounds. The obvious number, declared against built per channel, reads 100 percent across the board and is therefore useless, because it only compares a manifest to the tree built from it. The number that matters comes from the other direction: a live walk of the media library against the catalog, which is what tells you that 568 episodes sit on disk that no channel has ever claimed, alongside 22 wholly unclaimed shows and 125 unclaimed movies. That walk is the one I watch.
+
+New content is placed by rules rather than by taste. A new episode of a show goes to the channels that already declare that show. A movie with a year in its title goes to the matching decade channel, when one exists. An item that shares a franchise root with something already declared goes wherever that franchise already lives. Anything matching none of those is reported and left alone, because the pool of everything a channel does not declare is also the pool of everything that would be wrong on it. The rules are deterministic so a run repeats, and the last tier is deliberately manual.
+
+Music does not fit a per item manifest, so it works the other way. The whole library is scanned once and the result is shared by all eight music channels, and the genre split happens when a track is picked rather than when the library is scanned. One pass over eight thousand files feeds every music station, which is the difference between a rebuild taking minutes and taking hours.
+
+A new channel is a manifest plus a config file. The manifest says what it plays and the config says how, and the decision to make one is editorial: whether a decade, a genre or a franchise has enough in it to fill a day without repeating itself. Adding one today also means a new image, because the configs are baked into it, and that friction is the first thing I would remove.
 
 ## Generative art
 
