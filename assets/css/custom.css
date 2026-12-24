@@ -3140,3 +3140,17 @@ html[data-theme='dark'] .post .post-content pre:hover {
   color: var(--nav-text-color) !important;
   fill: var(--nav-text-color) !important;
 }
+
+/* =============================================================================
+   Post tag row
+
+   The tags sit in a flex row that does not wrap, so on a narrow screen a long
+   tag list pushes the whole page wider than the viewport. Let it wrap.
+   ============================================================================= */
+
+.post-footer .info,
+.post-footer .info > * {
+  flex-wrap: wrap;
+  white-space: normal;
+  min-width: 0;
+}
