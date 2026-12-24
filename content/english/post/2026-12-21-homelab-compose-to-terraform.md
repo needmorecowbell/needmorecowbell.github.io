@@ -49,6 +49,7 @@ Rebuilding is possible now too. A VM is a cloud image, a cloud-init block and an
 
 Three services still run docker compose, each on its own VM.
 
+The compose files did not disappear when the rest moved. Each service keeps its own in its own repo (moochnet-central still carries a docker-compose.yml and a dev Postgres file), and the migration brings the Kubernetes version up alongside the running stack and cuts over once it is good. Off compose describes which one is live; which files exist is a separate question.
 Frigate needs a Coral USB device passed through, so it stays on a VM and the role ships a docker-compose template. The downloaders keep the VPN kill-switch exactly as it was, because gluetun's fail-closed behaviour is the whole point of that stack and I did not want to reimplement it. Sublime runs the vendor's compose unmodified, so the vendor's update flow keeps working.
 
 Home Assistant is a vendor appliance VM with its own Docker add-ons inside, so Terraform defines the VM and the ingress in front of it and nothing inside the appliance.
@@ -56,6 +57,7 @@ Home Assistant is a vendor appliance VM with its own Docker add-ons inside, so T
 ## What was hard
 
 Storage was the hard part, and it is the repo's most important convention. The bulk data lives on the storage box and is far too large to copy, so the cluster mounts the exports in place. Those static volumes are defined once in storage.tf and pre-bound one to one, so a second namespace that needs the same export declares its own volume and claim pair against the same NFS path. NFS RWX allows that. New app data and databases go to a dynamic class instead.
+Storage was the hard part, and it is the repo's most important convention. The bulk data lives on the storage box and is far too large to copy, so the cluster mounts the exports in place. The repo has a name for how badly that can go: the 7 TiB trap. One export is most of a library and backs about eight services, and nothing big is ever copied. Those static volumes are defined once in storage.tf and pre-bound one to one, so a second namespace that needs the same export declares its own volume and claim pair against the same NFS path. NFS RWX allows that, the server speaks NFSv3 only so every mount pins the version, and new app data and databases go to a dynamic class instead, an nfs-subdir-external-provisioner default while the static PVs stay as they are.
 
 The related trap is that databases and SQLite configs over NFS regress. Some config volumes sit on node-local storage for that reason, and one database has now been moved twice: off NFS into a provisioned volume, then out of band onto a hand-applied SSD volume. The second move left it outside the snapshot and off-site backup layers, and the storage doc states that plainly as a coverage gap.
 
