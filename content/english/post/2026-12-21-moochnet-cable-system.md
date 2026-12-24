@@ -36,7 +36,6 @@ The channels are the part with personality. The machinery underneath is the part
 
 There are eighty-eight of them. Some are decades, one each from 1920 through the 2020s. Some are genres: drama, crime, western, sci-fi, documentaries, anime, game shows, true crime. Several are a single show run on a loop with intent, among them Godzilla, Pokemon, SpongeBob, King of the Hill, the Muppets, and It's Always Sunny. Two are just dogs and cats. One is a fireplace.
 
-Then it gets strange. Channels 121 through 130 are generative art: a triangle field, Conway's Game of Life, a drifting Mandelbrot, Sierpinski weaves, a plasma swirl, a wireframe fabric, a phyllotaxis bloom, a chaos attractor, a test card, and the radar. 131 and 132 are arcade attract modes and retro games.
 Then it gets strange. Ten of the channels are generative art: a triangle field, Conway's Game of Life, a drifting Mandelbrot, Sierpinski weaves, a plasma swirl, a wireframe fabric, a phyllotaxis bloom, a chaos attractor, a test card, and the radar. Two more are games.
 
 ![The guide channel, which is itself just a web page]({{< s3cdn "moochnet-cable-system/guide.jpg" >}})
