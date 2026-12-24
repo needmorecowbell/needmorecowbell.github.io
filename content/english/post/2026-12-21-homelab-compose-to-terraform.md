@@ -85,3 +85,13 @@ Charts fought back too. Two of them had dropped the bundled Postgres the live st
 The last category is the pipeline itself. The one that cost me time: a plan dispatched against a feature branch plans master, because the workflow resets the checkout first, so a green plan that said no changes was a plan of somebody else's code. There is also a chart that lives under layer 1 but is applied by a layer 2 Helm release, so a change to the chart alone triggers a workflow that cannot deploy it.
 
 That is the part of this I trust least, and it is why the pipeline has a runbook and the Terraform files carry a lot of comments.
+
+## Was it worth it
+
+I do not have a clean answer to that.
+
+What I can point at is the observability. Before this, the state of the homelab was whatever the machine happened to be doing when I looked at it. Now a plan tells me what would change before anything changes, the inventory is in one place, and a VM is something I can rebuild from code. That part is better in a way I cannot argue with.
+
+The case against is that the compose stack was easy to hold in my head. A service was a directory, a file and a pull. Updates were simple and I almost never broke anything. What replaced it is four moving parts that did not exist before: Renovate opening pull requests against pinned digests, k3s running the cluster, Helm templating the services, and Gitea Actions running the pipeline that applies all of it. Each one is another thing to learn and another thing to debug, and any of them can be the reason nothing works on a given evening.
+
+So the trade is real, and I can name both sides of it. I gave up a system I understood completely for a system I understand in layers, and what I bought with it is visibility and reproducibility I did not have. Whether the price was right depends on how much I end up using what I bought, and I do not have enough months behind me to say yet.
