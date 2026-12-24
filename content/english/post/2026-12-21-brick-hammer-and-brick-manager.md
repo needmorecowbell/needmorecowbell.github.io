@@ -102,7 +102,7 @@ Every write goes through one place because I do not trust a rule that lives in t
 
 ## What it is for
 
-On a normal day I run `doctor` first and let the exit code decide whether the rest of the plan proceeds. A 2 means a route is not up or a config key is wrong, and the report names the source. A 1 means stop and read the remedy lines. The work was deciding which facts deserved a stable name, and putting the destructiveness behind a type with four methods and a journal.
+The entry point is `doctor`, and its exit code decides whether the rest of the plan proceeds. A 2 means a route is not up or a config key is wrong, and the report names the source. A 1 means stop and read the remedy lines. The work was deciding which facts deserved a stable name, and putting the destructiveness behind a type with four methods and a journal.
 
 ## The input server
 
