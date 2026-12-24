@@ -102,15 +102,15 @@ The main music channel deserves its own paragraph. It walks the library on shuff
 
 ![The music channel, mid track]({{< s3cdn "moochnet-cable-system/music-channel-2.jpg" >}})
 
-## The game channels
+## Games
 
-Two channels do not play video at all. They hand the box a game instead.
+Two of the channels play games, and they are the part I did not expect to get out of a box built to fetch a stream.
 
-Channel 131 is a menu. Channel 132 picks a system, in this case the SNES, and plays attract mode, which is what an arcade cabinet shows when nobody is at the controls: the game demonstrating itself. The pick is parameterised rather than sampled on the spot, with a seed and a slot travelling in the URL next to the system name.
 One of them is a menu. The box hands its screen to RetroArch and opens it on a menu built from the game library on the box's own disk, and from there you browse with a controller and pick something to play. The library is a few hundred gigabytes of ROMs the server has never seen, because Central never schedules a file. It schedules a system and a slot, and the box resolves that against its own catalog.
 
-The box was built to fetch a stream and put a picture on a tube. It turns out that is also enough to be a console.
 The other is the same idea with nobody at the pad. The box picks a system and a title from the schedule and leaves it running in the game's own attract mode, so a channel can air games unattended. The box does not fake controller input on purpose: random input produces death screens, menus and game-overs, which is the worst thing a channel could show. The game's own demo mode is better than anything synthetic.
+
+The cores cover the CRT era. NES, SNES, Game Boy and Game Boy Advance, DS, PC Engine, Virtual Boy, WonderSwan, the Sega consoles, the Atari 2600, and arcade boards through MAME. A box that fetches a stream and lights a tube turns out to be enough to be a console, and the tube is the right screen for games that were made for one.
 
 ## The box
 
