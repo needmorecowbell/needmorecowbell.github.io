@@ -1,5 +1,5 @@
 ---
-title: "Bulk Downloading the Picture Frames"
+title: "Bulk Downloading from Aura Picture Frames"
 date: "2026-12-21"
 tags: ["homelab", "python", "automation", "backup", "photography", "systemd"]
 description: "A Python tool that logs into the picture frames' cloud, pulls down every photo the family has sent, and files it into an archive on a nightly schedule."
