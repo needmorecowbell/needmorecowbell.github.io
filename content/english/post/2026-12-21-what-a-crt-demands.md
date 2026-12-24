@@ -1,5 +1,5 @@
 ---
-title: "What a CRT Demands"
+title: "Cable TV Simulator, Part Two: Driving a Tube"
 date: "2026-12-21"
 tags: ["crt", "analog", "retro", "linux", "homelab"]
 description: "Driving a display that has no cursor, no readable small text and no concept of a window, and what that forces on the software."

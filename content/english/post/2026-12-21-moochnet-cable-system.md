@@ -152,7 +152,7 @@ What diverged is everything about serving more than one screen: bearer tokens an
 
 The box currently drives a CRT, and that one change pushed more work into the software than anything else here. A tube has no cursor, no readable small text at couch distance and no concept of a window, and most of the interface exists because of those three facts.
 
-That turned into a project of its own, so it got its own post: [What a CRT demands](/post/2026-12-21-what-a-crt-demands/).
+That turned into a project of its own, so it got its own post: [Cable TV Simulator, Part Two](/post/2026-12-21-what-a-crt-demands/).
 
 <!-- TUBE SHOTS PLACEHOLDER. When the camera shots exist, swap the block below for a
      gallery shortcode over the moochnet-cable-system/tube folder (for example images
