@@ -21,6 +21,23 @@ Layer 2 is Terraform again, one file per workload. This is where a service lands
 
 There is also a layer beneath the cluster. terraform/layer0-vms describes the virtual machines on the Proxmox host with the bpg/proxmox provider, so the cluster node and the camera VM are code too. Two smaller workspaces handle the docs site and the public edge tunnel.
 
+{{< mermaid wide >}}
+%%{init: {"flowchart": {"wrappingWidth": 460}}}%%
+flowchart TB
+  VM["layer0-vms<br/>the virtual machines<br/>on the Proxmox host"]
+  OS["Ansible<br/>the node OS and k3s"]
+  L1["layer1-infra<br/>13 resources: storage,<br/>ingress, cert-manager,<br/>namespaces"]
+  L2["layer2-workloads<br/>one file per service"]
+  VM --> OS --> L1 --> L2
+  SIDE["two smaller workspaces:<br/>the docs site, the edge tunnel"] -.-> L1
+  STATE["state: one local file,<br/>SOPS and age encrypted"] -.-> L2
+{{< /mermaid >}}
+
+{{< mermaid phone >}}
+flowchart TB
+  VM["layer0-vms: the virtual machines"] --> OS["Ansible: the OS and k3s"] --> L1["layer1-infra: the shared cluster"] --> L2["layer2-workloads: the services"]
+{{< /mermaid >}}
+
 State is a local file, committed encrypted with SOPS and age. Only the encrypted state goes into git. The wrapper scripts/tf.sh decrypts it before every run, re-encrypts it after, and deletes the plaintext copy. The private key never enters the repo.
 
 ## What Terraform manages
