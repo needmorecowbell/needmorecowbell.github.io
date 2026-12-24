@@ -9,6 +9,6 @@
   The mermaid.js runtime is loaded in layouts/partials/head.html only on pages
   that use this shortcode, so no other page pays for it.
 */ -}}
-<div class="mermaid">
+<div class="mermaid{{ if .Params }} {{ index .Params 0 }}{{ end }}">
 {{ .Inner }}
 </div>

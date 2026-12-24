@@ -3049,6 +3049,22 @@ html[data-theme='dark'] .post .post-content pre:hover {
   -webkit-overflow-scrolling: touch;
 }
 
+/* Where a branching diagram cannot fit, the post carries a second, single
+   column drawing of the same thing: `wide` for a full-width column, `phone`
+   for a narrow one. Below ~700px the column is too narrow for the branching
+   version, above it the single-column one would just be a waste of space. */
+@media (max-width: 719px) {
+  .post .post-content .mermaid.wide {
+    display: none;
+  }
+}
+
+@media (min-width: 720px) {
+  .post .post-content .mermaid.phone {
+    display: none;
+  }
+}
+
 /* Render at the diagram's natural size so its text stays the same size as the
    post's text. Mermaid writes that size into the svg's width/height; `auto`
    keeps it there instead of stretching to the column. Scaling up blew the

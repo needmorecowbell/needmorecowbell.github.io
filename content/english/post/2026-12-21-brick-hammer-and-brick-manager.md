@@ -19,15 +19,15 @@ There are three ways to reach the card, and `doctor` probes them in order: the m
 
 The mounted card is the one the tool is built around: it reads an order of magnitude faster than the network, and no radio fault can cut it off, so the other two routes exist for when the card stays in the device.
 
-{{< mermaid >}}
+{{< mermaid wide >}}
 flowchart TD
   A[doctor] --> B{card mounted?}
-  B -->|yes| C[mounted card]
-  B -->|no| D{SSH host set?}
-  D -->|yes| E[SSH]
-  D -->|no| F{FTP host set?}
-  F -->|yes| G[FTP]
-  F -->|no| H[no usable route]
+  B -->|no| C{SSH host set?}
+  C -->|no| D{FTP host set?}
+  D -->|no| E[no usable route]
+  D -->|yes| F[FTP]
+  C -->|yes| G[SSH]
+  B -->|yes| H[mounted card]
 {{< /mermaid >}}
 
 | Code | Meaning |
@@ -76,7 +76,7 @@ Writes get the same treatment one step further on. There is exactly one writer t
 
 The architecture doc says it in one sentence: every mutating command builds a plan and hands it to one engine, and nothing else writes.
 
-{{< mermaid >}}
+{{< mermaid wide >}}
 flowchart TD
   A[any mutating command] --> P[build a plan]
   P --> S{does it fit free space?}
@@ -86,6 +86,23 @@ flowchart TD
   T --> V[re-hash what landed, compare with the plan]
   V -->|mismatch| B[blocker]
   V -->|match| D[complete; re-running skips what is done]
+{{< /mermaid >}}
+
+{{< mermaid phone >}}
+flowchart TD
+  A[any mutating command] --> P[build a plan, refuse it if it does not fit]
+  P --> J[journal every file it will touch]
+  J --> T[write via a temp name, then rename]
+  T --> V[re-hash what landed against the plan]
+  V --> D[done, or a blocker]
+{{< /mermaid >}}
+
+{{< mermaid phone >}}
+flowchart TD
+  A[doctor probes in order] --> B[the mounted card]
+  B -->|not mounted| C[SSH]
+  C -->|unreachable| D[FTP]
+  D -->|unreachable| E[no usable route]
 {{< /mermaid >}}
 
 The guarantees run in order, and the order is the safety property:
@@ -102,7 +119,7 @@ Every write goes through one place because I do not trust a rule that lives in t
 
 ## What it is for
 
-The entry point is `doctor`, and its exit code decides whether the rest of the plan proceeds. A 2 means a route is not up or a config key is wrong, and the report names the source. A 1 means stop and read the remedy lines. The work was deciding which facts deserved a stable name, and putting the destructiveness behind a type with four methods and a journal.
+The entry point is `doctor`, and its exit code decides whether the rest of the plan proceeds. A 2 means a route is not up or a config key is wrong, and the report names the source. A 1 means stop and read the remedy lines.
 
 ## The input server
 
