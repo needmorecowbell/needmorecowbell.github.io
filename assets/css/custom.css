@@ -3038,7 +3038,13 @@ html[data-theme='dark'] .post .post-content pre:hover {
    ============================================================================= */
 
 .post .post-content .mermaid {
-  margin: 2.5rem 0;
+  /* fit-content so the figure hugs the text column, min-width:0 so it can be
+     narrower than the diagram on a phone and let the diagram scroll instead. */
+  width: fit-content;
+  min-width: 0;
+  max-width: 100%;
+  margin-block: 2.5rem;
+  margin-inline: auto;
   padding-bottom: 0.5rem;
   overflow-x: auto;
   overflow-y: hidden;
@@ -3050,16 +3056,31 @@ html[data-theme='dark'] .post .post-content pre:hover {
    keep it clear of the fixed sidebar on the left. */
 @media (min-width: 1000px) {
   .post .post-content .mermaid {
-    width: min(calc(100% + 30rem), calc(100vw - 34rem));
+    /* break out of the text column into the article's free space, so a diagram
+       wider than the column is not cut off while the screen has room */
+    max-width: min(calc(100% + 30rem), calc(100vw - 34rem));
   }
 }
 
+@media (max-width: 999px) {
+  .post .post-content .mermaid {
+    /* on a phone the figure takes the column and a wider diagram scrolls
+       sideways rather than shrinking below legible */
+    width: 100%;
+  }
+}
+
+/* Render at the diagram's natural size so its text stays the same size as the
+   post's text. Mermaid writes that size into the svg's width/height; `auto`
+   keeps it there instead of stretching to the column. Scaling up blew the
+   labels up; scaling down to fit a narrow screen made them unreadable.
+   Anything wider than the column scrolls. */
 .mermaid svg {
   display: block;
   margin: 0 auto;
   background: transparent !important;
-  width: 100% !important;
-  max-width: 100% !important;
+  width: auto !important;
+  max-width: none !important;
   height: auto;
 }
 
@@ -3077,7 +3098,7 @@ html[data-theme='dark'] .post .post-content pre:hover {
   color: var(--body-color) !important;
   fill: var(--body-color) !important;
   font-family: var(--font-sans) !important;
-  font-size: 14px !important;
+  font-size: 15px !important;
   line-height: 1.35 !important;
 }
 
