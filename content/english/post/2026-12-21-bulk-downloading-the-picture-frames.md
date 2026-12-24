@@ -66,15 +66,6 @@ That hour sits ahead of the rest of the chain: a later pass repairs timestamps o
 
 The wrapper checks three things first. It refuses to run against a network path, which is the push target for the `rsync` rather than a local export directory, since a producer pointed there would start an empty ledger and re-download the whole account. It refuses when `download_state.json` is missing. And it waits up to 300 seconds for the Aura host to resolve, because a persistent timer also fires right after boot or wake from sleep.
 
-{{< mermaid >}}
-flowchart TD
-  T[timer fires at 21:00 UTC] --> G{preflight checks}
-  G -->|a network path, no ledger, or an unresolved host| X[refuse and exit]
-  G -->|all clear| F[fetch new assets]
-  F --> S[rsync the tree to the archive box]
-  S --> P[a later pass repairs timestamps on the archive side]
-{{< /mermaid >}}
-
 Then the fetch under a timeout, then `rsync` with `-a --no-group --partial`, excluding `.downloading/` and the `.url` stubs the API returns. The `-a` preserves modification times, so the archive gets correct capture dates, and files that landed earlier with a wrong date are repaired without their bytes crossing the network again. The last full push moved 481 MB of literal data against a 2.9 GB tree because everything else matched. A `flock` stops a second copy from starting.
 
 `--dry-run` walks all of that and logs the commands without transferring anything, and I run it after editing the script.
