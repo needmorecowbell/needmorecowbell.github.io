@@ -28,12 +28,6 @@ flowchart TD
   D -->|no| F{FTP host set?}
   F -->|yes| G[FTP]
   F -->|no| H[no usable route]
-  C --> I[identity scan]
-  E --> I
-  G --> I
-  I -->|all configured ok| J[exit 0]
-  I -->|warn or unknown| K[exit 2]
-  H --> L[exit 1]
 {{< /mermaid >}}
 
 | Code | Meaning |
@@ -115,12 +109,11 @@ On a normal day I run `doctor` first and let the exit code decide whether the re
 The other half of the tool drives a handheld that is already on. The commands that attach a pad, press, and take it away again cannot react to anything, because the kernel listing a pad is not an app having opened it, and a pad that appears after a program started may be ignored. So the persistent piece is a device-side agent, `tools/device_server.c`: it creates one virtual pad carrying the real pad's bus, vendor, product and capabilities under its own name, keeps it for the session, takes the wake-lock, and serves a line protocol on a loopback port. The host reaches it through an SSH channel, so nothing is exposed on the network and no password is invented for a device that has none.
 
 {{< mermaid >}}
-flowchart LR
-  H[host: brick-manager device] -->|SSH channel| A[Brick: device_server.c]
+flowchart TD
+  H[host: brick-manager device] -->|SSH channel| A[device_server.c on the Brick]
   A -->|creates and holds| P[virtual pad]
   P -->|presses| E[the running emulator]
-  E -->|frames| A
-  A -->|frames| H
+  E -->|screen frames| H
 {{< /mermaid >}}
 
 What the agent offers is small. Ask for a frame and it answers with the screen, cropped to the game's region. Press a button and it holds it for as long as you ask. `device play` runs the whole story unattended: start the pad before the title, launch the title the way the launcher would, refuse to press unless the emulator owns the screen, take a still no-input control, press, capture what changed, then release everything, stop the title, write the framebuffer back byte for byte, and check that the input list and the settings file are exactly what they were.

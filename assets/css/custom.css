@@ -3038,36 +3038,15 @@ html[data-theme='dark'] .post .post-content pre:hover {
    ============================================================================= */
 
 .post .post-content .mermaid {
-  /* fit-content so the figure hugs the text column, min-width:0 so it can be
-     narrower than the diagram on a phone and let the diagram scroll instead. */
-  width: fit-content;
-  min-width: 0;
-  max-width: 100%;
+  /* Never wider than the text column: a diagram that outgrows the column
+     scrolls inside the figure rather than pushing the whole page sideways.
+     The diagrams are drawn to fit the column in the first place. */
+  width: 100%;
   margin-block: 2.5rem;
-  margin-inline: auto;
   padding-bottom: 0.5rem;
   overflow-x: auto;
   overflow-y: hidden;
   -webkit-overflow-scrolling: touch;
-}
-
-/* The text column is narrow next to a wide screen, and the article area around
-   it is not. Let the figure use that room instead of clipping the diagram, and
-   keep it clear of the fixed sidebar on the left. */
-@media (min-width: 1000px) {
-  .post .post-content .mermaid {
-    /* break out of the text column into the article's free space, so a diagram
-       wider than the column is not cut off while the screen has room */
-    max-width: min(calc(100% + 30rem), calc(100vw - 34rem));
-  }
-}
-
-@media (max-width: 999px) {
-  .post .post-content .mermaid {
-    /* on a phone the figure takes the column and a wider diagram scrolls
-       sideways rather than shrinking below legible */
-    width: 100%;
-  }
 }
 
 /* Render at the diagram's natural size so its text stays the same size as the
