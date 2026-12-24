@@ -1,5 +1,5 @@
 ---
-title: "Brick Hammer: Managing the Card and Driving the Handheld"
+title: "Managing and Mimicking Gameplay on the TrimUI Brick Hammer"
 date: "2026-12-21"
 tags: ["handheld", "nextui", "cli", "python", "emulation", "homelab"]
 description: "A management and automation CLI for a NextUI handheld: three exit codes, one JSON contract, one engine for every write, and a device-side input server that reads the screen and presses the buttons."

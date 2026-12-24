@@ -23,7 +23,7 @@ The awkward part is that `ydotool` is split into a client and a daemon. `vc` run
 
 One more thing about `ydotool` will bite you eventually. `ydotool type` maps bytes to keycodes through a 128-entry ASCII table indexed by a signed char, so a UTF-8 byte above `0x7f` reads past the end and emits a wild keycode. Text with an accent, a curly quote, or a dash takes a different route: onto the Wayland clipboard with `wl-copy`, then a synthesized Ctrl+V. With no clipboard tool either, it is typed with those characters left out and reported on stderr. Install `wl-clipboard` if you dictate anything that is not plain ASCII.
 
-{{< mermaid >}}
+{{< mermaid wide >}}
 flowchart TD
   K[a key] --> D[vc ptt daemon]
   D --> W[record 16 kHz mono WAV]
@@ -35,6 +35,15 @@ flowchart TD
   T --> A{plain ASCII?}
   A -->|yes| Y[ydotool types into the focused field]
   A -->|no| Z[wl-copy, then a synthesized Ctrl+V]
+{{< /mermaid >}}
+
+{{< mermaid phone >}}
+flowchart TD
+  K[a key] --> D[the vc ptt daemon]
+  D --> W[record 16 kHz mono WAV]
+  W --> B[stt: cloud or local]
+  B --> T[the transcript]
+  T --> Y[type it, or paste it if not ASCII]
 {{< /mermaid >}}
 
 ## Why the hotkey toggles, and why hold-to-talk does not
