@@ -82,7 +82,7 @@ The rest are ordinary in the best way. Four channels loop my own music videos: e
 
 The main music channel deserves its own paragraph. It walks the library on shuffle, but the shuffle is deterministic against the wall clock, so two players asking the same second get the same track. That sounds like trivia until you have televisions in two rooms and want them playing the same thing. The now playing screen pulls cover art with the artist and album, and draws a live visualizer underneath it.
 
-![The music channel, mid track]({{< s3cdn "moochnet-cable-system/music-channel.jpg" >}})
+![The music channel, mid track]({{< s3cdn "moochnet-cable-system/music-channel-2.jpg" >}})
 
 ## The game channels
 
