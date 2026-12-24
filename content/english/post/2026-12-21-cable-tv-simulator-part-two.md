@@ -1,13 +1,33 @@
 ---
-title: "What a CRT Demands"
+title: "Cable TV Simulator, Part Two: Driving a Tube"
 date: "2026-12-21"
 tags: ["crt", "analog", "retro", "linux", "homelab"]
 description: "Driving a display that has no cursor, no readable small text and no concept of a window, and what that forces on the software."
 ---
 
+*This is part two of a pair. Part one is [Cable TV Simulator](/post/2026-12-21-cable-tv-simulator/), which covers the system that decides what this set shows.*
+
 A little while back the box that runs my cable system got a new job. Instead of feeding a modern panel, it feeds a tube.
 
-That sounds like a cable change. It was not. A CRT is not a worse monitor, it is a different kind of target, and once the software has to hit it, a surprising amount of the software has to change.
+That sounds like a cable change. It was more than that. A CRT is a different kind of target from a monitor, and once the software has to hit it, a surprising amount of the software has to change.
+
+## What it is plugged into
+
+The set is a Magnavox BG3741, a twelve inch black and white portable from the late eighties. It has a VHF turret and a UHF dial, and its only input is a pair of 300 ohm antenna screws on the back. No coax connector, no composite jack, no S-video, no HDMI.
+
+![The set, showing what is on right now]({{< s3cdn "cable-tv-simulator/crt.jpg" >}})
+
+The box is an Intel NUC with one HDMI output, so the picture crosses three conversions on the way to the tube:
+
+- the box's HDMI output feeds an HDMI to composite converter
+- the converter's composite output feeds an RF modulator set to channel 3
+- the modulator's coax output feeds a 300 ohm to 75 ohm matching transformer, whose two leads land under the set's VHF antenna screws
+
+The set is then tuned to channel 3, the way it would tune a station.
+
+Only the first step belongs to the software, and it comes down to one setting. The box forces its display raster to 640x480 at startup, so the converter has almost nothing to scale and the picture reaches the tube close to one to one. The box applies that with no transform, so the image fills the frame and the set's own overscan eats the outer edge, which is what a tube has always done.
+
+The tube is monochrome, so the colour in the signal is discarded somewhere along that chain and never seen again.
 
 ## The tube, as a set of facts
 
@@ -21,11 +41,11 @@ Those four facts do most of the damage.
 
 The first casualty is responsive layout, and the odd thing is that losing it made the interface easier to write.
 
-There is one resolution, one colour space, one viewing distance and one input that will not be reconfigured behind your back. So nothing is sized in relative units, everything is drawn at fixed pixel sizes for the worst case the tube can show, and it looks identical forever. There is no window resize to handle, because there is no window.
+There is one resolution, one brightness range, one viewing distance and one input that will not be reconfigured behind your back. So nothing is sized in relative units, everything is drawn at fixed pixel sizes for the worst case the tube can show, and it looks identical forever. There is no window resize to handle, because there is no window.
 
 The media library page that came with the fork I started from makes this explicit. It says it is optimized for CRT displays, and the code shows exactly what that means. One title per screen. A poster filling the frame. Very large type. Keyboard-only navigation, because there is no pointer. Auto-advance every ten seconds so a menu does not sit there forever waiting for input nobody is going to give it.
 
-And a blue ground with yellow type, which is not a style choice. Those colours survive a composite cable, where fine detail and saturated reds do not.
+And a blue ground with yellow type, which is not a style choice. On a set that draws only brightness, those two sit at opposite ends of the scale, so the type stays legible once the converter, the modulator and the tuner have each had a pass at the signal.
 
 ## Overlays cannot exist
 
@@ -61,4 +81,4 @@ Then assume the peripheral links will drop. The set powers off, the cable gets b
 
 ---
 
-This is one half of a bigger project. The other half is [the cable system it drives](/post/2026-12-21-moochnet-cable-system/), which decides what should be on and hands the box a channel.
+This is one half of a bigger project. The other half is [the cable system it drives](/post/2026-12-21-cable-tv-simulator/), which decides what should be on and hands the box a channel.

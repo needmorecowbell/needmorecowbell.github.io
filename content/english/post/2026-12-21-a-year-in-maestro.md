@@ -39,7 +39,7 @@ Counting only the repos in my dev folder that didn't exist a year ago, there are
 
 - A 1S [FPV quad](/post/2026-12-20-learning-fpv-1s-quad/), built, crashed, repaired and flying.
 - A [robot dashboard](/post/2026-12-21-robot-dashboard/) that streams its camera and reports its own battery state.
-- The [cable system](/post/2026-12-21-moochnet-cable-system/) I built for my own library, which now drives a CRT.
+- The [cable system](/post/2026-12-21-cable-tv-simulator/) I built for my own library, which now drives a CRT.
 - [Voice control](/post/2026-12-21-voice-control-linux/) for my desktop, so I can talk to the machine instead of typing.
 - A handheld called the [Brick Hammer](/post/2026-12-21-brick-hammer-and-brick-manager/), and the agent that preflights the card it boots from.
 - My homelab, [moved off docker compose and onto terraform](/post/2026-12-21-homelab-compose-to-terraform/).
