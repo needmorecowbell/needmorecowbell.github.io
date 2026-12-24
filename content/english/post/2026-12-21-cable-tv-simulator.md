@@ -15,7 +15,7 @@ I did not write the scheduling engine. I went looking for something that already
 
 ## What it does
 
-![The set, showing what is on right now]({{< s3cdn "moochnet-cable-system/crt.jpg" >}})
+![The set, showing what is on right now]({{< s3cdn "cable-tv-simulator/crt.jpg" >}})
 
 
 The lineup is a folder of config files, 88 of them. There is drama, crime, movies from the 1920s through the 2020s, a program guide, live news feeds, weather, a shelf of music stations, and two that play games. Each config says how the channel works: scheduled hour by hour, looping a playlist, streaming, or rendering a web page.
@@ -38,7 +38,7 @@ There are eighty-eight of them. Some are decades, one each from 1920 through the
 
 Then it gets strange. Ten of the channels are generative art: a triangle field, Conway's Game of Life, a drifting Mandelbrot, Sierpinski weaves, a plasma swirl, a wireframe fabric, a phyllotaxis bloom, a chaos attractor, a test card, and the radar. Two more are games.
 
-![The guide channel, which is itself just a web page]({{< s3cdn "moochnet-cable-system/guide.jpg" >}})
+![The guide channel, which is itself just a web page]({{< s3cdn "cable-tv-simulator/guide.jpg" >}})
 
 ## Filling the library
 
@@ -70,13 +70,13 @@ The other three are `box://render/` programs, because a filter graph is the wron
 
 Radar is the one that is not synthetic. The URL carries the range, the ring count, the sweep time and two switches. One draws live ADS-B returns, so the blips are real aircraft, and the other draws satellite elements from a two line element set. It is a scope showing what is overhead right now.
 
-{{< gallery path="moochnet-cable-system/art" thumbnailSize="200" images="triangle-field.mp4, conway-garden.mp4, mandelbrot-drift.mp4, sierpinski-weave.mp4, plasma-swirl.mp4, test-card.mp4, wireframe-fabric.mp4, phyllotaxis-bloom.mp4, chaos-attractor.mp4, radar-scope.mp4" />}}
+{{< gallery path="cable-tv-simulator/art" thumbnailSize="200" images="triangle-field.mp4, conway-garden.mp4, mandelbrot-drift.mp4, sierpinski-weave.mp4, plasma-swirl.mp4, test-card.mp4, wireframe-fabric.mp4, phyllotaxis-bloom.mp4, chaos-attractor.mp4, radar-scope.mp4" />}}
 
 Two of them are worth more than twenty seconds. Mandelbrot Drift's zoom runs from 1.4 to 0.5 over sixty seconds, so the clip above is a third of one pass, and the Lorenz attractor's two lobes morph on cycles of about seventy and ninety seconds.
 
-{{< video path="moochnet-cable-system/art/mandelbrot-drift-60s.mp4" >}}
+{{< video path="cable-tv-simulator/art/mandelbrot-drift-60s.mp4" >}}
 
-{{< video path="moochnet-cable-system/art/chaos-attractor-60s.mp4" >}}
+{{< video path="cable-tv-simulator/art/chaos-attractor-60s.mp4" >}}
 
 ## Channels that are web pages
 
@@ -86,7 +86,7 @@ There is a module that launches a headless Chromium on a virtual display, points
 
 That is how the weather channel works, and it is the one I would show someone first. It runs on National Weather Service data only, so there is no API key and no third party in the path at runtime. Central turns the ZIP code into coordinates using a table shipped in the repository, taken from the 2023 Census gazetteer, then pulls the seven day forecast, current conditions, and the nearest regional radar loop. It reads which radar site to use straight out of the NWS response instead of hardcoding one, so it follows the data.
 
-![The weather channel]({{< s3cdn "moochnet-cable-system/weather-channel.jpg" >}})
+![The weather channel]({{< s3cdn "cable-tv-simulator/weather-channel.jpg" >}})
 
 The retro Weather Channel look is a CSS file. A different look is a new theme file and one changed field, with no code involved.
 
@@ -100,7 +100,7 @@ The rest are ordinary in the best way. Four channels loop my own music videos: e
 
 The main music channel deserves its own paragraph. It walks the library on shuffle, but the shuffle is deterministic against the wall clock, so two players asking the same second get the same track. That sounds like trivia until you have televisions in two rooms and want them playing the same thing. The now playing screen pulls cover art with the artist and album, and draws a live visualizer underneath it.
 
-![The music channel, mid track]({{< s3cdn "moochnet-cable-system/music-channel-2.jpg" >}})
+![The music channel, mid track]({{< s3cdn "cable-tv-simulator/music-channel-2.jpg" >}})
 
 ## Games
 
@@ -155,7 +155,7 @@ The box currently drives a CRT, and that one change pushed more work into the so
 That turned into a project of its own, so it got its own post: [Cable TV Simulator, Part Two](/post/2026-12-21-cable-tv-simulator-part-two/).
 
 <!-- TUBE SHOTS PLACEHOLDER. When the camera shots exist, swap the block below for a
-     gallery shortcode over the moochnet-cable-system/tube folder (for example images
+     gallery shortcode over the cable-tv-simulator/tube folder (for example images
      tube-01.jpg, tube-02.jpg and tube-03.mp4, each with a matching .thumb.jpg file).
      Camera shots of the set itself are the one thing the box cannot capture. -->
 <p style="border: 2px dashed #b8b8b8; border-radius: 8px; padding: 3rem 1.5rem; margin: 2rem 0; text-align: center; color: #8c8c8c;">

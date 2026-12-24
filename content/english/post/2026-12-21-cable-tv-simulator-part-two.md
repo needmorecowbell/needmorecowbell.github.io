@@ -15,7 +15,7 @@ That sounds like a cable change. It was more than that. A CRT is a different kin
 
 The set is a Magnavox BG3741, a twelve inch black and white portable from the late eighties. It has a VHF turret and a UHF dial, and its only input is a pair of 300 ohm antenna screws on the back. No coax connector, no composite jack, no S-video, no HDMI.
 
-![The set, showing what is on right now]({{< s3cdn "moochnet-cable-system/crt.jpg" >}})
+![The set, showing what is on right now]({{< s3cdn "cable-tv-simulator/crt.jpg" >}})
 
 The box is an Intel NUC with one HDMI output, so the picture crosses three conversions on the way to the tube:
 
