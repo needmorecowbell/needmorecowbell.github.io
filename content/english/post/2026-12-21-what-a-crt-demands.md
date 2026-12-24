@@ -5,6 +5,8 @@ tags: ["crt", "analog", "retro", "linux", "homelab"]
 description: "Driving a display that has no cursor, no readable small text and no concept of a window, and what that forces on the software."
 ---
 
+*This is part two of a pair. Part one is [Cable TV Simulator](/post/2026-12-21-moochnet-cable-system/), which covers the system that decides what this set shows.*
+
 A little while back the box that runs my cable system got a new job. Instead of feeding a modern panel, it feeds a tube.
 
 That sounds like a cable change. It was more than that. A CRT is a different kind of target from a monitor, and once the software has to hit it, a surprising amount of the software has to change.
