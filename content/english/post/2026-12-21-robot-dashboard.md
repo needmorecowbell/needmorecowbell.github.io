@@ -13,7 +13,6 @@ The page itself is the part I care least about. What matters is how little of th
 
 ![The robot, head on, with its status light lit]({{< s3cdn "robot-dashboard/robot-front.jpg" >}})
 
-
 The app is a class called RobotoDash that holds the Flask app, a Redis client, and one ROS 2 node. It registers a blueprint under `/stream` and another under `/commands`, adds a couple of routes of its own, and runs on the dev server bound to all interfaces. A robot on my own network with a debugger attached is a trade I'm happy with.
 
 Camera feeds, battery and commands each have their own plumbing. The undock route reaches into ROS from a request handler. The battery reads it from a background thread.
@@ -46,7 +45,6 @@ The node spins in its own thread, started at construction.
 
 ![Side view, showing the base and the arm]({{< s3cdn "robot-dashboard/robot-side.jpg" >}})
 
-
 `/commands/undock` is the exception. It calls `rclpy.init()` inside the request, builds a node, makes an action client for the robot's undock action, waits up to ten seconds for the service, sends an empty goal, spins until the future completes, and destroys the node.
 
 That's a node built and thrown away per click. It works because undocking is fire and forget. For a behavior that streams progress back to a page it would be the wrong shape.
@@ -74,7 +72,6 @@ The output would be indices rather than words, since there's no label file in th
 ## The machine has an agent now
 
 ![A part that came off the printer. No instruction manual, and a lot of zip ties]({{< s3cdn "robot-dashboard/robot-parts.jpg" >}})
-
 
 The box that runs this has a standing instructions file for an agent that lives on it. I message that agent from the chat client I run myself instead of opening an SSH session, and the file is where the rules live.
 
