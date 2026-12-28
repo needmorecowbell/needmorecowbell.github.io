@@ -24,7 +24,7 @@ One of the first features I put to use was Auto Run, and it's still the one I le
 
 I added up the numbers this week. Between them, the Auto Runs I've run this year add up to about thirty days. That's thirty full days of an agent working for me, roughly 720 hours. They did the gallery work on this site, the program guide for the cable box and most of the move to Terraform.
 
-Maestro counts everybody's Auto Run time into one number. As of today it reads 5 years, 2 months and 12 days, and about a month of that is mine. When I installed it at the end of last December the total was still well under a year. The rest belongs to people who have been at this much longer than I have, which says something about how far some of them have reached and how quickly the community has grown.
+Maestro counts everybody's Auto Run time into one number. As of today it reads 5 years, 2 months and 12 days, and about a month of that is mine. When I installed it at the end of last December the total was still well under a year. The rest belongs to people who use it a great deal more than I do. It isn't unusual to hear about somebody running more than two Claude Max plans at once, and I take that as a good sign. The community has grown a lot, and the amount that can be produced concurrently is climbing fast without it all turning into slop.
 
 There's a downside to starting fresh every time. If we spent half an hour talking about how a gallery should behave on a phone and I never put that in the checklist, the next session had no reason to know about it. I've gotten a lot more particular about writing down what I want to see when a job is done.
 
@@ -38,7 +38,7 @@ I spent some time on my music collection, too. I wrote [a Soulseek client](/post
 
 Somewhere along the way that work turned into [Moochnet, my cable TV simulator](/post/2026-10-23-cable-tv-simulator/). I wanted a box I could hook up to a television and flip through channels of my own stuff. I ended up with a program guide, a weather station and a channel where I can watch the airplanes overhead. Then I got into [hooking the box up to a black and white Magnavox](/post/2026-10-25-cable-tv-simulator-part-two/). I'm particularly happy I got to spend part of 2026 figuring out how to put something on channel 3.
 
-I also started working on [saving the pictures from my family's digital frames](/post/2026-09-18-bulk-downloading-the-picture-frames/). There were five phases to that project. Somebody in my family can send a picture to a frame in their kitchen and by the next morning I have a copy at home.
+I also started working on [saving the pictures from my family's digital frames](/post/2026-09-18-bulk-downloading-the-picture-frames/). Somebody in my family can send a picture to a frame in their kitchen and by the next morning I have a copy at home.
 
 A couple more projects changed how I use the computers around here. I can [hold down a key and dictate](/post/2026-09-24-voice-control-linux/) into whatever I'm working on. I can check on [the robot](/post/2026-01-02-robot-dashboard/) from a browser and see the room from a few inches off the floor. I've even got a program that can [watch the screen on my Brick Hammer and press the buttons](/post/2026-12-21-brick-hammer-and-brick-manager/).
 
