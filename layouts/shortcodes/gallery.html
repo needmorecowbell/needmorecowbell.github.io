@@ -16,16 +16,18 @@
 {{- if $images -}}
   {{- range $index, $imgName := split $images "," -}}
     {{- $img := strings.TrimSpace $imgName -}}
+    {{- /* Keep any query string (e.g. ?v=2) on the link, but read the file name from the path alone */ -}}
+    {{- $src := index (split $img "?") 0 -}}
     {{- /* Check if this is a video file */ -}}
-    {{- $isVideo := or (strings.HasSuffix $img ".mp4") (strings.HasSuffix $img ".MP4") (strings.HasSuffix $img ".mov") (strings.HasSuffix $img ".MOV") (strings.HasSuffix $img ".webm") (strings.HasSuffix $img ".avi") -}}
+    {{- $isVideo := or (strings.HasSuffix $src ".mp4") (strings.HasSuffix $src ".MP4") (strings.HasSuffix $src ".mov") (strings.HasSuffix $src ".MOV") (strings.HasSuffix $src ".webm") (strings.HasSuffix $src ".avi") -}}
     {{- /* All media uses .thumb.jpg as thumbnail (images and videos) */ -}}
-    {{- $ext := path.Ext $img -}}
-    {{- $thumb := printf "%s.thumb.jpg" (strings.TrimSuffix $ext $img) -}}
+    {{- $ext := path.Ext $src -}}
+    {{- $thumb := printf "%s.thumb.jpg" (strings.TrimSuffix $ext $src) -}}
     {{- $fullURL := printf "%s/%s" $itemsBaseURL $img -}}
     {{- $thumbURL := printf "%s/%s" $itemsBaseURL $thumb -}}
     {{- /* Generate accessible alt text */ -}}
-    {{- $altBase := path.Base $img | strings.TrimSuffix $ext -}}
-    {{- $altText := replace $altBase "_" " " | replace "-" " " -}}
+    {{- $altBase := path.Base $src | strings.TrimSuffix $ext -}}
+    {{- $altText := replace (replace $altBase "_" " ") "-" " " -}}
     {{- if $isVideo -}}
     <a href="{{ $fullURL }}"
        class="glightbox video-item"
@@ -36,7 +38,7 @@
     </a>
     {{- else -}}
     {{- /* Check if this is a GIF - use original as thumbnail since GIFs are animated */ -}}
-    {{- $isGif := or (strings.HasSuffix $img ".gif") (strings.HasSuffix $img ".GIF") -}}
+    {{- $isGif := or (strings.HasSuffix $src ".gif") (strings.HasSuffix $src ".GIF") -}}
     {{- $displayThumb := $thumbURL -}}
     {{- if $isGif -}}
       {{- $displayThumb = $fullURL -}}
