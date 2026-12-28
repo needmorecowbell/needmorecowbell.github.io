@@ -2,26 +2,24 @@
 title: "Learning FPV: Building and Flying a Tiny Whoop"
 date: "2026-12-20"
 tags: ["fpv", "drone", "betaflight", "elrs", "walksnail", "electronics", "DIY"]
-description: "Getting into FPV from zero: a Flywoo FireFly 18, the radio and video links, the Betaflight battery settings, one crash, and two evenings spent blaming the wrong part."
+description: "My first month flying a little Flywoo quad, including two evenings spent troubleshooting a motor I'd managed to break while fixing it."
 ---
 
-I've been wanting to get into FPV for a while. This fall I finally bought a quad and spent about a month getting it in the air. Most of that month went into firmware and configuration, which I hadn't expected. Here's what I ended up with, and what went wrong along the way.
+My first flight consisted of getting the drone off the ground in the backyard, hovering for a bit and landing it in one piece. Considering the amount of time I'd spent trying to get a picture in the goggles, I was pretty happy with that.
 
-## What it takes
+I'd wanted to try flying FPV (first person view) for a while. There's a little camera on the nose of the drone and you wear a set of goggles that let you see out of it. This is probably the easiest way to explain why I wanted to do it. The first clip is from the park and the rest are from an afternoon downtown that ran into the evening.
 
-If you're thinking about getting into FPV, the sim is the first hurdle, then the setup, then the bench, because you will crash. All of that stands between you and the flying, and it's the part worth weighing before you start. It's an unforgiving hobby, and it asks you to learn a lot of technical things you probably didn't picture if all you wanted was the feeling of flying.
+{{< gallery path="drone" id="fpv-flights" title="Flights in the park and downtown" images="park_path.mp4, city_skyline.mp4, city_riverfront.mp4, city_lights.mp4" />}}
 
-## Flying it
+The goggles record silent video. In flight I can also see things like the battery voltage over the picture. That display gets saved in a separate file alongside each recording, which is why you don't see it in the clips.
 
-Most of my flying has been in parks and around town. The most recent session was downtown and ran from the afternoon into the evening:
+I've been working on a little program to copy flights off the goggles' SD card. It checks that each copy matches the original and pulls a date out of the video when the date on the card is way off. The flights show up in the photo library on my phone, where I go through and delete quite a few of them.
 
-{{< gallery path="drone" id="fpv-flights" images="park_path.mp4, city_skyline.mp4, city_riverfront.mp4, city_lights.mp4" />}}
+## What I bought
 
-## The gear
+I went with a Flywoo FireFly 18. The props are 1.8 inches across and the whole thing runs off a single battery cell, which is what the 1S in the parts list means.
 
-I went with a 1S quad. It's the smallest and cheapest class, and it's the least likely to hurt anyone. Props are 1.8 inch, the whole thing runs on one cell, and a bad crash usually costs you a prop.
-
-![The quad on the bench, mud and all]({{< s3cdn "drone/quad.jpg" >}})
+![My Flywoo quad on the bench, mud and all]({{< s3cdn "drone/quad.jpg" >}})
 
 | Part | What I got |
 |---|---|
@@ -33,74 +31,50 @@ I went with a 1S quad. It's the smallest and cheapest class, and it's the least 
 | Radio | RadioMaster Pocket (EdgeTX, internal ELRS) |
 | Batteries | BetaFPV LAVA 550 mAh LiHV (1S) |
 
-## Getting the radio link working
+I spent a lot of time watching people set these up on YouTube and used Maestro to help me pick parts and troubleshoot. If you're budgeting time to get into this, I'd include some time flying in a simulator and a fair amount of time at a workbench. I got acquainted with the inside of a motor about a week into flying mine.
 
-ELRS is the radio protocol everyone uses now. It works well, but there are a couple of things about it that will eat an evening if nobody warns you.
+## Getting a picture and getting control
 
-The first is version matching. My receiver shipped with a 3.2.x snapshot and my radio was on 4.1.0, and the two won't talk until the major versions agree. Flashing the receiver fixed it, but the upload has to be the `.bin.gz` file. Send the plain `.bin` and the device runs its target-name check, decides the file doesn't match, and throws a "Targets Mismatch" error at you.
+There are two separate conversations going on. The radio in my hands talks to a receiver on the quad. The video transmitter (VTX) on the quad sends the picture back to the goggles. I had mismatched firmware on both pairs.
 
-The second is binding. There's no bind button, but there is a bind procedure: you power cycle the receiver a few times in a row and it drops into bind mode. I skipped that and used the passphrase instead. You set the same phrase on both ends, through the web interface on the radio and on the receiver, and each one derives a UID from it. The confusing part is that the receiver's web interface always shows the passphrase field empty, because ELRS never stores the plaintext. The UID is the only way to tell whether it took.
+My ExpressLRS receiver shipped with a 3.2.x build and the radio was on 4.1.0. I updated the receiver to match the major version on the radio. On my receiver the web updater took the compressed `.bin.gz` file. I'd been getting a “Targets Mismatch” error with the plain `.bin`.
 
-The other thing to check is the regulatory domain. It's compiled into the firmware when you flash it, and it caps your transmit power. Mine came with the EU build, which limits the radio to 100 mW. The FCC build allows 250 mW. Same hardware either way, and it works out to about 4 dB of link budget.
+There's a bind procedure where you power cycle the receiver several times to put it in pairing mode. I used a binding phrase instead. You enter the same phrase on the radio and receiver and they each come up with the same ID. One detail that confused me: open the receiver's settings again and the phrase field is blank. The ID is there, though, and you can compare the two.
 
-## Getting video working
+My goggles were on 39.44.15 and the VTX was all the way back on 33.39.10. I brought the transmitter up to the goggles' version and they paired right away. I was glad I'd checked which way to go. Walksnail warns against downgrading newer Goggles X hardware below 38.43.13.
 
-Walksnail is the HD video system, and it's where my first real problem turned up. The VTX and the goggles wouldn't pair.
+## Keeping an eye on the battery
 
-The VTX firmware was six versions behind the goggles. Goggles were on 39.44.15, the VTX on 33.39.10, and Walksnail won't link across a gap that size. I flashed the VTX to match and it paired right away.
+I left most of the flight settings in Betaflight alone. I did change how it recognizes the battery. My high voltage packs charge to 4.35 volts, a little above the 4.30 volts Betaflight had set as the maximum for a single cell. Since I'll only ever plug a single cell into this quad, I set the cell count to one and the maximum to 4.35.
 
-If you buy these, don't flash Goggles X below 38.43.13. Newer hardware revisions get bricked by it.
+I also left the battery capacity at zero. It's tempting to fill in 550 mAh because it's printed right on the battery. For the gauge to tell me how much of that I've used, the controller has to be measuring current. Until I could verify that reading, I was better off watching the voltage.
 
-Then there's power. The goggles ship in CE mode, which caps video transmit power at around 25 mW. Switching to FCC mode gets this VTX to its hardware ceiling of 350 mW, which is about +11 dB. That's the difference between a block of range and a field.
+## How I broke a motor
 
-The way you switch is a bit silly. You put a file called `avatar_std.txt` containing the single character `2` in the goggles' SD card root, then power cycle. You get eight channels and high power. Any goggle firmware update wipes it, so it has to be reapplied afterward.
+After a crash I had trouble getting the radio and video working again. I could still connect to the flight controller from the computer and check the gyro and run the motors. One motor would stutter even with it unscrewed from the frame.
 
-## Betaflight settings
+I spent two evenings figuring out which output on the electronic speed controller had died. I'd tried two different motors and seen them run fine on one output and stutter on another. I even went through all four speed controllers to compare firmware and settings.
 
-Most of the Betaflight defaults are fine. The usual advice not to touch PIDs on a micro quad is right, and I left them alone. Two battery settings did need changing, and one of them is easy to get wrong.
+During an earlier repair I'd put a screw that was too long into one of the motors and damaged it. In the process of swapping things around I'd moved a perfectly good motor and lost track of which one I was testing.
 
-I'm using LiHV packs, which charge to 4.35 V per cell instead of the usual 4.20 V. Betaflight defaults its maximum cell voltage to 4.30 V and works out the cell count by dividing the pack voltage by that number. A freshly charged LiHV cell reads 4.35 V, and 4.35 divided by 4.30 rounds down to 1, so the controller decides a 1S pack is 2S and doubles every low-battery threshold. The warnings never fire and you fly the pack flat. Setting the maximum cell voltage to 4.35 and forcing the cell count to 1 fixes it.
+Next time I'm marking the suspect motor and following that one around the board. I'm also checking how far the screws stick through the frame before I put a motor on it.
 
-The other one I only avoided because I read about it first. If you set a battery capacity without a current sensor, the on-screen fuel gauge switches to counting milliamp hours, and with no shunt on the board that count never moves. The gauge sits at 100% for the entire flight. I left capacity at zero until I could confirm the sensor reports.
-
-## First flight
-
-It flew in the backyard, hovered, and landed in one piece. Getting there was mostly watching other people do it on YouTube, and pairing with Maestro, my AI assistant, to choose the parts and work through the problems.
-
-One thing to know before you buy goggles: they record video but no audio, and the on-screen display is not burned into the recording. Each clip lands with an OSD sidecar file beside it, so the goggles' view of the flight is saved with the video. The flight controller keeps its own blackbox on flash, which has far more in it, but the sidecars are the ones that travel with the clips.
-
-## The crash
-
-A week in I crashed it. The radio wouldn't link afterward and there was no video. Betaflight still connected, the motors spun, and the gyro read clean, so the controller was fine and whatever broke was somewhere in the links.
-
-I spent two evenings on the wrong answer. The symptoms looked like a dead output channel on the ESC. Two different motors each ran fine on one output and stuttered on another, which seemed conclusive. I read all four ESCs and they reported identical firmware and settings, so I figured the power stage had died.
-
-It was a broken motor, and I killed it myself. During an earlier repair I drove a screw that was too long into it, and swapping motors around afterward only made the fault look like it was moving between outputs. A motor damaged that way stutters regardless of load, so it looks like a dead ESC output in almost every way, including when you unscrew the motor and let it spin free.
-
-What I'd do differently is swap the same motor between outputs instead of putting a different motor on the suspect one, check the motor itself before suspecting the board, and check the length of a screw before it goes anywhere near a motor. Spin the motor by hand, listen to it, compare the windings. I never needed to take the board apart.
-
-Back in the air the same day:
+Here's the quad back in the air at the park:
 
 {{< video path="drone/park_field.mp4" poster="drone/park_field.thumb.jpg" >}}
 
-## Range
+## Getting a block away
 
-A while later both links started dropping at about a block away with clear line of sight. Both of them failing at the same distance pointed at something shared rather than two separate antenna problems.
+For a while I was having trouble with both links about a block away, even with a clear view of the quad. I had the radio sending updates 500 times a second. At 50 updates a second the receiver can pick up a much weaker signal, and I could live with the extra time between updates.
 
-It was configuration.
+On the video side I had to check what happened when I armed the quad. Walksnail has a standby mode that keeps the transmitter at 10 mW while it sits on the bench. The flight controller has to tell it over a serial connection that it's armed. If that message doesn't get through, you can take off at bench power.
 
-The radio was sitting on the 500 Hz packet rate, which is the least sensitive of the 2.4 GHz rates. Dropping to 50 Hz gave me about 10 dB of link margin. Lower packet rates reach further, and the extra latency doesn't matter for this kind of flying.
+The distinction between those two links matters a lot more in the air. I can lose the picture and still have full control of a drone I can no longer see through. The radio failsafe won't kick in just because my goggles went dark.
 
-The other one is Walksnail's standby mode, which transmits at 10 mW until it sees the armed signal over the controller's serial link. If that link isn't set up, you're flying at about 1% power and the only sign is a small prompt on the goggles.
+## Where else could I put the camera?
 
-On a quad like this the video link runs out before the radio does. A 2.4 GHz LoRa link at 250 mW has a lot more budget than a 5.8 GHz digital video link at 350 mW, so you lose video first. Losing video doesn't trigger a failsafe, so it's worth flying with someone watching and keeping link quality on the OSD.
+The goggles can track which way I turn my head. With a camera on a motorized mount I could look out the side of an RC car while driving straight ahead. I bought a Caddx GM3 V2 gimbal and an Avatar HD Pro transmitter to try it.
 
-## Other things on the bench
+I'm working on putting the camera, mount and transmitter together on a printed base. The idea is to put a matching dock on anything I want to look out of. Two thumbscrews and a power plug would let me move it from the roll bar of the crawler to a drone.
 
-The goggles have head tracking built in. Walksnail sends the head orientation down the video link to the VTX, which passes it to a gimbal over a UART. The camera looks where I look, and it doesn't cost a single radio channel.
-
-I bought a Caddx GM3 V2 gimbal and an Avatar HD Pro VTX to build into a pod: camera, gimbal and VTX as one assembly on a printed base. The pod doesn't get bolted down permanently. It gets a dock, which is a dovetail, two thumbscrews and one XT30 for power, so moving it takes two screws and a plug.
-
-The crawler gets a dock on its roll bar. A drone could carry one, or a submersible, or a branch up a tree. Stationary or in motion, the same camera looks from somewhere I couldn't otherwise get to, and that's the appeal.
-
-The other thing I've been building is a sync tool for the goggles' SD card. It copies clips into an archive and hashes each one on the way in and again after it lands. When the card's filesystem reports a date that can't be right, it reads the date out of the mp4 header instead. The archive feeds my phone's photo library, so a new flight turns up there, and I still go through the clips and delete the ones I don't want before it fills up.
+I'd like to put one up in a tree, too. I could sit on the ground and look around from up in the branches. I've even been thinking about how to do this on a submersible, although getting a picture back from underwater is a project in itself.
