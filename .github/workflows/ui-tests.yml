@@ -9,7 +9,7 @@ on:
 jobs:
   ui-tests:
     name: Playwright UI Tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # pinned: Playwright 1.57 ships browser builds for 24.04, not the 26.04 ubuntu-latest resolves to
     timeout-minutes: 30
 
     steps:
@@ -60,7 +60,7 @@ jobs:
   # Visual regression tests run separately for clarity
   visual-regression:
     name: Visual Regression Tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # pinned: Playwright 1.57 ships browser builds for 24.04, not the 26.04 ubuntu-latest resolves to
     timeout-minutes: 20
 
     steps:
