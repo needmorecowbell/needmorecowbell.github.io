@@ -32,7 +32,7 @@ jobs:
         run: npm ci
 
       - name: Install Playwright browsers
-        run: npx playwright install --with-deps chromium firefox
+        run: npx playwright install --with-deps chromium firefox webkit  # the suite also runs the webkit and mobile-safari projects
 
       - name: Run Playwright tests
         run: npm run test:ui
