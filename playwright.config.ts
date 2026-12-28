@@ -85,7 +85,7 @@ export default defineConfig({
 
   // Run Hugo dev server before running tests
   webServer: {
-    command: 'hugo server -D --port 1313',
+    command: 'hugo server -D --port 1313 --environment production',  // production: development points media at the LAN MinIO, unreachable from CI
     url: 'http://localhost:1313',
     reuseExistingServer: !process.env.CI,
     timeout: 120000,
