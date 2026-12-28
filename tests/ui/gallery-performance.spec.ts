@@ -95,11 +95,19 @@ test.describe('Thumbnail File Existence', () => {
     for (let i = 0; i < Math.min(imageCount, 5); i++) {
       const src = await images.nth(i).getAttribute('src');
       if (src) {
-        // Verify image loads by checking naturalWidth > 0
-        const loaded = await images.nth(i).evaluate((img: HTMLImageElement) => {
-          return img.complete && img.naturalWidth > 0;
-        });
-        expect(loaded).toBe(true);
+        // The grid is lazy-loaded, so a thumbnail below the fold is not
+        // fetched until it is scrolled to. On a tall mobile viewport the
+        // fifth one has not loaded when this runs, while desktop viewports
+        // happen to fit it, so bring it into view and poll rather than
+        // reading naturalWidth immediately.
+        await images.nth(i).scrollIntoViewIfNeeded();
+        await expect
+          .poll(
+            async () =>
+              images.nth(i).evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0),
+            { timeout: 5000 },
+          )
+          .toBe(true);
       }
     }
   });
