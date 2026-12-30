@@ -7,4 +7,9 @@ draft: false
 
 ## Nova Scotia 2023
 
-{{< gallery path="img/gallery/travel/nova_scotia/Cabot_Trail" images="20230426_092045.jpg, 20230426_092050.jpg, 20230426_102709.jpg, 20230426_102712.jpg, 20230426_102737.jpg, 20230426_102947.jpg, 20230426_102949.jpg, 20230426_103050.jpg, 20230426_103052.jpg, 20230426_103056.jpg, 20230426_103059.jpg, 20230426_105559.jpg, 20230426_105603.jpg, 20230426_105613.jpg, 20230426_110134.jpg, 20230426_110138.jpg, 20230426_164335.jpg, 20230426_164336.jpg, 20230426_164415.jpg" />}}
+In the last week of April 2023 I drove from Pennsylvania to Nova Scotia. The route north ran through New York, Massachusetts and Maine, crossed into Canada, and carried on through New Brunswick to the province. This page is the Cabot Trail part of that trip: nine frames from April 26, taken as the day went on, from an early morning stop through to late afternoon.
+
+### Cabot Trail
+
+{{< gallery path="img/gallery/travel/nova_scotia/Cabot_Trail" images="20230426_092045.jpg, 20230426_102709.jpg, 20230426_102737.jpg, 20230426_103050.jpg, 20230426_105559.jpg, 20230426_105603.jpg, 20230426_110134.jpg, 20230426_164335.jpg, 20230426_164415.jpg" />}}
+

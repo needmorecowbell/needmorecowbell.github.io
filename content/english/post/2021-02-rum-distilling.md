@@ -31,10 +31,9 @@ We ran the still carefully, collecting the hearts - the good stuff - in mason ja
 
 We ended up with two varieties: raw white rum and a spiced version we infused with vanilla, cinnamon, and other spices. The raw rum had a clean, slightly sweet character with that unmistakable molasses backbone. The spiced version was immediately drinkable - warm and complex.
 
-<div style="text-align:center">
-    <img src="{{<s3cdn>}}/projects/2021_rum_run/21-02-21_20-33-58_1096.jpg" style="max-width: 600px;" loading="lazy">
-    <p><em>The fruits of our labor - mason jars of fresh-distilled rum alongside a Cape May growler. The golden color comes from the molasses character of the rum.</em></p>
-</div>
+![The fruits of our labor - mason jars of fresh-distilled rum alongside a Cape May growler. The golden color comes from the molasses character of the rum.]({{< s3cdn "projects/2021_rum_run/21-02-21_20-33-58_1096.jpg" >}})
+
+*The fruits of our labor - mason jars of fresh-distilled rum alongside a Cape May growler. The golden color comes from the molasses character of the rum.*
 
 ## Lessons Learned
 

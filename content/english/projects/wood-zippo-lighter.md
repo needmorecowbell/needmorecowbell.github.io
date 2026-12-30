@@ -8,30 +8,20 @@ aliases: []
 content_type: project
 ---
 
-## Content
+A Zippo is a flat rectangle on both faces, and flat is easy to glue something to. That is the part of the lighter I could cover with wood. The insert, the chimney and the flint wheel stay metal, and so do the narrow sides of the case.
 
-This project was an experiment in customizing a classic Zippo lighter with natural wood veneer. The goal was to create a unique, handcrafted aesthetic while maintaining the full functionality of the lighter.
+I had a sheet of maple veneer thin enough not to change the shape of the thing much. I cut two panels to fit the front and back of the case. Before any glue went on, I roughed the metal up with sandpaper. A Zippo's finish is smooth, and smooth is the enemy of an adhesive; scratched metal gives it something to bite into.
 
-### Materials
+Superglue was the adhesive. I positioned each panel by hand and pressed it down, let it cure, and sanded the veneer edges flush with the case. The seam where wood meets metal is where this works or does not, and at the edges it came out flat. After that I put a finish on the wood to seal the grain.
 
-- Standard Zippo lighter
-- Maple wood veneer
-- Superglue (CA glue)
-- Sandpaper (various grits)
-- Wood finish/sealant
+The lighter worked. It opened and closed without the veneer catching on anything, and the maple grain ran across both faces. I carried it. For a few months it was a normal Zippo that happened to be wood.
 
-### Build Process
+Then a panel let go.
 
-The maple veneer was cut to size to fit the front and back panels of the Zippo casing. Before applying the wood, the metal surface was roughed up with sandpaper to create better adhesion for the superglue.
+That is the real result of this project, and it is more useful than the part where it worked. Superglue is brittle. A lighter lives in a pocket and gets squeezed and dropped, and the bond between wood and metal has to take that flexing without cracking. Mine did not. Once a hairline gap opens at an edge, the panel works its way loose from there. I still have the lighter and both panels, so nothing was lost but the experiment.
 
-Each panel was carefully positioned and glued to the lighter body. After the adhesive cured, the edges were sanded flush with the metal casing and the wood was finished to protect it and bring out the natural grain pattern.
+Epoxy is the first thing I would try next. It fills a gap instead of needing two surfaces to meet perfectly, and it will tolerate the movement that killed the superglue. If that did not hold either, the fallback is to stop trusting adhesive and pin the panels mechanically.
 
-### Results
+An experiment I would run again with a different glue. The veneer, the sanding and the flush edges I would keep. The CA glue I would not.
 
-The finished lighter has a warm, natural look with the beautiful maple grain visible on both sides. The wood-to-metal transition at the edges is clean, and the lighter opens and closes smoothly without interference from the veneer.
-
-### Lessons Learned
-
-While the superglue adhesion worked initially and the lighter remained intact for several months of use, this method ultimately proved insufficient for long-term durability. Future attempts would benefit from using a stronger adhesive like epoxy, or potentially a different attachment method altogether.
-
-{{< gallery path="projects/wood_zippo_lighter" maxRows="1" images="20-12-21_20-02-53_0959.jpg, 20-12-21_20-03-10_0956.jpg, 20-12-21_20-03-14_0955.jpg, 20-12-21_20-03-30_0958.jpg, 20-12-21_20-03-46_0957.jpg, 20-12-21_20-00-17_0960.jpg, 20-12-21_20-05-00_0954.jpg" />}}
+{{< gallery path="projects/wood_zippo_lighter" maxRows="1" images="20-12-21_20-02-53_0959.jpg, 20-12-21_20-03-10_0956.jpg, 20-12-21_20-03-46_0957.jpg" />}}

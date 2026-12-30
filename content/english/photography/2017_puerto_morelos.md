@@ -7,4 +7,8 @@ draft: false
 
 ## Puerto Morelos 2017
 
-{{< gallery path="img/gallery/travel/puerto_morelos_2017" images="2017-05-29_12.33.03.jpg, 2017-05-31_00.04.03.jpg, 2017-05-31_13.25.35.jpg, 2017-06-02_00.26.10.jpg, 2017-06-02_19.12.51.jpg, 2017-06-02_19.13.25.jpg, 2017-06-02_19.13.59.jpg, 2017-06-02_19.14.38.jpg, 2017-06-02_19.15.47.jpg, 2017-06-02_19.24.57.jpg, 2017-06-02_19.25.11.jpg, 2017-06-02_19.28.22.jpg, 2017-06-02_19.29.07.jpg, 2017-06-02_19.29.30.jpg, 2017-06-02_19.59.57.jpg, 2017-06-03_13.24.37.jpg, 2017-06-07_23.11.12.jpg, 2017-06-11_01.17.19.jpg, 2017-06-14_15.11.27.jpg, 2017-06-14_19.29.25.jpg, 2017-06-14_23.37.28.jpg, 2017-06-18_15.26.50.jpg, 2017-06-22_18.03.24.jpg, 20170623_110856.jpg, 2017-06-26_19.55.47.jpg" />}}
+In the summer of 2017 I spent several weeks in Puerto Morelos, Mexico, working on a marine biology research project based at the UNAM lab there. The work was coral and reef biology, and most days were split between dives and the data collection that came with them. The photos on this page come from those weeks.
+
+Between dives I found a taco stand near the beach, and its al pastor stuck with me for years afterward. That one stand is the reason I eventually built a vertical rotisserie at home; the whole build is written up in [Building a Vertical Rotisserie](/projects/vertical_rotisserie/).
+
+{{< gallery path="img/gallery/travel/puerto_morelos_2017" images="2017-06-02_19.14.38.jpg, 2017-06-02_19.15.47.jpg, 2017-06-02_19.25.11.jpg, 2017-06-02_19.28.22.jpg, 2017-06-02_19.59.57.jpg, 2017-06-03_13.24.37.jpg, 2017-06-14_15.11.27.jpg, 2017-06-26_19.55.47.jpg" />}}

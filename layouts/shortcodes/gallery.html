@@ -4,6 +4,13 @@
 {{- $thumbnailSize := .Get "thumbnailSize" | default "250" -}}
 {{- $images := .Get "images" | default "" -}}
 {{- $galleryTitle := .Get "title" | default "Photo gallery" -}}
+{{- /* Optional per-item alt text: comma-separated, positionally matching `images`.
+       An entry may be left empty (or omitted from the end of the list) to fall back
+       to the filename-derived text for that item. */ -}}
+{{- $alts := slice -}}
+{{- with .Get "alt" -}}
+  {{- $alts = split . "," -}}
+{{- end -}}
 
 {{- /* Build the base URL from S3CDN and path */ -}}
 {{- $itemsBaseURL := $baseURL -}}
@@ -25,16 +32,26 @@
     {{- $thumb := printf "%s.thumb.jpg" (strings.TrimSuffix $ext $src) -}}
     {{- $fullURL := printf "%s/%s" $itemsBaseURL $img -}}
     {{- $thumbURL := printf "%s/%s" $itemsBaseURL $thumb -}}
-    {{- /* Generate accessible alt text */ -}}
+    {{- /* Generate accessible alt text. An author-supplied `alt` entry for this position
+         is used verbatim; otherwise the media filename is the fallback. */ -}}
     {{- $altBase := path.Base $src | strings.TrimSuffix $ext -}}
     {{- $altText := replace (replace $altBase "_" " ") "-" " " -}}
+    {{- $imageAlt := printf "Gallery image: %s" $altText -}}
+    {{- $videoAlt := printf "Video thumbnail: %s" $altText -}}
+    {{- if lt $index (len $alts) -}}
+      {{- with strings.TrimSpace (index $alts $index) -}}
+        {{- $altText = . -}}
+        {{- $imageAlt = . -}}
+        {{- $videoAlt = . -}}
+      {{- end -}}
+    {{- end -}}
     {{- if $isVideo -}}
     <a href="{{ $fullURL }}"
        class="glightbox video-item"
        data-gallery="{{ $id }}"
        data-type="video"
        aria-label="Play video: {{ $altText }}">
-      <img src="{{ $thumbURL }}" alt="Video thumbnail: {{ $altText }}" loading="lazy">
+      <img src="{{ $thumbURL }}" alt="{{ $videoAlt }}" loading="lazy">
     </a>
     {{- else -}}
     {{- /* Check if this is a GIF - use original as thumbnail since GIFs are animated */ -}}
@@ -48,7 +65,7 @@
        data-gallery="{{ $id }}"
        data-type="image"
        aria-label="View image: {{ $altText }}">
-      <img src="{{ $displayThumb }}" alt="Gallery image: {{ $altText }}" loading="lazy">
+      <img src="{{ $displayThumb }}" alt="{{ $imageAlt }}" loading="lazy">
     </a>
     {{- end -}}
   {{- end -}}

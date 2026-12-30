@@ -9,10 +9,9 @@ In May 2023, I headed out to West Virginia for a few days of exploring. West Vir
 
 ## Into the Mountains
 
-<div style="text-align:center">
-    <img src="{{<s3cdn>}}/photography/2023_west_virginia/20230516_155446.jpg" style="max-width: 600px;" loading="lazy">
-    <p><em>The winding roads through the West Virginia mountains.</em></p>
-</div>
+![The winding roads through the West Virginia mountains.]({{< s3cdn "photography/2023_west_virginia/20230516_155446.jpg" >}})
+
+*The winding roads through the West Virginia mountains.*
 
 The thing about West Virginia is that getting there is half the adventure. The roads twist through hollows and over ridges, and you're constantly rounding a bend to find another stunning view. It's not a place you rush through.
 

@@ -8,34 +8,16 @@ aliases: []
 content_type: project
 ---
 
-## Content
+I learned stained glass on a hexagon, which is a harder place to start than a rectangle. The window was built from scratch, wood frame and glass, and the frame is where the project almost stopped.
 
-This was my first foray into stained glass, combining woodworking and glasswork into a single challenging project. The goal was to create a decorative hexagonal window using the copper foil (Tiffany) technique.
+The frame comes first: six sides cut to close into a hexagon. Getting the 60-degree angles precise was the hard part. A side that is a little off looks fine on its own, then the last corner does not meet because the errors on the other sides have added up. I cut the sides several times before I got a frame that closed properly.
 
-### Materials
+For the glass I used copper foil, the Tiffany technique. The pattern was a flower, six petals around a small center, cut from green, purple, blue and clear glass. I drew it on paper and lettered the pieces, then worked one piece at a time. Score the glass with a glass cutter, break it along the score line with running pliers, grind the edge on the grinder until the piece fits inside its outline on the pattern. Grinding was how I got each piece to sit snugly against its neighbors.
 
-- Stained glass sheets in various colors
-- Copper foil tape
-- Lead-free solder
-- Flux
-- Glass cutter and running pliers
-- Wood for hexagonal frame
-- Glass grinder
+Once a piece fit, I wrapped its edges in copper foil tape. The pieces go back onto the pattern, then get soldered with flux and lead-free solder. Smooth, even seams need a steady hand and a consistent temperature.
 
-### Build Process
+The finished window has the flower inside the wooden hexagon. It is not perfect. It was the first time I cut glass and the first time I built a frame to hold it, and the mistakes are mostly in the frame.
 
-The project started with cutting a hexagonal wooden frame. Getting the 60-degree angles precise was one of the most difficult parts - small errors compounded quickly when assembling six sides. Several attempts were made before achieving a frame that closed properly.
+The lesson is arithmetic. With a hexagon, any angle error is multiplied by six by the time you try to close the shape. If I made another one I would use more precise measuring tools or cut a jig so all six sides came out the same.
 
-For the glass design, I used a printed pattern to guide the cuts. Each piece was scored with a glass cutter and then carefully broken along the score line. The pieces were then ground to fit snugly together before being wrapped in copper foil.
-
-Once all pieces were foiled, they were soldered together using flux and lead-free solder. The soldering process requires a steady hand and consistent temperature to create smooth, even seams.
-
-### Results
-
-The finished window features a geometric pattern that catches light beautifully. While not perfect, it was a great learning experience in both frame construction and the copper foil technique. The challenging hexagonal geometry taught important lessons about precision that carried forward to later stained glass projects.
-
-### Lessons Learned
-
-The biggest takeaway was the importance of accuracy in the frame construction. With a hexagon, any angle error multiplies by six when you try to close the shape. Future projects would benefit from more precise measuring tools or a jig to ensure consistent angles.
-
-{{< gallery path="projects/stained_glass_hexagon_window" maxRows="1" images="2019-02-02_04.19.21.mp4, 20190124_163152.jpg, 2019-01-30_21.35.54.jpg, 20190331_180138.jpg, 2019-01-25_23.12.02.mp4, 20190331_180530.jpg, 20190130_175657.jpg, 20190331_180553.jpg, 2019-01-27_15.31.20.jpg" />}}
+{{< gallery path="projects/stained_glass_hexagon_window" maxRows="1" images="2019-02-02_04.19.21.mp4, 20190124_163152.jpg, 20190331_180138.jpg, 20190130_175657.jpg" />}}

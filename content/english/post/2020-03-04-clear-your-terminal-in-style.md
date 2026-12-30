@@ -3,6 +3,7 @@ layout: post
 title: Clear Your Terminal in Style
 headerimg: "/img/post-bg-09.png"
 date: "2020-03-04"
+aliases: ["/post/2020-03-04-2020-03-04-clear-your-terminal-in-style/"]
 ---
 
 
@@ -49,9 +50,7 @@ alias clear='[ $[$RANDOM % 10] = 0 ] && timeout 6 cbeams -o; clear || clear'
 
 This way, there is a 10% chance of the cbeams command running. When it runs, it will look like this:
 
-<p align="center">
-    <img src="https://user-images.githubusercontent.com/7833164/75482303-8a521380-5972-11ea-9415-b87bd7eef5ba.gif" loading="lazy">
-</p>
+![cbeams overwriting the terminal with its color animation](https://user-images.githubusercontent.com/7833164/75482303-8a521380-5972-11ea-9415-b87bd7eef5ba.gif)
 
 ## SL
 
@@ -65,9 +64,7 @@ sudo apt install sl
 alias clear='[ $[$RANDOM % 10] = 0 ] && sl; clear || clear'
 ```
 
-<p align="center">
-    <img src="https://user-images.githubusercontent.com/7833164/75565460-f9377700-5a1b-11ea-9b16-9f8974413a84.gif" loading="lazy">
-</p>
+![sl running a steam locomotive across the terminal](https://user-images.githubusercontent.com/7833164/75565460-f9377700-5a1b-11ea-9b16-9f8974413a84.gif)
 
 
 
@@ -83,9 +80,7 @@ sudo apt install cmatrix
 alias clear='[ $[$RANDOM % 10] = 0 ] && timeout 3 cmatrix; clear || clear'
 ```
 
-<p align="center">
-    <img src="https://user-images.githubusercontent.com/7833164/75938216-2d17ff80-5e55-11ea-9df9-be5f097f0523.gif" loading="lazy">
-</p>
+![cmatrix filling the terminal with digital rain](https://user-images.githubusercontent.com/7833164/75938216-2d17ff80-5e55-11ea-9df9-be5f097f0523.gif)
 
 ## Extra: VT100 Files
 

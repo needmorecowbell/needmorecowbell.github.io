@@ -217,6 +217,12 @@
     });
   </script>
   {{- end }}
+  <!-- nanogallery2 - conditionally loaded only on pages that use the gallery markup -->
+  {{- if strings.Contains .RawContent "nanogallery2" }}
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/nanogallery2/3.0.5/css/nanogallery2.min.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/nanogallery2/3.0.5/jquery.nanogallery2.min.js"></script>
+  {{- end }}
   <!-- Mermaid - conditionally loaded only on pages with diagrams -->
   {{- if .HasShortcode "mermaid" }}
   <script src="https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/mermaid.min.js"></script>

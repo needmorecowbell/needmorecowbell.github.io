@@ -7,10 +7,7 @@ date: "2017-01-23"
 headerimg: "/img/post-bg-07.jpg"
 ---
 
-<div style="text-align: center">
-  <b>Being geeky in Petco ended up getting me my dream job</b>
-</div>
-<br>
+**Being geeky in Petco ended up getting me my dream job**
 
 Job Description
 ==================
@@ -23,16 +20,6 @@ I had first heard of the job through a woman in passing, who had overheard me ta
 
 
 ---------------------------------------
-
-<div style="text-align: center">
-  <iframe src="//giphy.com/embed/AW2FY8fUL1QHu?hideSocial=true" width="480" height="246" frameBorder="0" class="giphy-embed" allowFullScreen></iframe>
-
-  <p>It's easy to see the allure to reef keeping with species such as this</p>
-
-</div>
-
-
--------------------------------------
 
 
 Prior Experiences
@@ -52,7 +39,6 @@ To give you a picture of how important the health of coral is to some hobbyists,
 ---------------------------------------------
 
 
-<div style="text-align: center">
-  <iframe src="//giphy.com/embed/mLmURHYltc7Dy?hideSocial=true" width="480" height="270" frameborder="0" class="giphy-embed" allowfullscreen=""></iframe>
-  <p>Yes, these are real</p>
-</div>
+<iframe src="//giphy.com/embed/mLmURHYltc7Dy?hideSocial=true" width="480" height="270" frameborder="0" class="giphy-embed" allowfullscreen=""></iframe>
+
+Yes, these are real

@@ -37,7 +37,7 @@
           <ul class="listing">
             <div class="listing-item">
               <div class="listing-post">
-                <a href="{{ .RelPermalink }}" title="{{ .Title }}">{{ .Title }} 
+                <a href="{{ .RelPermalink }}" title="{{ .Title }}">{{ with .Params.titlehtml }}{{ . | safeHTML }}{{ else }}{{ .Title }}{{ end }} 
                   {{/*  {{ with .Page.Params.Categories}}
                     <span class="category-badge"> {{ partial "taxonomy/categories.html" . }}</span>
                   {{end}}

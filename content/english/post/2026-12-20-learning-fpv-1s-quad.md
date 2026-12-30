@@ -7,11 +7,9 @@ description: "My first month flying a little Flywoo quad, including two evenings
 
 My first flight consisted of getting the drone off the ground in the backyard, hovering for a bit and landing it in one piece. Considering the amount of time I'd spent trying to get a picture in the goggles, I was pretty happy with that.
 
-I'd wanted to try flying FPV (first person view) for a while. There's a little camera on the nose of the drone and you wear a set of goggles that let you see out of it. This is probably the easiest way to explain why I wanted to do it. The first clip is from the park and the rest are from an afternoon downtown that ran into the evening.
+I'd wanted to try flying FPV (first person view) for a while. There's a little camera on the nose of the drone and you wear a set of goggles that let you see out of it. This is probably the easiest way to explain why I wanted to do it. The footage from the first month is collected in [From the Air](/photography/2026_drone/).
 
-{{< gallery path="drone" id="fpv-flights" title="Flights in the park and downtown" images="park_path.mp4, city_skyline.mp4, city_riverfront.mp4, city_lights.mp4" />}}
-
-The goggles record silent video. In flight I can also see things like the battery voltage over the picture. That display gets saved in a separate file alongside each recording, which is why you don't see it in the clips.
+The goggles record silent video. In flight I can also see things like the battery voltage over the picture. That display gets saved in a separate file alongside each recording, which is why the overlay is not burned into the video.
 
 I've been working on a little program to copy flights off the goggles' SD card. It checks that each copy matches the original and pulls a date out of the video when the date on the card is way off. The flights show up in the photo library on my phone, where I go through and delete quite a few of them.
 
