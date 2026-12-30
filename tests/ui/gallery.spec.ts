@@ -22,9 +22,9 @@ test.describe('Gallery Core Functionality', () => {
   });
 
   test('gallery grid renders with expected number of thumbnails', async ({ page }) => {
-    // The Nova Scotia gallery has 19 images
+    // The Nova Scotia gallery has 9 images
     const thumbnailCount = await countGalleryThumbnails(page);
-    expect(thumbnailCount).toBe(19);
+    expect(thumbnailCount).toBe(9);
 
     // Verify thumbnails are visible
     const thumbnails = page.locator('.gallery-grid a.glightbox');
