@@ -8,35 +8,20 @@ aliases: []
 content_type: project
 ---
 
-## Content
+The ring is already in the coin. It lives in the strip around the edge, and everything inside that strip has to come out.
 
-This project involves converting US quarters into wearable rings through a process of repeated hammering and shaping. The technique preserves the lettering from the coin's edge (including "E PLURIBUS UNUM" and the year) on the outside of the finished ring.
+I start by drilling a small hole in the center of the quarter. Then I step up through progressively larger drill bits until the middle comes loose and I'm left holding a rough washer. What I keep is the part with the lettering on it. "E PLURIBUS UNUM," the reeding and the year are all stamped on the edge of a quarter, and the edge is what ends up facing out, so the coin stays readable on the finished ring.
 
-### Materials
+The tooling is short. A ball-peen hammer, or a spoon. A ring mandrel or a dowel rod. A drill and bits. Files and sandpaper in a few grits. Polishing compound if I feel like it.
 
-- US quarters (pre-1965 for silver content, or newer clad quarters)
-- Ball-peen hammer or spoon
-- Ring mandrel or dowel rod
-- Drill with various bits for center hole
-- Files and sandpaper (various grits)
-- Polishing compound (optional)
+The washer goes over the mandrel and I tap at it, turning the ring as I go. The metal folds outward and down, a little at a time, until a flat disc becomes a band. The whole trick is thousands of small taps instead of hard blows. Hard blows crack the metal.
 
-### Build Process
+All of that tapping work-hardens the ring, which is good up to a point and then stops being good, because stiff metal cracks instead of moving. Heating it and letting it cool, annealing it, buys back some of the softness. It isn't always necessary. The copper-nickel clad quarters are soft enough to work as they come.
 
-The process starts by drilling a small hole in the center of the quarter. This hole is gradually enlarged using progressively larger drill bits until the center is completely removed, leaving just the outer ring of the coin.
+Clad quarters have one more thing going for them. They are a copper core with a nickel-copper skin, so as the ring forms, the copper shows on the inside and along the edges while the outside stays silver. Two tones out of one coin. Pre-1965 quarters are 90 percent silver and don't do that. They make nicer rings, and they cost more to learn on.
 
-The coin is then placed on a mandrel and repeatedly tapped with a hammer while rotating. This slowly folds the metal outward and down, transforming the flat coin edge into a ring shape. The key is patience - thousands of small taps rather than hard blows prevents the metal from cracking.
+I made several, in different sizes. One went out as a gift and turned out well.
 
-As the ring takes shape, the metal work-hardens from the hammering. Occasionally annealing (heating and cooling) can help if the metal becomes too stiff, though this isn't always necessary with the softer copper-nickel clad quarters.
+The lesson is patience. Rushing the hammering gets cracks and walls of uneven thickness, and a crack stays a crack. Lighter taps, more of them, is the cleaner result, and the coin that gets ruined on the way is a quarter.
 
-### Results
-
-The finished rings retain the reeded edge texture and lettering from the original quarter. The year of the coin becomes a prominent feature on the outside of the ring. The copper core of modern clad quarters becomes visible on the inside and edges, creating an interesting two-tone appearance.
-
-Made several rings in different sizes, including one as a gift that turned out well.
-
-### Lessons Learned
-
-The biggest lesson was the importance of patience during the hammering phase. Rushing leads to cracks and uneven walls. Using lighter taps and more of them produces a much cleaner result. Pre-1965 quarters (90% silver) make nicer rings but are more expensive to practice on.
-
-{{< gallery path="projects/quarter_rings" maxRows="1" images="20190225_171654.jpg, 2019-02-25_19.28.21.mp4, 20190405_171350.jpg, 20190405_171418.jpg, 20190421_191927.jpg, 20190421_191930.jpg, 20190421_191936.jpg, 20190421_215108.jpg, Snapchat-2072224828.jpg" />}}
+{{< gallery path="projects/quarter_rings" maxRows="1" images="20190225_171654.jpg, 2019-02-25_19.28.21.mp4, 20190405_171350.jpg, Snapchat-2072224828.jpg" />}}

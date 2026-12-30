@@ -1,10 +1,15 @@
 {{/* Project override of themes/anatole/layouts/_default/rss.xml for Hugo >= 0.158.
-Removes the deprecated .Site.Author lookups, which were never emitted (no author email is configured). */}}
+Removes the deprecated .Site.Author lookups, which were never emitted (no author email is configured).
+The home feed is restricted to site.Params.mainSections so date-less root pages
+(gallery.md) stop leaking into it as Mon, 01 Jan 0001 entries. */}}
 {{- $pctx := . -}}
 {{- if .IsHome -}}{{ $pctx = .Site }}{{- end -}}
 {{- $pages := slice -}}
 {{- if or $.IsHome $.IsSection -}}
 {{- $pages = $pctx.RegularPages -}}
+{{- if $.IsHome -}}
+{{- $pages = where $pages "Section" "in" site.Params.mainSections -}}
+{{- end -}}
 {{- else -}}
 {{- $pages = $pctx.Pages -}}
 {{- end -}}

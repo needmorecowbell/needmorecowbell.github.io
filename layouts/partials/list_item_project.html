@@ -10,7 +10,7 @@ class="post {{ with .Site.Params.doNotLoadAnimations }}
 {{ if .Params.thumbnail }}
   <div class="post-thumbnail">
     <a href="{{ .RelPermalink }}">
-      <img src="{{ .Params.thumbnail | relURL }}" alt="Thumbnail image" loading="lazy" />
+      <img src="{{ .Params.thumbnail | relURL }}" alt="{{ .Title }}" loading="lazy" />
     </a>
   </div>
 

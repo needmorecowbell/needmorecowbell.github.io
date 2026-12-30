@@ -273,10 +273,16 @@ Creates a nanogallery2 photo gallery.
 | `thumbnailWidth` | `"250"` | Thumbnail width in pixels |
 | `thumbnailHeight` | `"250"` | Thumbnail height in pixels |
 | `images` | `""` | Comma-separated list of image filenames |
+| `alt` | `""` | Comma-separated alt text, positionally matching `images`; empty or missing entries fall back to the filename-derived text |
 
 **Usage with `images` parameter (recommended):**
 ```markdown
 {{</* gallery path="projects/2014_uke" maxRows="1" images="photo1.jpg, photo2.jpg, photo3.jpg" /*/>}}
+```
+
+**Usage with per-image alt text:**
+```markdown
+{{</* gallery path="projects/2014_uke" images="photo1.jpg, photo2.jpg" alt="A ukulele body clamped to the workbench, An unfinished ukulele neck" /*/>}}
 ```
 
 **Usage with inner content (for captions):**

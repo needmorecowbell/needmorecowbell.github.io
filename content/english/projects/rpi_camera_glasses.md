@@ -1,11 +1,13 @@
 ---
-title: "Rasperry Pi Camera Glasses"
+title: "Raspberry Pi Camera Glasses"
 tags: ["tech","linux","raspberry pi"]
 date: 2015-01-15
 draft: false
 ---
 
- A project that stemmed from a Latin class project. Meant to allow me to drive and take pictures by just pressing a button... Dash cams existed, I don't know what I was thinking. Maybe was trying to extend it into something with a holographic display (think smart hud while snowboarding/skiing) but I don't fully remember.
+This started because of Google Glass. I had read the news about it and wanted to learn what was actually possible with wearable technology, so I built a worse version of it myself. It also got me extra credit in a high school Latin class, and I cannot remember how I linked the two together.
+
+The idea was to press a button and take a picture while driving. Dash cams existed, I don't know what I was thinking. Maybe I was trying to extend it into something with a holographic display (think smart HUD while snowboarding or skiing) but I don't fully remember. It was my first time using the motion library on a Pi.
 
   <div ID="gallery" data-nanogallery2='{
       "itemsBaseURL": "{{<s3cdn>}}/projects/rpi_glasses/",
@@ -19,7 +21,7 @@ draft: false
       },
       "thumbnailHoverEffect2": "labelAppear75|descriptionSlideUp",
       "galleryDisplayMode": "pagination",
-      "galleryMaxRows": 1,
+      "galleryMaxRows": 3,
       "thumbnailAlignment": "center",
       "thumbnailOpenImage": true,
       "viewerTools":     {
@@ -27,5 +29,5 @@ draft: false
         "topRight":   "playPauseButton, rotateLeft, rotateRight, fullscreenButton, closeButton"
        }   
     }'>
-    <a href="rpi_glasses.jpg" data-ngthumb="rpi_glasses.jpg" data-ngdesc=""></a>
+    <a href="15-01-29_08-02-50_0745.jpg" data-ngthumb="15-01-29_08-02-50_0745.thumb.jpg" data-ngdesc=""></a>
   </div>

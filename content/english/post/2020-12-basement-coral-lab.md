@@ -9,25 +9,23 @@ description: "Building a coral frag tank in the basement to study how light refr
 headerimg: "projects/basement_coral_lab/20-12-27_12-43-14_0969.jpg"
 ---
 
-In late 2020, I set up a small coral frag tank in the basement of the Hickman House. The goal wasn't just to keep coral alive - it was to study how light behaves as it passes through water and interacts with coral structures. I wanted to eventually model this digitally, capturing the way coral refracts and diffuses light in ways that are hard to replicate computationally.
+In late 2020, I set up a small coral frag tank in the basement. The goal wasn't just to keep coral alive - it was to study how light behaves as it passes through water and interacts with coral structures. I wanted to eventually model this digitally, capturing the way coral refracts and diffuses light in ways that are hard to replicate computationally.
 
 ## The Setup
 
 The lab was decidedly low-budget and experimental. I used clear plastic storage containers as tanks - not the prettiest solution, but functional and easy to modify. They sat on a metal shelf rack against the cinder block basement wall, giving the whole setup a distinctly DIY science-experiment vibe.
 
-<div style="text-align:center">
-    <img src="{{<s3cdn>}}/projects/basement_coral_lab/20-12-27_12-43-07_0968.jpg" style="max-width: 600px;" loading="lazy">
-    <p><em>The main frag tank - a clear storage container with bulkhead fittings for water flow. Simple but effective.</em></p>
-</div>
+![The main frag tank - a clear storage container with bulkhead fittings for water flow. Simple but effective.]({{< s3cdn "projects/basement_coral_lab/20-12-27_12-43-07_0968.jpg" >}})
+
+*The main frag tank - a clear storage container with bulkhead fittings for water flow. Simple but effective.*
 
 The lighting was critical since that was the whole point of the project. I used a bright lamp to simulate intense reef lighting, which created some pretty dramatic effects when shining through the water. The way light scattered and bounced around inside the tank was mesmerizing - and exactly what I wanted to study.
 
 ## The Science Side
 
-<div style="text-align:center">
-    <img src="{{<s3cdn>}}/projects/basement_coral_lab/20-12-27_12-43-14_0969.jpg" style="max-width: 600px;" loading="lazy">
-    <p><em>The full setup - frag tank illuminated with a laptop running monitoring software nearby.</em></p>
-</div>
+![The full setup - frag tank illuminated with a laptop running monitoring software nearby.]({{< s3cdn "projects/basement_coral_lab/20-12-27_12-43-14_0969.jpg" >}})
+
+*The full setup - frag tank illuminated with a laptop running monitoring software nearby.*
 
 I had a laptop set up next to the tank running monitoring and analysis software. The idea was to capture data about light intensity, water parameters, and eventually photograph the light patterns to use as reference material for digital modeling. Coral creates these incredible caustic patterns as light passes through the polyps and skeleton structure - patterns that are notoriously difficult to render accurately in computer graphics.
 
@@ -35,10 +33,9 @@ I had a laptop set up next to the tank running monitoring and analysis software.
 
 Coral is fascinating from both a biological and optical perspective. The calcium carbonate skeletons have complex branching structures that scatter light in unpredictable ways. The living polyps add another layer of complexity with their translucent tissues. And the symbiotic algae (zooxanthellae) that live inside the coral tissue fluoresce under certain wavelengths, creating even more interesting optical effects.
 
-<div style="text-align:center">
-    <img src="{{<s3cdn>}}/projects/basement_coral_lab/20-12-27_12-43-18_0970.jpg" style="max-width: 600px;" loading="lazy">
-    <p><em>Another angle showing the dual-tank setup and the laptop monitoring station.</em></p>
-</div>
+![Another angle showing the dual-tank setup and the laptop monitoring station.]({{< s3cdn "projects/basement_coral_lab/20-12-27_12-43-18_0970.jpg" >}})
+
+*Another angle showing the dual-tank setup and the laptop monitoring station.*
 
 I was particularly interested in how different coral morphologies - branching vs. plating vs. encrusting - created different light refraction patterns. A branching Acropora scatters light completely differently than a brain coral, and capturing those differences mathematically was the ultimate goal.
 

@@ -2,23 +2,27 @@
 title: Truck Exhaust Swap
 date: 2020-12-03
 draft: false
-description: Upgrading the exhaust system on my F-150 for better sound and performance.
+description: A neighbor talked me into swapping the exhaust for fuel economy and sound. He was wrong on both counts, and I still feel bad about the cold starts.
 tags: [project, DIY, truck, automotive]
 content_type: project
 ---
 
 ## Overview
 
-A straightforward exhaust system upgrade for my 2014 Ford F-150. The factory exhaust was functional but uninspiring, so I decided to swap it out for an aftermarket system that would give the truck a deeper, more aggressive tone while maintaining streetability.
+My neighbor talked me into this one. A new exhaust was going to improve fuel efficiency, he said, and it was going to sound great. It did neither, but by the time I worked that out the parts were already ordered.
 
-## The Swap
+## The swap
 
-The new exhaust arrived well-packaged, though unpacking in the living room proved challenging when a certain furry assistant decided the packing materials were more interesting than the parts themselves.
+The new system arrived in the living room, which is where things get unboxed.
 
 {{< video path="projects/truck_exhaust_swap/exhaust_unboxing.mp4" poster="projects/truck_exhaust_swap/exhaust_unboxing.thumb.jpg" >}}
 
-The installation was done with some help from friends with access to a lift, making the job significantly easier than trying to do it on jack stands. Having proper clearance underneath the truck made removing the old system and fitting the new components much more manageable.
+The old system came off and the new one went on. That is the whole job. The part that took longer was living with it.
 
-## Results
+## What it was like
 
-The new exhaust provided exactly what I was looking for: a noticeable improvement in sound at idle and under acceleration, without being obnoxious on long highway drives. The deeper rumble suits the truck well and makes it feel more substantial on the road.
+I did not love it. Around town it was loud in a way that stopped being interesting quickly, and it never delivered the fuel economy I was promised.
+
+The one place I did like it was the highway. The truck was loud enough that other drivers noticed it and gave me room, which is a real safety benefit and not remotely the one I was sold.
+
+The part I still feel bad about is winter. A cold start is the loudest thing a truck does, and in a neighborhood it is the loudest thing anyone hears all day. Doing that on winter mornings and winter nights, knowing the neighbors could hear it, is what stayed with me. Nobody told me that part.

@@ -10,13 +10,13 @@ class="post {{ with .Site.Params.doNotLoadAnimations }}
 {{ if .Params.thumbnail }}
   <div class="post-thumbnail">
     <a href="{{ .RelPermalink }}">
-      <img src="{{ .Params.thumbnail | relURL }}" alt="Thumbnail image" loading="lazy" />
+      <img src="{{ .Params.thumbnail | relURL }}" alt="{{ .Title }}" loading="lazy" />
     </a>
   </div>
 
 {{ end }}
   <div class="post-title">
-    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    <h3><a href="{{ .RelPermalink }}">{{ with .Params.titlehtml }}{{ . | safeHTML }}{{ else }}{{ .Title }}{{ end }}</a></h3>
   </div>
   <div class="post-content">
     <div class="p_part">

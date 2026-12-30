@@ -7,7 +7,7 @@ date: "2017-08-01"
 
 ## What is an Alias?
 
-An alias is a global variable set by Linux that can be freely called in terminals and scripts once defined. For example, if a user enters:
+An alias is a shell builtin, not a system-wide variable. It is a name the shell expands into a longer command, and it exists only inside the shell session where you defined it. That means aliases work in your interactive terminals, but not in non-interactive scripts, which do not expand them by default. For example, if a user enters:
 
 ```bash
 alias weather='curl wttr.in/cancun'

@@ -23,10 +23,9 @@ Quite Frankly, I had no idea what I was doing. I made every mistake possible, fr
 
 ---------------------------------------------------
 
-<div style="text-align:center">
-    <img src="{{<s3cdn>}}/projects/qr_guitar/IMG_0128.JPG" style="max-width: 600px;" loading="lazy">
-    <p><em>The finished QR Guitar with quotes and QR code on the pickguard.</em></p>
-</div>
+![The finished QR Guitar with quotes and QR code on the pickguard.]({{< s3cdn "projects/qr_guitar/IMG_0128.JPG" >}})
+
+*The finished QR Guitar with quotes and QR code on the pickguard.*
 
 --------------------------------------------------
 

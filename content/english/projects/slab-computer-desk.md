@@ -8,21 +8,12 @@ aliases: []
 content_type: project
 ---
 
-## Content
+The slab arrived with chalk still on it. Forty inches down one end, twenty-four across the other, nineteen and fourteen along the rest, and SOLD with ADAM M. written in the middle. The sticker in the photos says Little Mule Slabs. Mahogany, live edge down both long sides, and a knot in the middle of the field where the grain wraps around a patch of pale wood.
 
-This project involved transforming a beautiful mahogany wood slab into a functional computer desk. The natural live edges of the slab add character and warmth to the workspace.
+Most of the work was sanding. The top has to end up flat, and the live edge has to come through that flat without being cut into a straight line, so it is a slow pass over the whole surface with the sander moving and the edge left on its own. A live edge that gets flattened is gone.
 
-### Materials
+Then finish, several coats, until the wood stopped drinking it.
 
-- Live-edge mahogany wood slab
-- Steel hairpin legs (28")
-- Wood finish/sealant
-- Mounting hardware
+Four 28 inch hairpin legs, mounted at the corners of the underside. That is sitting height, and a desk needs nothing else. It is where the laptop and the monitor live.
 
-### Build Process
-
-The slab required sanding to smooth the surface while preserving the natural character of the wood grain and live edges. After achieving a smooth working surface, several coats of finish were applied to protect the wood and bring out its rich color.
-
-The steel hairpin legs provide a modern industrial contrast to the organic wood slab, and the 28" height works well for a standard desk setup.
-
-{{< gallery path="projects/slab_computer_desk" maxRows="1" images="20-07-20_10-51-11_0665.jpg, 20-07-20_10-51-03_0663.jpg, 20-07-18_17-59-51_0652.jpg, 20-07-17_21-31-16_0641.jpg, 20-07-18_18-00-07_0655.jpg, 20-07-18_17-59-26_0650.jpg, 20-07-18_17-59-56_0653.jpg, 20-07-20_10-55-41_0685.jpg" />}}
+{{< gallery path="projects/slab_computer_desk" maxRows="1" images="20-07-17_21-31-16_0641.jpg, 20-07-18_17-59-26_0650.jpg, 20-07-18_18-00-07_0655.jpg, 20-07-20_10-55-41_0685.jpg" />}}

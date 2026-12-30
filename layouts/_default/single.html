@@ -17,7 +17,7 @@
 
       {{ end }}
       <div class="post-title">
-        <h1>{{ .Title }}</h1>
+        <h1>{{ with .Params.titlehtml }}{{ . | safeHTML }}{{ else }}{{ .Title }}{{ end }}</h1>
         {{ if or (eq .Type "post") (eq .Type .Site.Params.postSectionName) }}
           <div class="info">
             <em class="fas fa-calendar-day"></em>

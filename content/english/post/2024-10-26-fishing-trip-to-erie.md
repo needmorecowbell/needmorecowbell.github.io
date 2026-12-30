@@ -21,4 +21,4 @@ The fishing didn't disappoint. Erie in the fall means lake Steelhead are running
 
 By late afternoon, we called it a day with a respectable haul. The drive back featured some of the best fall colors I've seen - the trees along the lake were putting on their final show before winter.
 
-{{< gallery path="img/posts/fishing_trip_to_erie" maxRows="1" images="20241026_075112.jpg, 20241026_075129.jpg, 20241026_075150.jpg, 20241026_075232.jpg, 20241026_122021.jpg, 20241026_122030.jpg, 20241026_122031.jpg, 20241026_122044.jpg" />}}
+The frames from the weekend are in [Lake Erie 2024](/photography/2024_erie/).

@@ -32,6 +32,10 @@ playwright-report/
 test-results/
 playwright/.cache/
 
+# Agent working files: Auto Run playbooks and their research artifacts.
+# Local only; never published with the site.
+.maestro/
+
 # Playwright visual regression - exclude comparison outputs but KEEP baseline screenshots
 # Baseline screenshots are stored in tests/ui/*.spec.ts-snapshots/ and MUST be committed
 # DO NOT add tests/ui/*.spec.ts-snapshots/ to gitignore - these are the baselines!

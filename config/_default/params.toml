@@ -4,7 +4,7 @@
 
 title = "Adam Musciano"
 author = "Adam Musciano"
-copyright = "2017-{{ YEAR }}"
+copyright = "2013-{{ YEAR }}"
 description = "Projects, crafts, code, and everything in between"
 
 # =============================================================================
@@ -100,3 +100,8 @@ url = "https://linkedin.com/in/amusciano"
 icon = "fas fa-envelope"
 title = "e-mail"
 url = "mailto:amusciano@gmail.com"
+
+[[socialIcons]]
+icon = "fas fa-rss"
+title = "RSS"
+url = "/index.xml"
