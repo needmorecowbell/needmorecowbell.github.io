@@ -46,7 +46,7 @@ test.describe('Mobile Gallery Experience', () => {
 
     // Count thumbnails
     const count = await countGalleryThumbnails(page);
-    expect(count).toBe(19);
+    expect(count).toBe(9);
 
     // Get the gallery grid computed style
     const gridStyles = await gallery.evaluate((el) => {

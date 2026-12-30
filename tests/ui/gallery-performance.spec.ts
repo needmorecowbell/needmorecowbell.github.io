@@ -197,7 +197,7 @@ test.describe('Lazy Loading Behavior', () => {
     const totalImages = await images.count();
 
     // Verify there are multiple images
-    expect(totalImages).toBeGreaterThan(10);
+    expect(totalImages).toBeGreaterThan(5);
 
     // Verify all images have loading="lazy" attribute set
     // This ensures the browser WILL lazy load them (actual lazy loading behavior

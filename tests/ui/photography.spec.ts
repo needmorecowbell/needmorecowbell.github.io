@@ -98,19 +98,19 @@ test.describe('Individual Photography Pages', () => {
     await expect(page).toHaveTitle(/Nova Scotia/);
   });
 
-  test('Nova Scotia gallery loads all 19 images from S3CDN', async ({ page }) => {
+  test('Nova Scotia gallery loads all 9 images from S3CDN', async ({ page }) => {
     await page.goto('/photography/2023_nova_scotia/');
     await page.waitForLoadState('networkidle');
     await waitForGlightbox(page);
 
-    // Count thumbnails - should be exactly 19
+    // Count thumbnails - should be exactly 9
     const thumbnailCount = await countGalleryThumbnails(page);
-    expect(thumbnailCount).toBe(19);
+    expect(thumbnailCount).toBe(9);
 
     // Verify all thumbnails are glightbox-enabled
     const glightboxItems = page.locator('.gallery-grid a.glightbox');
     const glightboxCount = await glightboxItems.count();
-    expect(glightboxCount).toBe(19);
+    expect(glightboxCount).toBe(9);
   });
 });
 

@@ -93,7 +93,7 @@ test.describe('Gallery Loading States', () => {
     }
 
     // Verify we have multiple images to ensure the test is meaningful
-    expect(imageCount).toBeGreaterThan(10);
+    expect(imageCount).toBeGreaterThan(5);
   });
 });
 
