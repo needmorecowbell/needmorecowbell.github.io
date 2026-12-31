@@ -203,8 +203,7 @@ test.describe('Gallery Core Functionality', () => {
       await closeLightbox(page);
     }
 
-    // Verify overlay is no longer visible
-    await expect(page.locator('.goverlay')).not.toBeVisible();
+    await expect(page.locator('.goverlay, .medium-zoom-overlay, .medium-zoom-image--opened')).toHaveCount(0);
   });
 
   test('lightbox closes on desktop via the close control', async ({ page }, testInfo) => {

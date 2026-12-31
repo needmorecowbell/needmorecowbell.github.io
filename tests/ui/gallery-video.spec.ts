@@ -254,7 +254,6 @@ test.describe('Gallery Video Navigation', () => {
     await page.keyboard.press('Escape');
     await page.waitForTimeout(300);
 
-    // Verify lightbox closed
-    await expect(page.locator('.goverlay')).not.toBeVisible();
+    await expect(page.locator('.goverlay, .medium-zoom-overlay, .medium-zoom-image--opened')).toHaveCount(0);
   });
 });

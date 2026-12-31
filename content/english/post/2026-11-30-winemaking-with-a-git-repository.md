@@ -1,5 +1,6 @@
 ---
 title: "Winemaking, With a Git Repository"
+cover: /covers/grapes.webp
 date: "2026-11-30"
 aliases: ["/post/2026-12-21-winemaking-with-a-git-repository/"]
 tags: ["winemaking", "git", "documentation", "fermentation", "DIY"]

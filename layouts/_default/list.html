@@ -1,54 +1,20 @@
 {{ define "main" }}
-  {{/* Breadcrumbs for nested content navigation */}}
-  {{- partial "breadcrumbs.html" . -}}
-
-  <div
-    class="archive {{ with .Site.Params.doNotLoadAnimations }}
-      .
-
+  <section class="archive wrap">
+    {{ partial "breadcrumbs.html" . }}
+    <h1>{{ .Title }}</h1>
+    {{ if eq .Section "photography" }}{{ partial "favorites.html" . }}{{ end }}
+    {{ .Content }}
+    {{ if eq .Kind "taxonomy" }}
+      <div class="terms">{{ range .Data.Terms.Alphabetical }}<a href="{{ .Page.RelPermalink }}">{{ .Page.Title }} ({{ .Count }})</a>{{ end }}</div>
     {{ else }}
-      animated fadeInDown
-
-    {{ end }}"
-  >
-    <ul class="list-with-title">
-      {{ range .Data.Pages.GroupByDate "2006" }}
-        <div class="listing-title">{{ .Key }}</div>
-        {{ range .Pages }}
-          <ul class="listing">
-            <div class="listing-item">
-              <div class="listing-post">
-                <a href="{{ .RelPermalink }}" title="{{ .Title }}">{{ with .Params.titlehtml }}{{ . | safeHTML }}{{ else }}{{ .Title }}{{ end }} 
-                  {{/*  {{ with .Page.Params.Categories}}
-                    <span class="category-badge"> {{ partial "taxonomy/categories.html" . }}</span>
-                  {{end}}
-
-                  {{ with .Page.Params.Tags}}
-                    <span class="tag-badge">{{ partial "taxonomy/tags.html" . }}</span>
-                  {{end}}  */}}
-                </a> 
-                <div class="post-time">
-                  <span class="date"
-                    >{{ if isset .Site.Params "listdateformat" }}
-                      {{ .Date | time.Format .Site.Params.listDateFormat }}
-
-
-                    {{ else }}
-                      {{ .Date.Format "Jan 2" }}
-
-
-                    {{ end }}</span
-                  >
-                </div>
-              </div>
-            </div>
-          </ul>
-
-        {{ end }}
-
-
+      {{ range .Pages.GroupByDate "2006" }}
+        <section class="year">
+          <h2>{{ .Key }}</h2>
+          <div>{{ range .Pages }}
+            <div class="listing-item listing-post"><a href="{{ .RelPermalink }}"><time>{{ .Date.Format "Jan 02" }}</time>{{ .Title }}</a></div>
+          {{ end }}</div>
+        </section>
       {{ end }}
-    </ul>
-  </div>
-
+    {{ end }}
+  </section>
 {{ end }}

@@ -1,3 +1,3 @@
 ---
-mainSectionTitle: "Projects"
+title: "Projects"
 ---

@@ -1,5 +1,6 @@
 ---
 title: "Learning FPV: Building and Flying a Tiny Whoop"
+cover: /covers/quad.webp
 date: "2026-12-20"
 tags: ["fpv", "drone", "betaflight", "elrs", "walksnail", "electronics", "DIY"]
 description: "My first month flying a little Flywoo quad, including two evenings spent troubleshooting a motor I'd managed to break while fixing it."

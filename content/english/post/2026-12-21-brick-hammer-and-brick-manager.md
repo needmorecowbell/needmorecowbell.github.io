@@ -1,5 +1,6 @@
 ---
 title: "Getting My Computer to Play the TrimUI Brick Hammer"
+cover: /covers/brick-hammer.webp
 date: "2026-12-21"
 tags: ["handheld", "nextui", "cli", "python", "emulation", "homelab"]
 description: "I wrote a tool to back up my handheld's game saves. Now it can look at the screen and press the buttons, too."
