@@ -23,9 +23,11 @@
     <div class="entries">
       {{ range $i, $page := $feed.Pages }}
         {{ $cover := .Params.cover | default .Params.thumbnail }}
+        {{/* Names a cover treatment from custom.css; unset means plain photograph. */}}
+        {{ $filter := .Params.coverFilter }}
         <article {{ if not $cover }}class="row"{{ end }}>
           <a href="{{ .RelPermalink }}">
-            {{ with $cover }}<div class="cover"><img src="{{ . }}" alt="" {{ if ge $i 3 }}loading="lazy"{{ end }}></div>{{ end }}
+            {{ with $cover }}<div class="cover{{ with $filter }} {{ . }}{{ end }}"><img src="{{ . }}" alt="" {{ if ge $i 3 }}loading="lazy"{{ end }}></div>{{ end }}
             <div class="label"><b>{{ if eq .Section "post" }}Post{{ else if eq .Section "projects" }}Project{{ else }}Photography{{ end }}</b> · <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 02, 2006" }}</time></div>
             <h3>{{ .Title }}</h3>
             {{ with .Description }}<p>{{ . }}</p>{{ end }}

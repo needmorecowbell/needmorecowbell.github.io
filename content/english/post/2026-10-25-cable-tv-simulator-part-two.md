@@ -1,6 +1,7 @@
 ---
 title: "Cable TV Simulator, Part Two: Driving a Tube"
 cover: /covers/crt.webp
+coverFilter: ink
 date: "2026-10-25"
 aliases: ["/post/2026-12-21-cable-tv-simulator-part-two/", "/post/2026-10-26-cable-tv-simulator-part-two/", "/post/2026-10-23-cable-tv-simulator-part-two/"]
 tags: ["crt", "analog", "retro", "linux", "homelab"]

@@ -20,6 +20,10 @@
   --border-color: #d4d4c5;
   --font-sans: 'DM Sans', sans-serif;
   --serif: Newsreader, Georgia, serif;
+  /* The hero drawing's two inks and its gold line, sampled off the artwork. */
+  --ink-shadow: #1b3a33;
+  --ink-paper: #f6f4ea;
+  --ink-gold: #dfa63f;
   --duration-slow: .3s;
   --ease-out-quart: ease-out;
 }
@@ -32,6 +36,9 @@
   --muted: #bbc5b9;
   --accent: #ff9367;
   --border-color: #42554e;
+  --ink-shadow: #0d1c19;
+  --ink-paper: #e9ce96;
+  --ink-gold: #dca94f;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg-color); color: var(--body-color); font: 17px/1.6 var(--font-sans); }
@@ -101,6 +108,27 @@ dialog button { font-size: 32px; }
 .cover { aspect-ratio: 1.76; overflow: hidden; border-radius: 7px; background: var(--secondary-bg-color); }
 .cover img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
 .entries a:hover img { transform: scale(1.04); }
+
+/* A cover can borrow the hero drawing's plate instead of standing beside it as a
+   straight photograph. The image is screened over the dark ink, the paper is
+   multiplied back in on top of that, and gold and grain are dusted over the
+   result; the two end up looking like they came off the same press.
+
+   Opt an entry in with `coverFilter: ink` in its front matter. Entries whose
+   cover is already a flat graphic, or is meant to be read as a screenshot, are
+   better off leaving it out. */
+.cover.ink { position: relative; isolation: isolate; background: var(--ink-shadow); }
+.cover.ink img { filter: grayscale(1) contrast(1.35) brightness(1.12); mix-blend-mode: screen; }
+.cover.ink::before { content: ''; position: absolute; inset: 0; background: var(--ink-paper); mix-blend-mode: multiply; }
+.cover.ink::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: .65;
+  mix-blend-mode: soft-light;
+  background: var(--ink-gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-blend-mode: overlay;
+}
 .entries .label { margin: 19px 0 10px; word-spacing: 3px; }
 .label b { color: var(--accent); }
 .entries p { font-size: 16px; margin: 10px 0 0; color: var(--muted); }
