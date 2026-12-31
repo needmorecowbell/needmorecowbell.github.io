@@ -572,6 +572,14 @@ th,td { padding: .55em; border: 1px solid var(--border-color); }
   .entries { display: block; }
   .landscape p { font-size: clamp(14px,4.1vw,18px); }
 }
+/* Touch devices have no hover, so the states the grids rely on either never
+   fire or stick after a tap. Swap the hover zoom for an active press, and give
+   the lightbox controls the 44px tap target their glyphs do not fill. */
+@media (hover: none) and (pointer: coarse) {
+  .gallery-grid a:hover img { transform: none; }
+  .gallery-grid a:active { transform: scale(.98); opacity: .9; }
+  .gclose, .gnext, .gprev { min-width: 44px; min-height: 44px; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .medium-zoom-image { transition: transform 1ms !important; }
