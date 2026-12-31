@@ -1,30 +1,11 @@
-<!DOCTYPE html>
-<html
-  dir="{{ .Site.Language.LanguageDirection | default "ltr" }}"
-  lang="{{- site.Language.Lang -}}"
-  data-theme="{{- .Site.Params.displayMode -}}"
->
-  {{- partial "head.html" . -}}
+<!doctype html>
+<html lang="{{ site.Language.Lang }}">
+  {{ partial "head.html" . }}
   <body>
-    <header role="banner">{{ partial "navbar.html" . }}</header>
-    <div class="wrapper">
-      <aside role="complementary" aria-label="Site information">
-        {{- partial "sidebar.html" . -}}
-      </aside>
-      <main id="main-content" role="main" tabindex="-1">
-        <div class="autopagerize_page_element">
-          <div class="content">
-            {{- block "main" . }}{{- end }}
-          </div>
-        </div>
-      </main>
-    </div>
-
-    {{- partial "footer.html" (dict "context" . "footerClassModifier" "base") -}}
-
-    {{- if (eq .Site.Params.simpleAnalytics.enable true) -}}
-      {{- partial "analytics/simpleanalytics.html" . -}}
-
-    {{- end -}}
+    <a class="skip" href="#main-content">Skip to content</a>
+    <header>{{ partial "navbar.html" . }}</header>
+    <main class="wrapper" id="main-content" tabindex="-1">{{ block "main" . }}{{ end }}</main>
+    {{ partial "footer.html" (dict "context" . "footerClassModifier" "base") }}
+    {{ if site.Params.simpleAnalytics.enable }}{{ partial "analytics/simpleanalytics.html" . }}{{ end }}
   </body>
 </html>

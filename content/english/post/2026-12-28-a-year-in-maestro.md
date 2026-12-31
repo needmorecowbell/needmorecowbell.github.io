@@ -1,5 +1,6 @@
 ---
 title: "A Year in Maestro"
+cover: /covers/maestro-ui.webp
 date: "2026-12-28"
 aliases: ["/post/2026-12-21-a-year-in-maestro/"]
 tags: ["maestro", "ai", "agents", "workflow", "automation", "homelab"]

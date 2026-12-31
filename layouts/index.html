@@ -1,63 +1,38 @@
 {{ define "main" }}
-  <div
-    class="post {{ with .Site.Params.doNotLoadAnimations }}
-      .
-
-    {{ else }}
-      animated fadeInDown
-
-    {{ end }}"
-  >
-    <div class="post-title post-content">
-      {{ .Content }}
-    </div>
-
-    <!-- (Optional) Home
-            -- on top of `mainSections` content (aka posts) ;
-            -- as declared in content/_index.md
-
-            One can set `mainSections = [""]` and have the content/_index.md specified here
-        -->
-  </div>
-
-  {{ if .Params.mainSectionsTitle }}
-    <div
-      class="post {{ with .Site.Params.doNotLoadAnimations }}
-        .
-
-      {{ else }}
-        animated fadeInDown
-
-      {{ end }}"
-    >
-      <div class="post-title post-content">
-        <h2>{{ .Params.mainSectionsTitle }}</h2>
+  {{ $feed := .Paginate (where site.RegularPages "Section" "in" site.Params.mainSections) }}
+  {{ if eq $feed.PageNumber 1 }}
+    <section class="landscape">
+      <div class="wrap">
+        <h1>Adam Musciano</h1>
+        <p>I write code, build things, and take pictures.<br>These are my notes along the way.</p>
+        <div class="social">{{ range site.Params.socialIcons }}<a href="{{ .url }}" aria-label="{{ .title }}" title="{{ .title }}"><i class="{{ .icon }}" aria-hidden="true"></i></a>{{ end }}</div>
       </div>
+    </section>
+  {{ end }}
+  <section class="wrap journal">
+    <div class="section-head">
+      <h2>{{ if eq $feed.PageNumber 1 }}Latest entries{{ else }}Earlier entries{{ end }}</h2>
+      <span></span>
+      {{ if eq $feed.PageNumber 1 }}
+        <div class="views" role="group" aria-label="Entry layout">
+          <button aria-label="Grid view" title="Grid view" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></button>
+          <button aria-label="List view" title="List view" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13"/></svg></button>
+        </div>
+      {{ end }}
     </div>
-
-  {{ end }}
-
-  {{ $paginator := .Paginate (where .Site.RegularPages "Type" "in" .Site.Params.mainSections) }}
-  {{ range $paginator.Pages }}
-
-
-    {{ if eq .Page.Section "post"}}
-     {{ partial "list_item_post.html" . }}
-    {{ end }}
-
-    {{ if eq .Page.Section "photography"}}
-      {{ partial "list_item_photography.html" . }}
-    {{ end }}
-
-    {{ if eq .Page.Section "projects"}}
-      {{ partial "list_item_project.html" . }}
-    {{ end }}
-
-      
-
-  {{ end }}
-  <div class="pagination">
-    {{ template "partials/pagination.html" . }}
-  </div>
-
+    <div class="entries">
+      {{ range $i, $page := $feed.Pages }}
+        {{ $cover := .Params.cover | default .Params.thumbnail }}
+        <article {{ if not $cover }}class="row"{{ end }}>
+          <a href="{{ .RelPermalink }}">
+            {{ with $cover }}<div class="cover"><img src="{{ . }}" alt="" {{ if ge $i 3 }}loading="lazy"{{ end }}></div>{{ end }}
+            <div class="label"><b>{{ if eq .Section "post" }}Post{{ else if eq .Section "projects" }}Project{{ else }}Photography{{ end }}</b> · <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 02, 2006" }}</time></div>
+            <h3>{{ .Title }}</h3>
+            {{ with .Description }}<p>{{ . }}</p>{{ end }}
+          </a>
+        </article>
+      {{ end }}
+    </div>
+    {{ partial "pagination.html" . }}
+  </section>
 {{ end }}

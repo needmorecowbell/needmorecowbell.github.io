@@ -1,40 +1,10 @@
 <head>
-  <title>
-    {{ if (eq .Site.Params.reversepagetitle true) }}
-      {{ with .Title }}
-        {{ . }} |
-
-      {{ end }}
-      {{ .Site.Params.author }}
-
-
-    {{ else }}
-      {{ .Site.Params.author }}{{ with .Title }}
-        |
-        {{ . }}
-
-
-      {{ end }}
-
-
-    {{ end }}
-  </title>
+  <title>{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ site.Title }}</title>
   <!-- Meta -->
   <meta charset="utf-8" />
   {{- hugo.Generator -}}
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <meta
-    name="description"
-    content="{{ if .Params.description }}
-      {{ .Params.description }}
-
-
-    {{ else }}
-      {{ .Site.Params.description }}
-
-
-    {{ end }}"
-  />
+  <meta name="description" content="{{ .Description | default site.Params.description }}">
   {{ if .Params.redirectUrl }}
     <meta http-equiv="refresh" content="1; url={{ .Params.redirectUrl }}" />
 
@@ -46,32 +16,7 @@
 
 
   <!-- CSS -->
-  {{ $templateStyle := resources.Get "css/style.css" }}
-  {{ $style := $templateStyle  | resources.ExecuteAsTemplate "css/main.css" . | resources.Minify | resources.Fingerprint }}
-  <link
-    rel="stylesheet"
-    href="{{ $style.RelPermalink }}"
-    integrity="{{ $style.Data.Integrity }}"
-    crossorigin="anonymous"
-    type="text/css"
-  />
-  {{ if eq .Site.Language.LanguageDirection "rtl" }}
-    <!-- Arabic font -->
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css?family=Tajawal:300,500,700&display=swap&subset=arabic"
-    />
-    {{ $templateStyle := resources.Get "css/style.rtl.css" }}
-    {{ $style := $templateStyle  | resources.ExecuteAsTemplate "css/main.rtl.css" . | resources.Minify | resources.Fingerprint }}
-    <link
-      rel="stylesheet"
-      href="{{ $style.RelPermalink }}"
-      integrity="{{ $style.Data.Integrity }}"
-      crossorigin="anonymous"
-      type="text/css"
-    />
-
-  {{ end }}
+  <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   {{ $markupHighlightStyle := resources.Get "css/markupHighlight.css" | resources.Minify | resources.Fingerprint }}
   <link
     rel="stylesheet"
@@ -146,7 +91,7 @@
 
   <!-- JavaScript -->
 
-  {{ $anatoleHeader := resources.Get "js/anatole-header.js" }}
+  {{ $anatoleHeader := resources.Get "js/journal.js" }}
   {{ $secureHeaderJS := $anatoleHeader |  resources.Minify | resources.Fingerprint }}
 
   <!-- Cloudflare Web Analytics -->

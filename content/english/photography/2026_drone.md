@@ -1,5 +1,7 @@
 ---
 title: "From the Air"
+cover: /covers/city_skyline.webp
+description: "My first month flying a tiny quad, from the park to downtown Pittsburgh after dark."
 date: 2026-12-23
 tags: ["drone","fpv","pittsburgh","photography"]
 draft: false
